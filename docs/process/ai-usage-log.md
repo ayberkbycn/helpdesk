@@ -1,0 +1,17 @@
+# AI Usage Log
+
+The course allows generative AI if its purpose and adopted outputs are recorded, verified and corrected.
+Every member adds a row when AI output is adopted into requirements, tests, code or documents.
+
+| Date | Member | Tool | Purpose | Output adopted | Verification and corrections |
+| --- | --- | --- | --- | --- | --- |
+| 2026-12-15 | Ayberk Bayçın | Claude (Anthropic) | Analyse the project guide; draft a task roadmap | 6-week task list (team tracker) | Reviewed by the team: _to fill_ |
+| 2026-12-15 | Ayberk Bayçın | Claude (Anthropic) | Draft the project proposal | Proposal text (client profile, scope, risks, stack, candidate requirements) | Reviewed by the team: _to fill_ |
+| 2026-12-15 | Ayberk Bayçın | Claude (Anthropic) | Draft project skeleton, CI pipeline and process documents | pom.xml, CI workflow, CONTRIBUTING, Kanban policies, DoD, interview plan | First build checked on: _to fill_ |
+| 2026-12-15 | Ayberk Bayçın | Claude (Anthropic) | Document analysis of 4 public help desk sources (Elicitation 2) | Findings F1–F10 and 4 added interview questions | Sources to be checked by the team: _to fill_ |
+
+## Rules we follow
+
+- Client meetings, reviews, commits, TDD failures and pipeline runs are never generated or invented.
+- AI-suggested tests are checked against the requirement, not against the implementation.
+- Each member must be able to explain any adopted output in their own words.
