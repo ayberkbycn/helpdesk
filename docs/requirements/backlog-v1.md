@@ -47,9 +47,11 @@ Kanban Backlog. Each story becomes one Jira work item (`HD-n`).
 4. A requester cannot set priority when creating a ticket; a new ticket has no priority until the manager sets one.
 
 ### US-13 Reject invalid transitions
-1. Only these transitions are allowed: New → Assigned, New → Cancelled, Assigned → In Progress, In Progress → Resolved, Resolved → Closed, Resolved → Reopened, Reopened → In Progress.
+1. Only these transitions are allowed: New → Assigned, New → Cancelled, Assigned → In Progress, In Progress → Resolved, Resolved → Closed, Resolved → Reopened, Reopened → In Progress, Reopened → Closed.
 2. Given a ticket in New, when anyone tries to set it to Closed, then the change is rejected and the ticket stays New.
 3. Given a ticket in Closed or Cancelled, when anyone tries any status change, then it is rejected (final states).
+4. Given a Reopened ticket, when the manager closes it (for example, the requester no longer needs help), then it becomes **Closed**.
+5. Given a Reopened ticket, when a requester or technician tries to close or cancel it, then the change is rejected and the ticket stays Reopened.
 
 ### US-04 Set priority
 1. Given the manager and a ticket without priority, when the manager sets High, Medium or Low, then the priority is stored and response and resolution deadlines are calculated.
