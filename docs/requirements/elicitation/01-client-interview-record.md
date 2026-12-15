@@ -95,3 +95,4 @@ authority); requesters can explain urgency in the description.
 | Do public holidays count as working days? | MVP ignores public holidays; deadlines count Mon–Fri only | Client, next feedback session |
 | What happens to a technician's tickets when the technician is deactivated? | Their open tickets return to New and must be reassigned | Client |
 | Can the manager also act as a technician? | No; the three roles are separate in the MVP | Client |
+| How many people use the system at the same time at peak? | 10 concurrent users (4 technicians, the manager, about 5 requesters); used in NFR-01 | Client |

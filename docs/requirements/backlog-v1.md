@@ -112,10 +112,14 @@ Kanban Backlog. Each story becomes one Jira work item (`HD-n`).
 
 | ID | Statement | Measure and conditions | Priority |
 | --- | --- | --- | --- |
-| NFR-01 | The dashboard and the ticket list shall respond within 2 seconds. | 95th percentile ≤ 2 s; 1,000 tickets, 10 concurrent users; Docker test environment on a team laptop | Must |
+| NFR-01 | The dashboard and the ticket list shall respond within 2 seconds. | 95th percentile ≤ 2 s; 1,000 tickets, 10 concurrent users *(assumption, see note A1)*; Docker test environment on a team laptop | Must |
 | NFR-02 | Requesters shall access only their own tickets. | 100% of authorization tests for other users' tickets return "access denied" | Must |
 | NFR-03 | A first-time requester shall be able to create a ticket quickly. | 4 of 5 test participants create a valid ticket within 2 minutes without help | Should |
 | NFR-04 | The application shall report its health. | `/actuator/health` returns `UP` within 30 s of start in the test environment | Must |
+
+**Assumptions**
+
+- **A1 (NFR-01):** "10 concurrent users" is a team assumption, not a client statement: 4 technicians, the manager and a few requesters may use the system at the same time. It is logged as an open question in the interview record and will be confirmed with the client.
 
 ## Development (organizational) requirements
 
