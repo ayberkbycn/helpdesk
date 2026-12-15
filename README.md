@@ -8,6 +8,9 @@ Software Engineering Fall 2026 – Manisa Celal Bayar University – **Team 11**
 | 220315008 | Ayberk Bayçın |
 | 220315043 | Kaan Durusoy |
 
+Area leads: Onur Fidan (client contact and requirements), Ayberk Bayçın (CI and delivery),
+Kaan Durusoy (board and flow metrics). Every member contributes requirements, tests, code and reviews.
+
 A small web application for a university IT unit (simulated client): requesters open tickets,
 the manager classifies and assigns them, technicians resolve them, and requesters confirm or reopen.
 All data is synthetic.
