@@ -1,6 +1,6 @@
 # Definition of Done
 
-Version 1 – proposed on 2026-12-15, to be agreed by all members before the first increment.
+Version 1 – approved by all members at the team meeting on 2026-12-15.
 
 A work item is **Done** only when all of the following are true:
 
@@ -26,4 +26,4 @@ Unfinished work is never moved to Done because a deadline arrived; it is recorde
 
 | Date | Change | Reason |
 | --- | --- | --- |
-| 2026-12-15 | Version 1 proposed | Project setup |
+| 2026-12-15 | Version 1 approved | Team meeting (meetings/2026-12-15-team-meeting.md) |

@@ -1,6 +1,6 @@
 # Kanban Workflow and Policies
 
-Version 1 – proposed on 2026-12-15, to be confirmed at the team meeting.
+Version 1 – approved at the team meeting on 2026-12-15.
 The Jira board must match this document. Changes go in the change log at the end.
 
 ## Work item
@@ -54,8 +54,8 @@ Measures are recorded weekly in `docs/process/flow-metrics.md`.
 | Meeting | When | Purpose |
 | --- | --- | --- |
 | Check-in | Each day the team works together (short, can be online) | Blocked items, items nearing WIP limits, oldest items |
-| Replenishment | Weekly, with the client role-player | Order Backlog, move prepared items to Ready |
-| Improvement meeting | Weekly | Review flow measures, find a bottleneck, agree one action |
+| Replenishment | Every Tuesday | Order Backlog, move prepared items to Ready |
+| Improvement meeting | Every Tuesday (facilitated by Kaan Durusoy) | Review flow measures, find a bottleneck, agree one action |
 
 Each meeting is recorded in `docs/process/meetings/` with date, participants, findings and decisions.
 
@@ -63,4 +63,4 @@ Each meeting is recorded in `docs/process/meetings/` with date, participants, fi
 
 | Date | Change | Reason | Evidence |
 | --- | --- | --- | --- |
-| 2026-12-15 | Version 1 proposed | Project setup | This file |
+| 2026-12-15 | Version 1 approved | Team meeting | meetings/2026-12-15-team-meeting.md |
