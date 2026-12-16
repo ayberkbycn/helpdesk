@@ -1,0 +1,223 @@
+# Software Requirements Specification (SRS) – IT Help Desk and Service Request Workflow
+
+- **Version:** 0.1 (first baseline candidate), 2026-12-16
+- **Team:** Team 11 – Onur Fidan, Ayberk Bayçın, Kaan Durusoy
+- **Work item:** HD-19
+- **Status:** Draft. Written with AI assistance (Claude), see `docs/process/ai-usage-log.md`.
+  Reviewed by the team on: _to fill_. Independent review (T25): _to fill_.
+- **Sources:** `backlog-v1.md` (US-01…US-14), client interview record (`elicitation/01-client-interview-record.md`,
+  findings I1–I13), document analysis (`elicitation/02-document-analysis-plan.md`, findings F1–F10).
+- **Note:** The client is simulated (see interview record). Requirements are candidates until the
+  independent requirement review has been recorded.
+
+This is an educational SRS adapted from the Chapter 4 structure. It does not claim compliance with ISO/IEC/IEEE 29148.
+
+## 1 Introduction
+
+### 1.1 Purpose
+This document states what the help desk system shall do, so that the team, the simulated client and the
+independent reviewer can check the requirements, and so that tests can be traced to them.
+
+### 1.2 Scope and boundary
+The system covers ticket handling at a university IT unit, from ticket creation to closure: creation,
+classification (priority), assignment, status changes, deadlines with overdue flagging, and a small manager
+dashboard. All data is synthetic.
+
+- **Inside the boundary:** the help desk application and its database.
+- **Outside the boundary:** email and phone intake, real user directories and single sign-on, notifications,
+  attachments, satisfaction surveys, public-holiday calendars.
+- **Deferred (Won't, first version):** pausing deadlines while waiting for the requester (I13, F4);
+  priority derived from impact × urgency (I13, F9).
+- **Change challenge reserved by the course:** priority-based escalation (not part of this baseline).
+
+### 1.3 Glossary
+
+| Term | Meaning |
+| --- | --- |
+| Ticket | A recorded request for IT help |
+| Requester | Student or staff member who reports a problem |
+| Technician | IT staff member who works on tickets |
+| Manager | IT unit manager (the client role) who classifies, assigns and monitors |
+| Owner | The requester who created the ticket |
+| Assignee | The technician a ticket is assigned to |
+| Final state | A status after which no change is allowed (Closed, Cancelled) |
+| Working hours | Monday–Friday, 08:30–17:30, Europe/Istanbul |
+| Response deadline | Time until a ticket leaves status New, counted from the moment priority is set |
+| Resolution deadline | Time until a ticket reaches status Resolved, counted from the moment priority is set |
+| Overdue | A ticket whose current time is after its deadline and which has not reached the target status |
+| Reopen count | Number of times a ticket was moved from Resolved to Reopened |
+
+### 1.4 Stakeholders
+
+| Role | Relation | Goal | Decision authority |
+| --- | --- | --- | --- |
+| Requester | Creates and follows tickets | Visible, quick handling | None over rules |
+| Technician | Works on tickets daily | Clear queue, workable deadlines | None over rules |
+| Manager (client) | Classifies, assigns, monitors | No forgotten or late tickets | Approves rules, priorities and scope |
+| Department head | Affected by outages, does not use the system | Services restored | None |
+
+## 2 User requirements
+
+Priority uses MoSCoW. Status values: Draft (not yet reviewed), Reviewed, Approved. Every requirement below is version 1.
+
+| ID | Statement | Type | Source | Rationale | Priority | Depends on | Status | Verification |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| UR-01 | A requester shall be able to report a problem by creating a ticket with title, category, description and location. | User, functional | US-01, I1, I2, B1 | Forgotten and unowned requests are the main problem (A2). | Must | – | Draft | Acceptance test |
+| UR-02 | A requester shall be able to see only their own tickets and follow their status. | User, functional | US-02, I12, E3 | Privacy and clarity for requesters. | Must | UR-01 | Draft | Acceptance test |
+| UR-03 | The manager shall be able to set a ticket's priority and assign it to an active technician. | User, functional | US-04, US-05, I3, A3, B3 | One owner per ticket; deadlines reflect urgency. | Must | UR-01 | Draft | Acceptance test |
+| UR-04 | An assigned technician shall be able to start work on a ticket and mark it resolved with a resolution note. | User, functional | US-06, US-07, I5 | Others can see progress; requester can check the fix. | Must | UR-03 | Draft | Acceptance test |
+| UR-05 | A requester shall be able to confirm a resolution, reopen a resolved ticket (at most twice) and cancel a ticket that is still New. | User, functional | US-08, US-09, US-03, I5, I6, F1 | The requester decides whether the problem is fixed. | Must (cancel: Should) | UR-04 | Draft | Acceptance test |
+| UR-06 | The manager shall be able to see overdue tickets and a dashboard of open, overdue and recently closed tickets. | User, functional | US-11, US-12, I9, I10, E1 | Manager cannot see late work today (A2). | Must | UR-03 | Draft | Acceptance test |
+
+## 3 System requirements
+
+| ID | Statement | Type | Source | Rationale | Priority | Depends on | Status | Verification |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SR-01 | The system shall reject any status change that is not listed in the transition table (DT-1), leave the ticket unchanged and return an error naming the current and the requested status. | System, functional | US-13, I4, I5 | Every ticket follows the agreed lifecycle. | Must | – | Draft | Unit tests (TDD), acceptance test |
+| SR-02 | The system shall treat Closed and Cancelled as final states and reject every status change of a ticket in these states. | System, functional | US-13 (criterion 3), F5 | Closed and cancelled work cannot be revived silently. | Must | SR-01 | Draft | Unit tests (TDD) |
+| SR-03 | The system shall create a ticket only when title, category, description and location are present and the category is one of Hardware, Network, Account and Access, Software, Classroom Equipment. A created ticket shall have status New, the requester as owner, a creation time and no priority. Missing fields shall be reported. | System, functional | US-01, I1, I2 | Complete, classified requests. | Must | UR-01 | Draft | Unit tests, acceptance test |
+| SR-04 | The system shall allow only the manager to set the priority (High, Medium, Low) and shall calculate the response and resolution deadlines when priority is set (FS-2). Requests by other roles shall be rejected and the priority unchanged. | System, functional | US-04, I3, I8 | Requesters mark everything urgent; client wants sole control (B3). | Must | SR-11 | Draft | Unit tests, acceptance test |
+| SR-05 | The system shall allow only the manager to assign a New ticket to an active technician, which sets status Assigned and stores the assignee. Assignment to an inactive technician, assignment by another role, and assignment of a ticket that is not New shall be rejected and the ticket unchanged. | System, functional | US-05, I3 | A clear owner for each ticket. | Must | SR-01 | Draft | Unit tests, acceptance test |
+| SR-06 | The system shall allow only the assigned technician to move an Assigned ticket to In Progress. | System, functional | US-06 | Others see that work has started. | Must | SR-05 | Draft | Unit tests |
+| SR-07 | The system shall allow only the assigned technician to move an In Progress ticket to Resolved, shall require a non-empty resolution note and shall record the resolution time. | System, functional | US-07, I5, F7 | The requester can judge the fix from the note. | Must | SR-06 | Draft | Unit tests |
+| SR-08 | The system shall move a Resolved ticket to Closed when its owner or the manager confirms. Confirmation by another requester shall be rejected. | System, functional | US-08, I5, C2 | Resolved and Closed are different states (F1). | Must | SR-07 | Draft | Unit tests, acceptance test |
+| SR-09 | The system shall let the owner reopen a Resolved ticket whose reopen count is 0 or 1: status Reopened, reopen count increased by 1, assignee kept. At reopen count 2, or for a Closed ticket, the request shall be rejected and the ticket unchanged. | System, functional | US-09, I6, C3 | Limit repeated reopening; after two times a new ticket is opened. | Must | SR-07 | Draft | Unit tests (TDD), acceptance test |
+| SR-10 | The system shall let the owner cancel a ticket only while it is New. Cancelling a ticket in any other status shall be rejected. | System, functional | US-03, I4, F1 | Avoid unneeded work. | Should | SR-01 | Draft | Unit tests |
+| SR-11 | The system shall count deadlines in working hours (Monday–Friday, 08:30–17:30, Europe/Istanbul) and shall read the time from an injectable clock. | System, functional | US-11, I8, D1, D2 | Deadlines must match the unit's working time; tests need a controlled clock. | Must | – | Draft | Unit tests with a controlled clock |
+| SR-12 | The system shall flag a ticket as overdue when the current time is after its response deadline and the ticket is still New, or after its resolution deadline and the ticket has not reached Resolved. At the deadline instant and before it the ticket is not overdue. | System, functional | US-11, I9, D3, F6 | The manager must see late work. | Must | SR-11 | Draft | Unit tests (boundary), acceptance test |
+| SR-13 | The system shall close a Resolved ticket automatically when 7 calendar days have passed since resolution without requester action. A ticket resolved 6 days and 23 hours ago shall stay Resolved. | System, functional | US-10, I7, C4, F5 | Keeps the queue clean. | Should | SR-07, SR-11 | Draft | Unit tests (boundary) |
+| SR-14 | The system shall return to a requester exactly their own tickets, shall deny access to another requester's ticket, and shall allow only the manager to open the dashboard. | System, functional | US-02, US-12, I12, E3 | Privacy. | Must | UR-02 | Draft | Authorization tests |
+| SR-15 | The system shall show on the dashboard, per technician, the number of open tickets (Assigned, In Progress, Reopened), the number of overdue tickets, and the number of tickets closed in the last 7 days. | System, functional | US-12, I10, E1 | The manager's morning overview. | Must | SR-12 | Draft | Acceptance test |
+| SR-16 | The system shall record every status change with old status, new status, user and time, and shall show a ticket's history in time order. | System, functional | US-14, F2, F7 | Audit of a ticket's history. | Should | SR-01 | Draft | Unit tests, acceptance test |
+
+## 4 Non-functional requirements
+
+| ID | Statement | Measure and threshold | Measurement conditions | Priority | Source | Status | Verification |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| NFR-01 | The dashboard and the ticket list shall respond quickly. | 95th percentile of response time ≤ 2 seconds | 1,000 tickets in the database; 10 concurrent users (assumption A1); Docker test environment on a team laptop | Must | E2, I11 | Draft | Load measurement script, results in the repository |
+| NFR-02 | Requesters shall access only their own tickets. | 100% of authorization tests for other users' tickets return "access denied" | All ticket endpoints, three synthetic requesters | Must | E3, I12 | Draft | Automated authorization tests in CI |
+| NFR-03 | A first-time requester shall be able to create a ticket without help. | 4 of 5 test participants create a valid ticket within 2 minutes | 5 participants outside the team, no training, synthetic data | Should | Proposal | Draft | Usability test record |
+| NFR-04 | The application shall report its health. | `/actuator/health` returns `UP` within 30 seconds of start | Docker test environment | Must | Proposal | Draft | Smoke test in CI |
+
+## 5 Organizational (development) requirements
+
+These are not product features.
+
+| ID | Statement | Source | Verification |
+| --- | --- | --- | --- |
+| DR-01 | Every change shall be merged through a pull request with a green CI run and approval of another member. | Project guide, CONTRIBUTING.md | Pull request history |
+| DR-02 | Core rules in the `domain` package shall be developed test-first, with line coverage of that package of at least 80%. | Project guide | TDD records in `docs/tdd/`, JaCoCo report |
+
+## 6 Form-based specifications
+
+### FS-1 Change ticket status
+
+| Field | Content |
+| --- | --- |
+| Function | Change the status of a ticket |
+| Description | Moves a ticket from its current status to a requested status if the transition and the actor are allowed |
+| Inputs | Ticket, requested status, acting user (with role); resolution note (when resolving) |
+| Preconditions | The ticket exists; the actor is authenticated |
+| Action | Look up (current status, requested status) in DT-1; check actor role, ownership or assignment and the extra condition; if all hold, set the new status and apply the side effects |
+| Outputs | Updated ticket, or an error naming the current and the requested status |
+| Side effects | Resolve: store the resolution note and time. Reopen: reopen count + 1. Every change: history record (SR-16) |
+| Postcondition (success) | The ticket has the requested status |
+| Exceptions | Transition not in DT-1; ticket in a final state; actor not allowed; reopen count already 2; empty resolution note. In all cases the ticket stays unchanged |
+
+### FS-2 Calculate a deadline
+
+| Field | Content |
+| --- | --- |
+| Function | Calculate the response or resolution deadline of a ticket |
+| Description | Adds the allowed working time for the priority to the moment priority was set, counting working hours only |
+| Inputs | Moment priority was set, priority, kind (response or resolution) |
+| Rules | Working hours: Monday–Friday, 08:30–17:30, Europe/Istanbul. Counting starts at the moment priority is set, or at the next 08:30 working time if that moment is outside working hours. One working day = 9 working hours (assumption A2). Public holidays are ignored (assumption A3) |
+| Allowed time | High: response 1 working hour, resolution 1 working day. Medium: response 4 working hours, resolution 3 working days. Low: response 1 working day, resolution 5 working days |
+| Outputs | The deadline as a timestamp |
+| Examples | High, priority set Friday 17:00, response: 30 minutes on Friday + 30 minutes on Monday = Monday 09:00. Medium, priority set Monday 10:00, response: Monday 14:00 |
+| Exceptions | No priority set: no deadline is calculated |
+
+## 7 Decision table
+
+### DT-1 Allowed status transitions
+
+| # | From | To | Allowed actor | Extra condition | If not met |
+| --- | --- | --- | --- | --- | --- |
+| 1 | New | Assigned | Manager | Assignee is an active technician | Rejected, stays New |
+| 2 | New | Cancelled | Owner | – | Rejected |
+| 3 | Assigned | In Progress | Assigned technician | – | Rejected |
+| 4 | In Progress | Resolved | Assigned technician | Resolution note not empty | Rejected |
+| 5 | Resolved | Closed | Owner or manager | – | Rejected |
+| 6 | Resolved | Reopened | Owner | Reopen count < 2 | Rejected, stays Resolved |
+| 7 | Reopened | In Progress | Assigned technician (assumption A4) | – | Rejected |
+| 8 | Reopened | Closed | Manager | – | Rejected, stays Reopened |
+| – | Any other pair, or any change from Closed or Cancelled | – | – | – | Rejected, ticket unchanged |
+
+## 8 Scenarios
+
+### S1 Normal ticket life
+- **Initial state:** A requester, a manager and an active technician exist; no tickets.
+- **Normal flow:** The requester creates a ticket with all mandatory fields (status New, no priority). The manager sets priority High and assigns the technician (Assigned). The technician starts work (In Progress) and resolves with a note (Resolved). The requester confirms.
+- **Exceptions:** None.
+- **Final state:** Closed; the history holds four status-change records (Assigned, In Progress, Resolved, Closed); response and resolution deadlines were calculated when priority was set.
+
+### S2 Reopen limit reached
+- **Initial state:** A Resolved ticket that has already been reopened twice.
+- **Normal flow:** The owner tries to reopen it again.
+- **Exceptions:** The request is rejected with an error naming the current and requested status; the status stays Resolved and the reopen count stays 2. The requester is told to open a new ticket (C3). A requester other than the owner who tries to reopen is also rejected.
+- **Final state:** Resolved, reopen count 2, unchanged. After 7 days without action it closes automatically (SR-13).
+
+### S3 Two managers assign the same ticket at the same time
+- **Initial state:** One New ticket; two active technicians; two manager sessions open.
+- **Normal flow:** Both managers assign the ticket at almost the same moment, to different technicians.
+- **Exceptions (concurrent activity):** The first assignment succeeds (Assigned). The second finds a ticket that is no longer New and is rejected (SR-05, SR-01); no second assignee is stored.
+- **Final state:** Assigned to exactly one technician, with one history record for the assignment.
+- **Note:** The concurrency behaviour follows from SR-05; it is to be confirmed with the client.
+
+## 9 Interfaces
+
+- **Application interface:** HTTP with JSON (Spring Boot). A minimal web page is optional and decided in the architecture description.
+- **Users and roles:** Authentication is simulated with fixed synthetic users in the roles Requester, Technician and Manager. No real directory is connected.
+- **Database:** PostgreSQL (Docker Compose for tests and delivery).
+- **Operations:** `/actuator/health` for the health check (NFR-04).
+
+## 10 Assumptions and open questions
+
+| ID | Assumption or question | Working assumption | Follow-up |
+| --- | --- | --- | --- |
+| A1 | Number of concurrent users at peak | 10 (4 technicians, the manager, about 5 requesters), used in NFR-01 | Client |
+| A2 | How long is one working day? | 9 working hours (08:30–17:30, no lunch break excluded) | Client |
+| A3 | Do public holidays count as working days? | Ignored in the MVP; Monday–Friday only | Client |
+| A4 | Who moves a Reopened ticket to In Progress? | The assigned technician | Client |
+| A5 | Is a ticket overdue exactly at the deadline? | No; overdue only after the deadline | Client |
+| A6 | What happens to tickets of a technician who is deactivated? | Open tickets return to New and must be reassigned | Client |
+| A7 | Can the manager also act as a technician? | No; roles are separate in the MVP | Client |
+
+## 11 Models
+
+The models are kept in `docs/models/` (PlantUML) and are produced under work item T23: use case diagram,
+class diagram of the core domain, two sequence diagrams (one with a failure path), and the Ticket state diagram.
+They must stay consistent with DT-1 and with the requirements above.
+
+## 12 Traceability (summary)
+
+| User requirement | System requirements | Backlog story | Jira |
+| --- | --- | --- | --- |
+| UR-01 | SR-03 | US-01 | HD-4 |
+| UR-02 | SR-14 | US-02 | HD-13 |
+| UR-03 | SR-04, SR-05 | US-04, US-05 | HD-6, HD-7 |
+| UR-04 | SR-06, SR-07 | US-06, US-07 | HD-8, HD-9 |
+| UR-05 | SR-08, SR-09, SR-10 | US-08, US-09, US-03 | HD-10, HD-11, HD-16 |
+| UR-06 | SR-12, SR-15 | US-11, US-12 | HD-12, HD-14 |
+| (all) | SR-01, SR-02 | US-13 | HD-5, HD-18 |
+| UR-06 | SR-11 | US-11 | HD-12 |
+| UR-05 | SR-13 | US-10 | HD-15 |
+| (all) | SR-16 | US-14 | HD-17 |
+
+The full traceability matrix (requirement → story → test) is a separate document (T24).
+
+## 13 Change history
+
+| Version | Date | Change | Author |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-16 | First draft from backlog v1 and the elicitation records | Draft by Claude, to be reviewed by the team |

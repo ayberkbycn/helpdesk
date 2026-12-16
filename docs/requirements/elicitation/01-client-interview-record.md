@@ -62,7 +62,7 @@
 
 | # | Finding | Source | Requirement candidate | Status |
 | --- | --- | --- | --- | --- |
-| I1 | Five mandatory fields including location; device tag and phone optional | B1 | Ticket creation form and validation | Agreed |
+| I1 | Four mandatory fields (title, category, description, location); device tag and phone optional | B1 | Ticket creation form and validation | Agreed |
 | I2 | Five fixed categories | B2 | Category list | Agreed |
 | I3 | Only the manager sets priority and assigns | A3, B3 | Authorization for classification and assignment | Agreed |
 | I4 | Lifecycle New → Assigned → In Progress → Resolved → Closed, plus Reopened and Cancelled | C1, F1 | Transition table | Agreed |
