@@ -186,12 +186,13 @@ These are not product features.
 | ID | Assumption or question | Working assumption | Follow-up |
 | --- | --- | --- | --- |
 | A1 | Number of concurrent users at peak | 10 (4 technicians, the manager, about 5 requesters), used in NFR-01 | Client |
-| A2 | How long is one working day? | 9 working hours (08:30–17:30, no lunch break excluded) | Client |
+| A2 | How long is one working day? Is a lunch break (for example 12:30–13:30) excluded? | 9 working hours (08:30–17:30, no lunch break excluded) | Client (raised in PR review) |
 | A3 | Do public holidays count as working days? | Ignored in the MVP; Monday–Friday only | Client |
 | A4 | Who moves a Reopened ticket to In Progress? | The assigned technician | Client |
 | A5 | Is a ticket overdue exactly at the deadline? | No; overdue only after the deadline | Client |
 | A6 | What happens to tickets of a technician who is deactivated? | Open tickets return to New and must be reassigned | Client |
 | A7 | Can the manager also act as a technician? | No; roles are separate in the MVP | Client |
+| A8 | When two managers assign the same New ticket at the same time, is the first one kept (scenario S3)? | First assignment wins; the second is rejected | Client (raised in PR review) |
 
 ## 11 Models
 
@@ -221,3 +222,4 @@ The full traceability matrix (requirement → story → test) is a separate docu
 | Version | Date | Change | Author |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-16 | First draft from backlog v1 and the elicitation records | Draft by Claude, to be reviewed by the team |
+| 0.2 | 2026-12-16 | Review feedback: lunch-break question added to A2; S3 concurrency added as open question A8 | Kaan Durusoy |
