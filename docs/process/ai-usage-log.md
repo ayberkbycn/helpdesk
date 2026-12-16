@@ -11,6 +11,8 @@ Every member adds a row when AI output is adopted into requirements, tests, code
 | 2026-12-15 | Ayberk Bayçın | Claude (Anthropic) | Document analysis of 4 public help desk sources (Elicitation 2) | Findings F1–F10 and 4 added interview questions | Sources to be checked by the team: _to fill_ |
 | 2026-12-15 | Ayberk Bayçın | Claude (Anthropic) | Generate simulated client answers for the elicitation interview (instructor asked for an AI-simulated client) | Interview record, findings I1–I13 | Labeled as simulated in the record; answers checked against the client profile by: _to fill_ |
 | 2026-12-15 | Ayberk Bayçın | Claude (Anthropic) | Draft prioritized stories, acceptance criteria and NFR candidates | backlog-v1.md | Reviewed by the team: _to fill_ |
+| 2026-12-16 | Kaan Durusoy | Claude (Anthropic) | HD-5: empty domain skeleton for the TDD cycle | TicketStatus, InvalidStatusTransitionException, Ticket (no behaviour) | Compiled with mvn compile; behaviour will be written test-first by the team |
+| 2026-12-16 | Kaan Durusoy | Claude (Anthropic) | HD-5: first RED test for US-13 acceptance criterion 2 (New cannot be closed directly) | TicketStatusTransitionTest.newTicketCannotBeClosedDirectly | Checked against backlog-v1 US-13 criterion 2, not against the implementation; failed as expected (nothing thrown) |
 
 ## Rules we follow
 
