@@ -1,0 +1,30 @@
+@startuml sequence-reopen-rejected
+' HD-20 – Sequence 2: requester reopens a ticket (alternative and failure paths)
+' Requirements: SR-09, SR-01, SR-14; scenario S2
+actor Requester
+participant "TicketController" as C
+participant "TicketService" as S
+participant "TicketRepository" as R
+participant "Ticket" as T
+
+Requester -> C : POST /tickets/{id}/reopen
+C -> S : reopen(id, requester)
+S -> R : findById(id)
+R --> S : ticket (RESOLVED)
+
+alt requester is not the owner
+  S --> C : AccessDeniedException
+  C --> Requester : 403 Forbidden\n(ticket unchanged)
+else reopenCount < 2
+  S -> T : changeStatus(REOPENED, requester)
+  T -> T : status = REOPENED\nreopenCount + 1\nadd StatusChange
+  S -> R : save(ticket)
+  C --> Requester : 200 OK (REOPENED)
+else reopenCount == 2 (limit reached)
+  S -> T : changeStatus(REOPENED, requester)
+  T --> S : InvalidStatusTransitionException\n("RESOLVED -> REOPENED: reopen limit reached")
+  note right of T : status stays RESOLVED,\nreopenCount stays 2,\nnothing is saved
+  S --> C : exception
+  C --> Requester : 409 Conflict\n"Open a new ticket"
+end
+@enduml

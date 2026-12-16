@@ -1,0 +1,96 @@
+@startuml class
+' HD-20 – Core domain class diagram (SRS v0.2)
+hide empty members
+
+enum Role {
+  REQUESTER
+  TECHNICIAN
+  MANAGER
+}
+
+enum TicketStatus {
+  NEW
+  ASSIGNED
+  IN_PROGRESS
+  RESOLVED
+  REOPENED
+  CLOSED
+  CANCELLED
+}
+
+enum Priority {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum Category {
+  HARDWARE
+  NETWORK
+  ACCOUNT_AND_ACCESS
+  SOFTWARE
+  CLASSROOM_EQUIPMENT
+}
+
+class User {
+  id
+  name
+  role : Role
+  active : boolean
+}
+
+class Ticket {
+  id
+  title
+  description
+  location
+  category : Category
+  status : TicketStatus
+  priority : Priority [0..1]
+  createdAt
+  prioritySetAt [0..1]
+  resolvedAt [0..1]
+  resolutionNote [0..1]
+  reopenCount : int
+  --
+  changeStatus(target, actor)
+  setPriority(priority, actor)
+  assign(technician, actor)
+  isOverdue(now) : boolean
+}
+
+class StatusChange {
+  oldStatus : TicketStatus
+  newStatus : TicketStatus
+  changedAt
+}
+
+class DeadlineCalculator {
+  responseDeadline(prioritySetAt, priority)
+  resolutionDeadline(prioritySetAt, priority)
+}
+
+class WorkingCalendar {
+  Mon–Fri 08:30–17:30
+  Europe/Istanbul
+  addWorkingTime(start, duration)
+}
+
+class InvalidStatusTransitionException
+class "java.time.Clock" as Clock
+
+Ticket "0..*" --> "1" User : owner (requester) >
+Ticket "0..*" --> "0..1" User : assignee (technician) >
+Ticket "1" *-- "0..*" StatusChange : history >
+StatusChange "0..*" --> "1" User : changedBy >
+Ticket ..> DeadlineCalculator : uses
+DeadlineCalculator --> WorkingCalendar
+DeadlineCalculator ..> Clock : reads time
+Ticket ..> InvalidStatusTransitionException : throws
+
+note bottom of Ticket
+  Allowed transitions and actors: SRS DT-1.
+  Closed and Cancelled are final (SR-02).
+  reopenCount <= 2 (SR-09).
+end note
+@enduml
