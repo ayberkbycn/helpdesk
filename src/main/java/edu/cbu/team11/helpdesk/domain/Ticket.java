@@ -9,6 +9,9 @@ public class Ticket {
     }
 
     public void changeStatus(TicketStatus target) {
-        // behaviour intentionally missing (TDD: added after the RED test)
+        if (status == TicketStatus.NEW && target == TicketStatus.CLOSED) {
+            throw new InvalidStatusTransitionException();
+        }
+        status = target;
     }
 }
