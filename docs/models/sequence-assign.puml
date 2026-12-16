@@ -1,0 +1,35 @@
+@startuml sequence-assign
+' HD-20 – Sequence 1: manager sets priority and assigns a ticket (normal path)
+' Requirements: SR-04, SR-05, SR-11, SR-16
+actor Manager
+participant "TicketController" as C
+participant "TicketService" as S
+participant "TicketRepository" as R
+participant "Ticket" as T
+participant "DeadlineCalculator" as D
+participant "Clock" as K
+
+Manager -> C : PUT /tickets/{id}/priority (HIGH)
+C -> S : setPriority(id, HIGH, manager)
+S -> R : findById(id)
+R --> S : ticket (NEW)
+S -> T : setPriority(HIGH, manager)
+T -> K : now()
+K --> T : Fri 17:00
+T -> D : responseDeadline(Fri 17:00, HIGH)
+D --> T : Mon 09:00
+T -> D : resolutionDeadline(Fri 17:00, HIGH)
+D --> T : Mon 17:00
+S -> R : save(ticket)
+C --> Manager : 200 OK (deadlines)
+
+Manager -> C : POST /tickets/{id}/assign (technician)
+C -> S : assign(id, technicianId, manager)
+S -> R : findById(id), findUser(technicianId)
+R --> S : ticket (NEW), technician (active)
+S -> T : assign(technician, manager)
+T -> T : check DT-1 row 1\n(manager, NEW -> ASSIGNED, active)
+T -> T : status = ASSIGNED\nadd StatusChange
+S -> R : save(ticket)
+C --> Manager : 200 OK (ASSIGNED)
+@enduml

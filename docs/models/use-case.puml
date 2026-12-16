@@ -1,0 +1,57 @@
+@startuml use-case
+' HD-20 – Use case diagram (SRS v0.2, UR-01..UR-06)
+left to right direction
+skinparam packageStyle rectangle
+
+actor Requester
+actor Technician
+actor Manager
+actor "Scheduler\n(daily job)" as Scheduler
+
+rectangle "IT Help Desk System" {
+  usecase "Create ticket\n(UR-01, SR-03)" as UC1
+  usecase "View own tickets\n(UR-02, SR-14)" as UC2
+  usecase "Cancel ticket\n(SR-10)" as UC3
+  usecase "Confirm resolution\n(SR-08)" as UC4
+  usecase "Reopen ticket\n(SR-09)" as UC5
+  usecase "Set priority\n(UR-03, SR-04)" as UC6
+  usecase "Assign ticket\n(UR-03, SR-05)" as UC7
+  usecase "Close reopened ticket\n(DT-1 row 8)" as UC8
+  usecase "View dashboard\n(UR-06, SR-15)" as UC9
+  usecase "Start work\n(UR-04, SR-06)" as UC10
+  usecase "Resolve ticket\n(UR-04, SR-07)" as UC11
+  usecase "Auto-close resolved tickets\n(SR-13)" as UC12
+  usecase "Change status\n(SR-01, DT-1)" as UCS
+  usecase "Calculate deadlines\n(SR-11)" as UCD
+}
+
+Requester --> UC1
+Requester --> UC2
+Requester --> UC3
+Requester --> UC4
+Requester --> UC5
+Manager --> UC6
+Manager --> UC7
+Manager --> UC4
+Manager --> UC8
+Manager --> UC9
+Technician --> UC10
+Technician --> UC11
+Scheduler --> UC12
+
+UC3 ..> UCS : <<include>>
+UC4 ..> UCS : <<include>>
+UC5 ..> UCS : <<include>>
+UC7 ..> UCS : <<include>>
+UC8 ..> UCS : <<include>>
+UC10 ..> UCS : <<include>>
+UC11 ..> UCS : <<include>>
+UC12 ..> UCS : <<include>>
+UC6 ..> UCD : <<include>>
+
+note right of Manager
+  The department head is a stakeholder
+  but not an actor: affected by outages,
+  does not use the system.
+end note
+@enduml

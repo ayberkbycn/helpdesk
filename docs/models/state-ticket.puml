@@ -1,0 +1,23 @@
+@startuml state-ticket
+' HD-20 – Ticket lifecycle (SRS DT-1, SR-01, SR-02, SR-09, SR-13)
+hide empty description
+state "In Progress" as InProgress
+
+[*] --> New : create\n[requester, mandatory fields]
+New --> Assigned : assign\n[manager, active technician]
+New --> Cancelled : cancel\n[owner]
+Assigned --> InProgress : start work\n[assigned technician]
+InProgress --> Resolved : resolve\n[assigned technician, note not empty]
+Resolved --> Closed : confirm\n[owner or manager]
+Resolved --> Closed : auto-close\n[7 calendar days, no action]
+Resolved --> Reopened : reopen\n[owner, reopenCount < 2]\n/ reopenCount + 1
+Reopened --> InProgress : start work\n[assigned technician]
+Reopened --> Closed : close\n[manager]
+Closed --> [*]
+Cancelled --> [*]
+
+
+note right of Closed : Final state:\nevery change rejected (SR-02)
+note right of Cancelled : Final state:\nevery change rejected (SR-02)
+note left of Resolved : reopen with reopenCount = 2\nis rejected, stays Resolved
+@enduml
