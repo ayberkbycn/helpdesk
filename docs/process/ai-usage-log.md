@@ -13,6 +13,7 @@ Every member adds a row when AI output is adopted into requirements, tests, code
 | 2026-12-15 | Ayberk Bayçın | Claude (Anthropic) | Draft prioritized stories, acceptance criteria and NFR candidates | backlog-v1.md | Reviewed by the team: _to fill_ |
 | 2026-12-16 | Kaan Durusoy | Claude (Anthropic) | HD-5: empty domain skeleton for the TDD cycle | TicketStatus, InvalidStatusTransitionException, Ticket (no behaviour) | Compiled with mvn compile; behaviour will be written test-first by the team |
 | 2026-12-16 | Kaan Durusoy | Claude (Anthropic) | HD-5: first RED test for US-13 acceptance criterion 2 (New cannot be closed directly) | TicketStatusTransitionTest.newTicketCannotBeClosedDirectly | Checked against backlog-v1 US-13 criterion 2, not against the implementation; failed as expected (nothing thrown) |
+| 2026-12-16 | Kaan Durusoy | Claude (Anthropic) | HD-18: RED test for US-13 acceptance criterion 3 (a Cancelled ticket cannot change status); also suggested review-comment examples for PR #3 | TicketStatusTransitionTest.cancelledTicketCannotChangeStatus; example review comments (reviewers were told to use their own words) | Test checked against backlog-v1 US-13 criterion 3, not against the implementation; failed as expected (nothing thrown) |
 
 ## Rules we follow
 
