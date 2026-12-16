@@ -29,3 +29,5 @@ Reviewed by the team on: _to fill_.
 - The state diagram and DT-1 in the SRS must list the same transitions. A change to one is a change to both,
   recorded in the SRS change history.
 - HTTP paths and status codes in the sequence diagrams are a first design, not yet implemented.
+- The class diagram shows the planned signatures. In the current code `Ticket.changeStatus` takes only the target
+  status; the `actor` parameter is added when the role checks of DT-1 are implemented (raised in PR review).
