@@ -5,6 +5,9 @@ public class Ticket {
     private TicketStatus status = TicketStatus.NEW;
 
     public static Ticket create(String title, Category category, String description, String location) {
+        if (title == null || title.isBlank()) {
+            throw new MissingFieldsException();
+        }
         return new Ticket();
     }
 
