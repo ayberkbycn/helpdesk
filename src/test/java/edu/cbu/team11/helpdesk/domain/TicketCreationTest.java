@@ -45,4 +45,12 @@ class TicketCreationTest {
 
         assertEquals(List.of("title", "location"), exception.getMissingFields());
     }
+
+    @Test
+    void ticketWithAllMandatoryFieldsIsCreated() {
+        Ticket ticket = Ticket.create("Projector broken", Category.HARDWARE,
+                "Projector does not turn on", "Building B, Room 204");
+
+        assertEquals(TicketStatus.NEW, ticket.getStatus());
+    }
 }
