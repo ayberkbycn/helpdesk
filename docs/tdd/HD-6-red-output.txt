@@ -1,0 +1,15 @@
+Excerpt copied from the terminal (mvn test, 17 December 2026, 20:34, branch HD-6-set-priority):
+
+[INFO] Results:
+[INFO]
+[ERROR] Failures:
+[ERROR]   TicketPriorityTest.nonManagerCannotSetPriority:20 Expected edu.cbu.team11.helpdesk.domain.UnauthorizedActionException to be thrown, but nothing was thrown.
+[INFO]
+[ERROR] Tests run: 9, Failures: 1, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.638 s
+[INFO] Finished at: 2026-12-17T20:34:30+03:00
+[INFO] ------------------------------------------------------------------------
