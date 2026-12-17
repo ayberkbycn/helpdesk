@@ -7,6 +7,7 @@ public class Ticket {
 
     private TicketStatus status = TicketStatus.NEW;
     private Priority priority;
+    private User assignee;
 
     public static Ticket create(String title, Category category, String description, String location) {
         List<String> missing = new ArrayList<>();
@@ -39,6 +40,13 @@ public class Ticket {
     public void setPriority(Priority priority, User actor) {
         requireManager(actor);
         this.priority = priority;
+    }
+
+    public User getAssignee() {
+        return assignee;
+    }
+
+    public void assign(User technician, User actor) {
     }
 
     private static void requireManager(User actor) {
