@@ -31,6 +31,13 @@ public class Ticket {
         return value == null || value.isBlank();
     }
 
+    public Priority getPriority() {
+        return null;
+    }
+
+    public void setPriority(Priority priority, User actor) {
+    }
+
     public TicketStatus getStatus() {
         return status;
     }
