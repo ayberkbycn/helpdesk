@@ -12,4 +12,25 @@ class TicketCreationTest {
                 () -> Ticket.create("", Category.HARDWARE,
                         "Projector does not turn on", "Building B, Room 204"));
     }
+
+    @Test
+    void ticketWithoutCategoryIsRejected() {
+        assertThrows(MissingFieldsException.class,
+                () -> Ticket.create("Projector broken", null,
+                        "Projector does not turn on", "Building B, Room 204"));
+    }
+
+    @Test
+    void ticketWithoutDescriptionIsRejected() {
+        assertThrows(MissingFieldsException.class,
+                () -> Ticket.create("Projector broken", Category.HARDWARE,
+                        "   ", "Building B, Room 204"));
+    }
+
+    @Test
+    void ticketWithoutLocationIsRejected() {
+        assertThrows(MissingFieldsException.class,
+                () -> Ticket.create("Projector broken", Category.HARDWARE,
+                        "Projector does not turn on", null));
+    }
 }
