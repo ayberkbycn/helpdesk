@@ -6,6 +6,7 @@ import java.util.List;
 public class Ticket {
 
     private TicketStatus status = TicketStatus.NEW;
+    private Priority priority;
 
     public static Ticket create(String title, Category category, String description, String location) {
         List<String> missing = new ArrayList<>();
@@ -32,13 +33,14 @@ public class Ticket {
     }
 
     public Priority getPriority() {
-        return null;
+        return priority;
     }
 
     public void setPriority(Priority priority, User actor) {
 	if (actor.role() != Role.MANAGER) {
             throw new UnauthorizedActionException();
         }
+        this.priority = priority;
     }
 
     public TicketStatus getStatus() {
