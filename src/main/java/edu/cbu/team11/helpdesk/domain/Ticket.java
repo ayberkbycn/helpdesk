@@ -8,6 +8,15 @@ public class Ticket {
         if (title == null || title.isBlank()) {
             throw new MissingFieldsException();
         }
+        if (category == null) {
+            throw new MissingFieldsException();
+        }
+        if (description == null || description.isBlank()) {
+            throw new MissingFieldsException();
+        }
+        if (location == null || location.isBlank()) {
+            throw new MissingFieldsException();
+        }
         return new Ticket();
     }
 
