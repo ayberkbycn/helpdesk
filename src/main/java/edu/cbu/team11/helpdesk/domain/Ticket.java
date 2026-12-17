@@ -5,19 +5,14 @@ public class Ticket {
     private TicketStatus status = TicketStatus.NEW;
 
     public static Ticket create(String title, Category category, String description, String location) {
-        if (title == null || title.isBlank()) {
-            throw new MissingFieldsException();
-        }
-        if (category == null) {
-            throw new MissingFieldsException();
-        }
-        if (description == null || description.isBlank()) {
-            throw new MissingFieldsException();
-        }
-        if (location == null || location.isBlank()) {
+        if (isMissing(title) || category == null || isMissing(description) || isMissing(location)) {
             throw new MissingFieldsException();
         }
         return new Ticket();
+    }
+
+    private static boolean isMissing(String value) {
+        return value == null || value.isBlank();
     }
 
     public TicketStatus getStatus() {
