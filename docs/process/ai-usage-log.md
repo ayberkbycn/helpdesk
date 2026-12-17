@@ -17,6 +17,7 @@ Every member adds a row when AI output is adopted into requirements, tests, code
 | 2026-12-16 | Kaan Durusoy | Claude (Anthropic) | HD-19: draft SRS v1 from backlog-v1 and the elicitation records | docs/requirements/srs-v1.md; correction of finding I1 in the interview record (five → four mandatory fields, matching answer B1) | Team review: _to fill_ (check every requirement against backlog-v1, the interview record and the project guide) |
 | 2026-12-16 | Kaan Durusoy | Claude (Anthropic) | HD-20: draft UML models (use case, class, 2 sequence, state) from SRS v0.2 | docs/models/*.puml and README | Team review: _to fill_ (check state diagram against DT-1 and the class diagram against the domain code) |
 | 2026-12-16 | Kaan Durusoy | Claude (Anthropic) | HD-20: suggested review-comment topics and example wording for the UML pull request (changeStatus signature, HTTP codes) | Example comments, reworded by the reviewers | Reviewers checked the diagrams themselves before commenting: _to fill_ |
+| 2026-12-17 | Onur Fidan | Claude (Anthropic) | HD-4: skeleton, tests and production code for US-01 criterion 2 (mandatory fields, missing fields reported by name); three RED-GREEN cycles and one refactoring; draft of the TDD record | Category, MissingFieldsException, Ticket.create, TicketCreationTest (5 tests), docs/tdd/HD-4-title-required.md | Every RED and GREEN step run locally by the member (outputs in docs/tdd/HD-4-*.txt); tests compared with backlog-v1 US-01 criterion 2 and SR-03 by the member; no corrections were needed |
 
 ## Rules we follow
 

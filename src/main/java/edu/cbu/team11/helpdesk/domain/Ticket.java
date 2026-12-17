@@ -1,8 +1,35 @@
 package edu.cbu.team11.helpdesk.domain;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Ticket {
 
     private TicketStatus status = TicketStatus.NEW;
+
+    public static Ticket create(String title, Category category, String description, String location) {
+        List<String> missing = new ArrayList<>();
+        if (isMissing(title)) {
+            missing.add("title");
+        }
+        if (category == null) {
+            missing.add("category");
+        }
+        if (isMissing(description)) {
+            missing.add("description");
+        }
+        if (isMissing(location)) {
+            missing.add("location");
+        }
+        if (!missing.isEmpty()) {
+            throw new MissingFieldsException(missing);
+        }
+        return new Ticket();
+    }
+
+    private static boolean isMissing(String value) {
+        return value == null || value.isBlank();
+    }
 
     public TicketStatus getStatus() {
         return status;
