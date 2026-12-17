@@ -4,6 +4,10 @@ public class Ticket {
 
     private TicketStatus status = TicketStatus.NEW;
 
+    public static Ticket create(String title, Category category, String description, String location) {
+        return new Ticket();
+    }
+
     public TicketStatus getStatus() {
         return status;
     }
