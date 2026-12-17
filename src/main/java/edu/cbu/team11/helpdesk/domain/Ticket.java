@@ -48,6 +48,9 @@ public class Ticket {
 
     public void assign(User technician, User actor) {
         requireManager(actor);
+        if (status != TicketStatus.NEW) {
+            throw new InvalidStatusTransitionException();
+        }
         if (technician.role() != Role.TECHNICIAN || !technician.active()) {
             throw new InvalidAssigneeException();
         }
