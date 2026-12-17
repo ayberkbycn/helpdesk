@@ -46,4 +46,26 @@ class TicketAssignmentTest {
         assertEquals(TicketStatus.NEW, ticket.getStatus());
         assertNull(ticket.getAssignee());
     }
+
+    @Test
+    void inactiveTechnicianCannotBeAssigned() {
+        Ticket ticket = validTicket();
+        User inactiveTechnician = new User("Former Tech", Role.TECHNICIAN, false);
+
+        assertThrows(InvalidAssigneeException.class,
+                () -> ticket.assign(inactiveTechnician, manager));
+        assertEquals(TicketStatus.NEW, ticket.getStatus());
+        assertNull(ticket.getAssignee());
+    }
+
+    @Test
+    void userWhoIsNotTechnicianCannotBeAssigned() {
+        Ticket ticket = validTicket();
+        User requester = new User("Requester", Role.REQUESTER);
+
+        assertThrows(InvalidAssigneeException.class,
+                () -> ticket.assign(requester, manager));
+        assertEquals(TicketStatus.NEW, ticket.getStatus());
+        assertNull(ticket.getAssignee());
+    }
 }
