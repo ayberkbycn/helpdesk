@@ -96,3 +96,4 @@ authority); requesters can explain urgency in the description.
 | What happens to a technician's tickets when the technician is deactivated? | Their open tickets return to New and must be reassigned | Client |
 | Can the manager also act as a technician? | No; the three roles are separate in the MVP | Client |
 | How many people use the system at the same time at peak? | 10 concurrent users (4 technicians, the manager, about 5 requesters); used in NFR-01 | Client |
+| Can the manager change a ticket's priority after it is set (for example HIGH to LOW)? Are the deadlines recalculated? (raised in PR #8 review, 2026-12-17) | Yes; the new priority replaces the old one and the deadlines are recalculated from the time of the change | Client, before HD-12 (US-11) |
