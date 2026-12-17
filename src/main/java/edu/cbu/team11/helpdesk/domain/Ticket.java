@@ -36,6 +36,9 @@ public class Ticket {
     }
 
     public void setPriority(Priority priority, User actor) {
+	if (actor.role() != Role.MANAGER) {
+            throw new UnauthorizedActionException();
+        }
     }
 
     public TicketStatus getStatus() {
