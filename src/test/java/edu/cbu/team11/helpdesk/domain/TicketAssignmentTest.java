@@ -3,6 +3,8 @@ package edu.cbu.team11.helpdesk.domain;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class TicketAssignmentTest {
 
@@ -22,5 +24,26 @@ class TicketAssignmentTest {
 
         assertEquals(TicketStatus.ASSIGNED, ticket.getStatus());
         assertEquals(technician, ticket.getAssignee());
+    }
+
+    @Test
+    void technicianCannotAssignTicket() {
+        Ticket ticket = validTicket();
+
+        assertThrows(UnauthorizedActionException.class,
+                () -> ticket.assign(technician, technician));
+        assertEquals(TicketStatus.NEW, ticket.getStatus());
+        assertNull(ticket.getAssignee());
+    }
+
+    @Test
+    void requesterCannotAssignTicket() {
+        Ticket ticket = validTicket();
+        User requester = new User("Requester", Role.REQUESTER);
+
+        assertThrows(UnauthorizedActionException.class,
+                () -> ticket.assign(technician, requester));
+        assertEquals(TicketStatus.NEW, ticket.getStatus());
+        assertNull(ticket.getAssignee());
     }
 }
