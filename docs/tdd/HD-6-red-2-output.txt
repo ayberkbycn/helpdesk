@@ -1,0 +1,20 @@
+Surefire report target/surefire-reports/edu.cbu.team11.helpdesk.domain.TicketPriorityTest.txt
+(mvn test, 17 December 2026, 20:38, branch HD-6-set-priority, after the cycle-2 RED test was added)
+
+-------------------------------------------------------------------------------
+Test set: edu.cbu.team11.helpdesk.domain.TicketPriorityTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.038 s <<< FAILURE! -- in edu.cbu.team11.helpdesk.domain.TicketPriorityTest
+edu.cbu.team11.helpdesk.domain.TicketPriorityTest.managerCanSetPriority -- Time elapsed: 0.027 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <HIGH> but was: <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at edu.cbu.team11.helpdesk.domain.TicketPriorityTest.managerCanSetPriority(TicketPriorityTest.java:33)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
