@@ -60,14 +60,14 @@ Tests run: 10, Failures: 1, Errors: 0, Skipped: 0
 - **What was implemented:** a `priority` field on `Ticket`; `setPriority` stores the value after the role
   check and `getPriority()` returns it.
 - **Passing output:** local `mvn test`: `Tests run: 10, Failures: 0, Errors: 0` (17 December 2026, 20:40).
-  CI run link: _to fill after the pull request is opened_
+  CI run on pull request #8 (head of the branch, after the refactoring): [run 50117632468](https://github.com/ayberkbycn/helpdesk/actions/runs/50117632468/job/154530988320)
 
 ## REFACTOR
 
 - **Commit:** [66cfe2f](https://github.com/ayberkbycn/helpdesk/commit/66cfe2f). The role check was extracted from
   `setPriority` into the private helper `requireManager(User actor)`, because the same manager-only rule is
   planned for assignment (US-05) and closing a Reopened ticket (US-13 criterion 4). No test was changed.
-- **Tests still green:** local `mvn test` after the refactoring: `Tests run: 10, Failures: 0, Errors: 0` (17 December 2026, 20:43). CI run link: _to fill after the pull request is opened_
+- **Tests still green:** local `mvn test` after the refactoring: `Tests run: 10, Failures: 0, Errors: 0` (17 December 2026, 20:43). CI run on pull request #8 (head of the branch, after the refactoring): [run 50117632468](https://github.com/ayberkbycn/helpdesk/actions/runs/50117632468/job/154530988320)
 
 ## Scope
 
