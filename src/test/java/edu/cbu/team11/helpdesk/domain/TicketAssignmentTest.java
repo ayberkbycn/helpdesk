@@ -68,4 +68,16 @@ class TicketAssignmentTest {
         assertEquals(TicketStatus.NEW, ticket.getStatus());
         assertNull(ticket.getAssignee());
     }
+
+    @Test
+    void ticketThatIsNotNewCannotBeAssignedAgain() {
+        Ticket ticket = validTicket();
+        ticket.assign(technician, manager);
+        User otherTechnician = new User("Other Tech", Role.TECHNICIAN);
+
+        assertThrows(InvalidStatusTransitionException.class,
+                () -> ticket.assign(otherTechnician, manager));
+        assertEquals(TicketStatus.ASSIGNED, ticket.getStatus());
+        assertEquals(technician, ticket.getAssignee());
+    }
 }
