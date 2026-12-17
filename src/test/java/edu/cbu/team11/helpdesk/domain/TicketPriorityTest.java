@@ -2,6 +2,7 @@ package edu.cbu.team11.helpdesk.domain;
 
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -20,5 +21,15 @@ class TicketPriorityTest {
         assertThrows(UnauthorizedActionException.class,
                 () -> ticket.setPriority(Priority.HIGH, technician));
         assertNull(ticket.getPriority());
+    }
+
+    @Test
+    void managerCanSetPriority() {
+        Ticket ticket = validTicket();
+        User manager = new User("Manager", Role.MANAGER);
+
+        ticket.setPriority(Priority.HIGH, manager);
+
+        assertEquals(Priority.HIGH, ticket.getPriority());
     }
 }
