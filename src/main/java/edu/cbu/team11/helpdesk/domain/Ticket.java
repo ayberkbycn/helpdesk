@@ -47,6 +47,7 @@ public class Ticket {
     }
 
     public void assign(User technician, User actor) {
+        requireManager(actor);
         this.assignee = technician;
         this.status = TicketStatus.ASSIGNED;
     }
