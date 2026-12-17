@@ -30,14 +30,14 @@ Test: `TicketCreationTest.ticketWithoutTitleIsRejected`.
 - **What was implemented:** `Ticket.create` throws `MissingFieldsException` when the title is null or blank;
   otherwise it returns a new ticket. The other mandatory fields were left for the next cycles.
 - **Passing output / CI run:** local `mvn test`: `Tests run: 4, Failures: 0, Errors: 0` (saved in
-  `docs/tdd/HD-4-green-output.txt`). CI run link: _to fill after the pull request is opened_
+  `docs/tdd/HD-4-green-output.txt`). CI: [checks of pull request #7](https://github.com/ayberkbycn/helpdesk/pull/7/checks), run on the head of the branch (c64af28)
 
 ## REFACTOR
 
 - **Commit:** [c91f0d1](https://github.com/ayberkbycn/helpdesk/commit/c91f0d1). After the second cycle repeated the
   null-or-blank check for description and location, the check was extracted into the private helper
   `isMissing` and the four conditions were combined. No test was changed.
-- **Tests still green:** local `mvn test`: `Tests run: 7, Failures: 0, Errors: 0`. CI run link: _to fill after the pull request is opened_
+- **Tests still green:** local `mvn test`: `Tests run: 7, Failures: 0, Errors: 0`. CI: [checks of pull request #7](https://github.com/ayberkbycn/helpdesk/pull/7/checks), run on the head of the branch (c64af28)
 
 ## Further cycles on the same branch
 
@@ -49,6 +49,8 @@ Test: `TicketCreationTest.ticketWithoutTitleIsRejected`.
 | Skeleton | 069109c | `MissingFieldsException.getMissingFields()` added, returning an empty list |
 | RED | 9e63d13 | `missingFieldsAreReportedByName` fails: `expected: <[title, location]> but was: <[]>` |
 | GREEN | 45891ad | All missing fields are collected and reported by name; 8 tests pass |
+| Review | af683a3 | Valid-case test `ticketWithAllMandatoryFieldsIsCreated` added after a review comment on PR #7; it passed immediately (guard test, not a RED-GREEN cycle) |
+| Fix | a1e2c73 | af683a3 was pushed 15 minutes after PR #7 had been merged and did not reach `main`; restored by cherry-pick in HD-23 (defect D-01) |
 
 ## Scope
 
