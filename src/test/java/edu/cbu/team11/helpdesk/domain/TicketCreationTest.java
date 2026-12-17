@@ -1,7 +1,10 @@
 package edu.cbu.team11.helpdesk.domain;
 
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class TicketCreationTest {
@@ -32,5 +35,14 @@ class TicketCreationTest {
         assertThrows(MissingFieldsException.class,
                 () -> Ticket.create("Projector broken", Category.HARDWARE,
                         "Projector does not turn on", null));
+    }
+
+    @Test
+    void missingFieldsAreReportedByName() {
+        MissingFieldsException exception = assertThrows(MissingFieldsException.class,
+                () -> Ticket.create("", Category.HARDWARE,
+                        "Projector does not turn on", "  "));
+
+        assertEquals(List.of("title", "location"), exception.getMissingFields());
     }
 }
