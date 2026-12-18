@@ -1,5 +1,7 @@
 package edu.cbu.team11.helpdesk.domain;
 
+import java.time.Clock;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,6 +15,7 @@ public class Ticket {
     private String description;
     private String location;
     private User owner;
+    private Instant createdAt;
 
     public static Ticket create(String title, Category category, String description, String location) {
         List<String> missing = new ArrayList<>();
@@ -46,6 +49,11 @@ public class Ticket {
         return ticket;
     }
 
+    public static Ticket create(User requester, String title, Category category,
+            String description, String location, Clock clock) {
+        return create(requester, title, category, description, location);
+    }
+
     private static boolean isMissing(String value) {
         return value == null || value.isBlank();
     }
@@ -68,6 +76,10 @@ public class Ticket {
 
     public User getOwner() {
         return owner;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
     }
 
     public Priority getPriority() {
