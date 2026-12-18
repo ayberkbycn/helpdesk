@@ -12,6 +12,7 @@ public class Ticket {
     private Category category;
     private String description;
     private String location;
+    private User owner;
 
     public static Ticket create(String title, Category category, String description, String location) {
         List<String> missing = new ArrayList<>();
@@ -38,6 +39,11 @@ public class Ticket {
         return ticket;
     }
 
+    public static Ticket create(User requester, String title, Category category,
+            String description, String location) {
+        return create(title, category, description, location);
+    }
+
     private static boolean isMissing(String value) {
         return value == null || value.isBlank();
     }
@@ -56,6 +62,10 @@ public class Ticket {
 
     public String getLocation() {
         return location;
+    }
+
+    public User getOwner() {
+        return owner;
     }
 
     public Priority getPriority() {
