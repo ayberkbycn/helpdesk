@@ -59,6 +59,7 @@ public class Ticket {
     }
 
     public void startWork(User actor) {
+        this.status = TicketStatus.IN_PROGRESS;
     }
 
     private static void requireManager(User actor) {
