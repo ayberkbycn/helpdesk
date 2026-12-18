@@ -59,6 +59,9 @@ public class Ticket {
     }
 
     public void startWork(User actor) {
+        if (status != TicketStatus.ASSIGNED) {
+            throw new InvalidStatusTransitionException();
+        }
         if (!actor.equals(assignee)) {
             throw new UnauthorizedActionException();
         }
