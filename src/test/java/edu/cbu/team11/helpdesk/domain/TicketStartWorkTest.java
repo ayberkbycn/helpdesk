@@ -44,4 +44,24 @@ class TicketStartWorkTest {
                 () -> ticket.startWork(manager));
         assertEquals(TicketStatus.ASSIGNED, ticket.getStatus());
     }
+
+    @Test
+    void workCannotBeStartedOnNewTicket() {
+        Ticket ticket = Ticket.create("Projector broken", Category.HARDWARE,
+                "Projector does not turn on", "Building B, Room 204");
+
+        assertThrows(InvalidStatusTransitionException.class,
+                () -> ticket.startWork(technician));
+        assertEquals(TicketStatus.NEW, ticket.getStatus());
+    }
+
+    @Test
+    void workCannotBeStartedTwice() {
+        Ticket ticket = assignedTicket();
+        ticket.startWork(technician);
+
+        assertThrows(InvalidStatusTransitionException.class,
+                () -> ticket.startWork(technician));
+        assertEquals(TicketStatus.IN_PROGRESS, ticket.getStatus());
+    }
 }
