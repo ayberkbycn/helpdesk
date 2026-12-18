@@ -1,5 +1,8 @@
 package edu.cbu.team11.helpdesk.domain;
 
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -82,5 +85,16 @@ class TicketCreationTest {
                 "Projector does not turn on", "Building B, Room 204");
 
         assertEquals(requester, ticket.getOwner());
+    }
+
+    @Test
+    void createdTicketRecordsItsCreationTime() {
+        User requester = new User("Requester", Role.REQUESTER);
+        Clock clock = Clock.fixed(Instant.parse("2026-12-18T09:00:00Z"), ZoneOffset.UTC);
+
+        Ticket ticket = Ticket.create(requester, "Projector broken", Category.HARDWARE,
+                "Projector does not turn on", "Building B, Room 204", clock);
+
+        assertEquals(Instant.parse("2026-12-18T09:00:00Z"), ticket.getCreatedAt());
     }
 }
