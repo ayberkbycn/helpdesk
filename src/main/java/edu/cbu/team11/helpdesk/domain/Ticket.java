@@ -58,6 +58,16 @@ public class Ticket {
         this.status = TicketStatus.ASSIGNED;
     }
 
+    public void startWork(User actor) {
+        if (status != TicketStatus.ASSIGNED) {
+            throw new InvalidStatusTransitionException();
+        }
+        if (!actor.equals(assignee)) {
+            throw new UnauthorizedActionException();
+        }
+        this.status = TicketStatus.IN_PROGRESS;
+    }
+
     private static void requireManager(User actor) {
         if (actor.role() != Role.MANAGER) {
             throw new UnauthorizedActionException();
