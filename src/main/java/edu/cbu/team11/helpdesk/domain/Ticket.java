@@ -51,7 +51,9 @@ public class Ticket {
 
     public static Ticket create(User requester, String title, Category category,
             String description, String location, Clock clock) {
-        return create(requester, title, category, description, location);
+        Ticket ticket = create(requester, title, category, description, location);
+        ticket.createdAt = clock.instant();
+        return ticket;
     }
 
     private static boolean isMissing(String value) {
