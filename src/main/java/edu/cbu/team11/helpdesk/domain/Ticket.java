@@ -30,7 +30,12 @@ public class Ticket {
         if (!missing.isEmpty()) {
             throw new MissingFieldsException(missing);
         }
-        return new Ticket();
+        Ticket ticket = new Ticket();
+        ticket.title = title;
+        ticket.category = category;
+        ticket.description = description;
+        ticket.location = location;
+        return ticket;
     }
 
     private static boolean isMissing(String value) {
