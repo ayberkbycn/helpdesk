@@ -8,6 +8,10 @@ public class Ticket {
     private TicketStatus status = TicketStatus.NEW;
     private Priority priority;
     private User assignee;
+    private String title;
+    private Category category;
+    private String description;
+    private String location;
 
     public static Ticket create(String title, Category category, String description, String location) {
         List<String> missing = new ArrayList<>();
@@ -31,6 +35,22 @@ public class Ticket {
 
     private static boolean isMissing(String value) {
         return value == null || value.isBlank();
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getLocation() {
+        return location;
     }
 
     public Priority getPriority() {
