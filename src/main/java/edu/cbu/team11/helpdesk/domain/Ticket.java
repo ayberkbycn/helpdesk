@@ -58,6 +58,9 @@ public class Ticket {
         this.status = TicketStatus.ASSIGNED;
     }
 
+    public void startWork(User actor) {
+    }
+
     private static void requireManager(User actor) {
         if (actor.role() != Role.MANAGER) {
             throw new UnauthorizedActionException();
