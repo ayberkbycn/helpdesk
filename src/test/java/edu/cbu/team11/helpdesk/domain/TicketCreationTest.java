@@ -5,6 +5,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class TicketCreationTest {
@@ -63,5 +64,13 @@ class TicketCreationTest {
         assertEquals(Category.HARDWARE, ticket.getCategory());
         assertEquals("Projector does not turn on", ticket.getDescription());
         assertEquals("Building B, Room 204", ticket.getLocation());
+    }
+
+    @Test
+    void newTicketHasNoPriority() {
+        Ticket ticket = Ticket.create("Projector broken", Category.HARDWARE,
+                "Projector does not turn on", "Building B, Room 204");
+
+        assertNull(ticket.getPriority());
     }
 }
