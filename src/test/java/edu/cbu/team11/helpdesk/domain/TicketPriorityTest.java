@@ -9,8 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class TicketPriorityTest {
 
     private Ticket validTicket() {
-        return Ticket.create("Projector broken", Category.HARDWARE,
-                "Projector does not turn on", "Building B, Room 204");
+        return TicketFixtures.newTicket();
     }
 
     @Test

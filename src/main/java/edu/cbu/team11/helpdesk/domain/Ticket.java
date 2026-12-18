@@ -17,7 +17,8 @@ public class Ticket {
     private User owner;
     private Instant createdAt;
 
-    public static Ticket create(String title, Category category, String description, String location) {
+    public static Ticket create(User requester, String title, Category category,
+            String description, String location, Clock clock) {
         List<String> missing = new ArrayList<>();
         if (isMissing(title)) {
             missing.add("title");
@@ -39,19 +40,7 @@ public class Ticket {
         ticket.category = category;
         ticket.description = description;
         ticket.location = location;
-        return ticket;
-    }
-
-    public static Ticket create(User requester, String title, Category category,
-            String description, String location) {
-        Ticket ticket = create(title, category, description, location);
         ticket.owner = requester;
-        return ticket;
-    }
-
-    public static Ticket create(User requester, String title, Category category,
-            String description, String location, Clock clock) {
-        Ticket ticket = create(requester, title, category, description, location);
         ticket.createdAt = clock.instant();
         return ticket;
     }
