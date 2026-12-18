@@ -3,6 +3,7 @@ package edu.cbu.team11.helpdesk.domain;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class TicketStartWorkTest {
 
@@ -23,5 +24,24 @@ class TicketStartWorkTest {
         ticket.startWork(technician);
 
         assertEquals(TicketStatus.IN_PROGRESS, ticket.getStatus());
+    }
+
+    @Test
+    void otherTechnicianCannotStartWork() {
+        Ticket ticket = assignedTicket();
+        User otherTechnician = new User("Other Tech", Role.TECHNICIAN);
+
+        assertThrows(UnauthorizedActionException.class,
+                () -> ticket.startWork(otherTechnician));
+        assertEquals(TicketStatus.ASSIGNED, ticket.getStatus());
+    }
+
+    @Test
+    void managerCannotStartWork() {
+        Ticket ticket = assignedTicket();
+
+        assertThrows(UnauthorizedActionException.class,
+                () -> ticket.startWork(manager));
+        assertEquals(TicketStatus.ASSIGNED, ticket.getStatus());
     }
 }
