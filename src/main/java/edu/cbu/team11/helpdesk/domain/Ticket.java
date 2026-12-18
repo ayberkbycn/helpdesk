@@ -59,6 +59,9 @@ public class Ticket {
     }
 
     public void startWork(User actor) {
+        if (!actor.equals(assignee)) {
+            throw new UnauthorizedActionException();
+        }
         this.status = TicketStatus.IN_PROGRESS;
     }
 
