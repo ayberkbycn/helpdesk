@@ -53,4 +53,15 @@ class TicketCreationTest {
 
         assertEquals(TicketStatus.NEW, ticket.getStatus());
     }
+
+    @Test
+    void createdTicketKeepsItsFields() {
+        Ticket ticket = Ticket.create("Projector broken", Category.HARDWARE,
+                "Projector does not turn on", "Building B, Room 204");
+
+        assertEquals("Projector broken", ticket.getTitle());
+        assertEquals(Category.HARDWARE, ticket.getCategory());
+        assertEquals("Projector does not turn on", ticket.getDescription());
+        assertEquals("Building B, Room 204", ticket.getLocation());
+    }
 }
