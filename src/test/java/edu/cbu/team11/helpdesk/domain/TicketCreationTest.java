@@ -73,4 +73,14 @@ class TicketCreationTest {
 
         assertNull(ticket.getPriority());
     }
+
+    @Test
+    void createdTicketIsOwnedByItsRequester() {
+        User requester = new User("Requester", Role.REQUESTER);
+
+        Ticket ticket = Ticket.create(requester, "Projector broken", Category.HARDWARE,
+                "Projector does not turn on", "Building B, Room 204");
+
+        assertEquals(requester, ticket.getOwner());
+    }
 }
