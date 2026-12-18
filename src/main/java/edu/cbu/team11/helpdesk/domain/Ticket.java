@@ -41,7 +41,9 @@ public class Ticket {
 
     public static Ticket create(User requester, String title, Category category,
             String description, String location) {
-        return create(title, category, description, location);
+        Ticket ticket = create(title, category, description, location);
+        ticket.owner = requester;
+        return ticket;
     }
 
     private static boolean isMissing(String value) {
