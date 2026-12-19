@@ -29,4 +29,14 @@ class TicketResolveTest {
 
         assertEquals(TicketStatus.RESOLVED, ticket.getStatus());
     }
+
+    @Test
+    void resolvingRecordsNoteAndResolutionTime() {
+        Ticket ticket = ticketInProgress();
+
+        ticket.resolve("Replaced the projector lamp", technician, resolveClock);
+
+        assertEquals("Replaced the projector lamp", ticket.getResolutionNote());
+        assertEquals(Instant.parse("2026-12-18T11:30:00Z"), ticket.getResolvedAt());
+    }
 }
