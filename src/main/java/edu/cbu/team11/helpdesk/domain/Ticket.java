@@ -111,6 +111,8 @@ public class Ticket {
     }
 
     public void resolve(String note, User actor, Clock clock) {
+        this.resolutionNote = note;
+        this.resolvedAt = clock.instant();
         this.status = TicketStatus.RESOLVED;
     }
 
