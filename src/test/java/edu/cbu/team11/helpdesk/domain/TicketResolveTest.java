@@ -3,10 +3,13 @@ package edu.cbu.team11.helpdesk.domain;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class TicketResolveTest {
 
@@ -38,5 +41,27 @@ class TicketResolveTest {
 
         assertEquals("Replaced the projector lamp", ticket.getResolutionNote());
         assertEquals(Instant.parse("2026-12-18T11:30:00Z"), ticket.getResolvedAt());
+    }
+
+    @Test
+    void ticketCannotBeResolvedWithBlankNote() {
+        Ticket ticket = ticketInProgress();
+
+        MissingFieldsException exception = assertThrows(MissingFieldsException.class,
+                () -> ticket.resolve("   ", technician, resolveClock));
+
+        assertEquals(List.of("resolutionNote"), exception.getMissingFields());
+        assertEquals(TicketStatus.IN_PROGRESS, ticket.getStatus());
+        assertNull(ticket.getResolvedAt());
+    }
+
+    @Test
+    void ticketCannotBeResolvedWithoutNote() {
+        Ticket ticket = ticketInProgress();
+
+        assertThrows(MissingFieldsException.class,
+                () -> ticket.resolve(null, technician, resolveClock));
+        assertEquals(TicketStatus.IN_PROGRESS, ticket.getStatus());
+        assertNull(ticket.getResolvedAt());
     }
 }
