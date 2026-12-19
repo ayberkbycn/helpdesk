@@ -16,6 +16,8 @@ public class Ticket {
     private String location;
     private User owner;
     private Instant createdAt;
+    private String resolutionNote;
+    private Instant resolvedAt;
 
     public static Ticket create(User requester, String title, Category category,
             String description, String location, Clock clock) {
@@ -106,6 +108,17 @@ public class Ticket {
             throw new UnauthorizedActionException();
         }
         this.status = TicketStatus.IN_PROGRESS;
+    }
+
+    public void resolve(String note, User actor, Clock clock) {
+    }
+
+    public String getResolutionNote() {
+        return resolutionNote;
+    }
+
+    public Instant getResolvedAt() {
+        return resolvedAt;
     }
 
     private static void requireManager(User actor) {
