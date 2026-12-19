@@ -11,8 +11,7 @@ class TicketStartWorkTest {
     private final User technician = new User("Tech", Role.TECHNICIAN);
 
     private Ticket assignedTicket() {
-        Ticket ticket = Ticket.create("Projector broken", Category.HARDWARE,
-                "Projector does not turn on", "Building B, Room 204");
+        Ticket ticket = TicketFixtures.newTicket();
         ticket.assign(technician, manager);
         return ticket;
     }
@@ -47,8 +46,7 @@ class TicketStartWorkTest {
 
     @Test
     void workCannotBeStartedOnNewTicket() {
-        Ticket ticket = Ticket.create("Projector broken", Category.HARDWARE,
-                "Projector does not turn on", "Building B, Room 204");
+        Ticket ticket = TicketFixtures.newTicket();
 
         assertThrows(InvalidStatusTransitionException.class,
                 () -> ticket.startWork(technician));
