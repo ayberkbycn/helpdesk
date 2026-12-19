@@ -111,6 +111,9 @@ public class Ticket {
     }
 
     public void resolve(String note, User actor, Clock clock) {
+        if (status != TicketStatus.IN_PROGRESS) {
+            throw new InvalidStatusTransitionException();
+        }
         if (!actor.equals(assignee)) {
             throw new UnauthorizedActionException();
         }
