@@ -111,6 +111,9 @@ public class Ticket {
     }
 
     public void resolve(String note, User actor, Clock clock) {
+        if (!actor.equals(assignee)) {
+            throw new UnauthorizedActionException();
+        }
         if (isMissing(note)) {
             throw new MissingFieldsException(List.of("resolutionNote"));
         }
