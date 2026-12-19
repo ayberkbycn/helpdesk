@@ -85,4 +85,26 @@ class TicketResolveTest {
         assertEquals(TicketStatus.IN_PROGRESS, ticket.getStatus());
         assertNull(ticket.getResolvedAt());
     }
+
+    @Test
+    void assignedTicketCannotBeResolvedBeforeWorkStarts() {
+        Ticket ticket = TicketFixtures.newTicket();
+        ticket.assign(technician, manager);
+
+        assertThrows(InvalidStatusTransitionException.class,
+                () -> ticket.resolve("Replaced the projector lamp", technician, resolveClock));
+        assertEquals(TicketStatus.ASSIGNED, ticket.getStatus());
+        assertNull(ticket.getResolvedAt());
+    }
+
+    @Test
+    void resolvedTicketCannotBeResolvedAgain() {
+        Ticket ticket = ticketInProgress();
+        ticket.resolve("Replaced the projector lamp", technician, resolveClock);
+
+        assertThrows(InvalidStatusTransitionException.class,
+                () -> ticket.resolve("Second note", technician, resolveClock));
+        assertEquals(TicketStatus.RESOLVED, ticket.getStatus());
+        assertEquals("Replaced the projector lamp", ticket.getResolutionNote());
+    }
 }
