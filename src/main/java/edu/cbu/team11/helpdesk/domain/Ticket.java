@@ -104,9 +104,7 @@ public class Ticket {
         if (status != TicketStatus.ASSIGNED) {
             throw new InvalidStatusTransitionException();
         }
-        if (!actor.equals(assignee)) {
-            throw new UnauthorizedActionException();
-        }
+        requireAssignee(actor);
         this.status = TicketStatus.IN_PROGRESS;
     }
 
@@ -114,9 +112,7 @@ public class Ticket {
         if (status != TicketStatus.IN_PROGRESS) {
             throw new InvalidStatusTransitionException();
         }
-        if (!actor.equals(assignee)) {
-            throw new UnauthorizedActionException();
-        }
+        requireAssignee(actor);
         if (isMissing(note)) {
             throw new MissingFieldsException(List.of("resolutionNote"));
         }
@@ -131,6 +127,12 @@ public class Ticket {
 
     public Instant getResolvedAt() {
         return resolvedAt;
+    }
+
+    private void requireAssignee(User actor) {
+        if (!actor.equals(assignee)) {
+            throw new UnauthorizedActionException();
+        }
     }
 
     private static void requireManager(User actor) {
