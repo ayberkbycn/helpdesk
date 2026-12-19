@@ -64,4 +64,25 @@ class TicketResolveTest {
         assertEquals(TicketStatus.IN_PROGRESS, ticket.getStatus());
         assertNull(ticket.getResolvedAt());
     }
+
+    @Test
+    void otherTechnicianCannotResolve() {
+        Ticket ticket = ticketInProgress();
+        User otherTechnician = new User("Other Tech", Role.TECHNICIAN);
+
+        assertThrows(UnauthorizedActionException.class,
+                () -> ticket.resolve("Replaced the projector lamp", otherTechnician, resolveClock));
+        assertEquals(TicketStatus.IN_PROGRESS, ticket.getStatus());
+        assertNull(ticket.getResolvedAt());
+    }
+
+    @Test
+    void managerCannotResolve() {
+        Ticket ticket = ticketInProgress();
+
+        assertThrows(UnauthorizedActionException.class,
+                () -> ticket.resolve("Replaced the projector lamp", manager, resolveClock));
+        assertEquals(TicketStatus.IN_PROGRESS, ticket.getStatus());
+        assertNull(ticket.getResolvedAt());
+    }
 }
