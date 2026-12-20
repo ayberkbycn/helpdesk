@@ -16,6 +16,8 @@ public class Ticket {
     private String location;
     private User owner;
     private Instant createdAt;
+    private String resolutionNote;
+    private Instant resolvedAt;
 
     public static Ticket create(User requester, String title, Category category,
             String description, String location, Clock clock) {
@@ -102,10 +104,35 @@ public class Ticket {
         if (status != TicketStatus.ASSIGNED) {
             throw new InvalidStatusTransitionException();
         }
+        requireAssignee(actor);
+        this.status = TicketStatus.IN_PROGRESS;
+    }
+
+    public void resolve(String note, User actor, Clock clock) {
+        if (status != TicketStatus.IN_PROGRESS) {
+            throw new InvalidStatusTransitionException();
+        }
+        requireAssignee(actor);
+        if (isMissing(note)) {
+            throw new MissingFieldsException(List.of("resolutionNote"));
+        }
+        this.resolutionNote = note;
+        this.resolvedAt = clock.instant();
+        this.status = TicketStatus.RESOLVED;
+    }
+
+    public String getResolutionNote() {
+        return resolutionNote;
+    }
+
+    public Instant getResolvedAt() {
+        return resolvedAt;
+    }
+
+    private void requireAssignee(User actor) {
         if (!actor.equals(assignee)) {
             throw new UnauthorizedActionException();
         }
-        this.status = TicketStatus.IN_PROGRESS;
     }
 
     private static void requireManager(User actor) {
