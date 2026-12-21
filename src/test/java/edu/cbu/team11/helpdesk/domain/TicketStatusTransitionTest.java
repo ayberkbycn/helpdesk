@@ -50,4 +50,15 @@ class TicketStatusTransitionTest {
 
         assertEquals("Cannot change status from NEW to CLOSED", exception.getMessage());
     }
+
+    @Test
+    void rejectedChangeOfFinalTicketNamesBothStatuses() {
+        Ticket ticket = TicketFixtures.newTicket();
+        ticket.changeStatus(TicketStatus.CANCELLED);
+
+        InvalidStatusTransitionException exception = assertThrows(InvalidStatusTransitionException.class,
+                () -> ticket.changeStatus(TicketStatus.ASSIGNED));
+
+        assertEquals("Cannot change status from CANCELLED to ASSIGNED", exception.getMessage());
+    }
 }
