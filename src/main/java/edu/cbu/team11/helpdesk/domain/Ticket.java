@@ -146,11 +146,8 @@ public class Ticket {
     }
 
     public void changeStatus(TicketStatus target) {
-        if (isFinal(status)) {
-                        throw new InvalidStatusTransitionException(status, target);
-        }
-        if (status == TicketStatus.NEW && target == TicketStatus.CLOSED) {
-                        throw new InvalidStatusTransitionException(status, target);
+        if (isFinal(status) || (status == TicketStatus.NEW && target == TicketStatus.CLOSED)) {
+            throw new InvalidStatusTransitionException(status, target);
         }
         status = target;
     }
