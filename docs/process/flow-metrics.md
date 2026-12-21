@@ -4,7 +4,7 @@ Recorded weekly from Jira. Cycle time = enters In Progress → enters Done (see 
 
 | Week ending | WIP (avg) | Throughput | Cycle time (median, days) | Oldest open item (age, days) | WIP breaches | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-21 | 3 at 2026-12-21 19:37 (average not available, see note 1) | 14 pull requests merged (git); Jira Done count: _to fill_ | 23 minutes per pull request, first commit → merge (git proxy, see note 2) | HD-18: 5 days (since 2026-12-16) | 0 (In Progress at its limit of 3, all items owned by one member) | First week; measured on 2026-12-21 for the 22 Dec meeting |
+| 2026-12-21 | 3 at 2026-12-21 19:37 (average not available, see note 1) | 14 pull requests merged (git); Jira Done column: 14 (board at 2026-12-21 19:52) | 23 minutes per pull request, first commit → merge (git proxy, see note 2) | HD-18: 5 days (since 2026-12-16) | 0 (In Progress at its limit of 3, all items owned by one member) | First week; measured on 2026-12-21 for the 22 Dec meeting |
 
 ## Bottleneck analyses
 
