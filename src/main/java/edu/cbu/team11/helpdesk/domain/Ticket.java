@@ -146,7 +146,7 @@ public class Ticket {
     }
 
     public void changeStatus(TicketStatus target) {
-        if (status == TicketStatus.CANCELLED) {
+        if (status == TicketStatus.CANCELLED || status == TicketStatus.CLOSED) {
         throw new InvalidStatusTransitionException();
         }
         if (status == TicketStatus.NEW && target == TicketStatus.CLOSED) {
