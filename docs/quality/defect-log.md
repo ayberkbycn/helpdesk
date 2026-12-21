@@ -7,6 +7,7 @@ the fix, the verification and the process lesson.
 | --- | --- | --- | --- | --- |
 | D-01 | 2026-12-17 | Onur Fidan | HD-23 | Fixed in the HD-23 pull request |
 | D-02 | 2026-12-17 | Onur Fidan (noted under D-01); fixed by Kaan Durusoy | HD-24 | Fixed in the HD-24 pull request |
+| D-03 | 2026-12-21 | Kaan Durusoy | HD-26 | Fixed in the HD-26 pull request |
 
 ## D-01 - Review-fix commit missing from `main`
 
@@ -48,3 +49,20 @@ the fix, the verification and the process lesson.
   decided at the 2026-12-22 improvement meeting: enable "Require conversation resolution before merging" on
   `main` and agree that only the author merges. Comparing merges before and after the rule gives the evidence
   for a process improvement.
+
+## D-03 - AI log row for PR #16 missing from `main`
+
+- **Symptom:** After PR #16 (HD-18, error messages) was merged, the AI usage log row for its review comments
+  was not on `main`. `git push` of that commit re-created the deleted branch `HD-18-error-messages` on GitHub.
+- **How it was found:** On 2026-12-21 the author's push printed "* [new branch] HD-18-error-messages" right after
+  the merge; `git merge-base --is-ancestor 7b43767 origin/main` returned false.
+- **Cause:** Same pattern as D-01 and D-02, this time by the author. PR #16 was merged at 20:00:28 (merge commit
+  d5aa7ce); the log commit 7b43767 was made at 20:00:45 and pushed after the merge. The author merged without
+  first checking `git status` for uncommitted work, which the step list asked for.
+- **Fix:** New branch from `main`, `git cherry-pick 7b43767` (new commit 441c489), pull request for HD-26. The
+  re-created remote branch was deleted.
+- **Verification:** The row is on the fix branch; CI result: checks of the HD-26 pull request.
+- **Process lesson:** Third occurrence in one week (D-01, D-02, D-03), now also by an author who knew the rule.
+  An agreement alone did not prevent it. Input for the 2026-12-22 meeting: a tool rule ("Require conversation
+  resolution before merging") plus a pre-merge checklist in the pull request template ("`git status` is clean and
+  the last commit is pushed").
