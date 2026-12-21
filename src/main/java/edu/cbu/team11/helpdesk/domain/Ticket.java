@@ -150,7 +150,7 @@ public class Ticket {
             throw new InvalidStatusTransitionException();
         }
         if (status == TicketStatus.NEW && target == TicketStatus.CLOSED) {
-            throw new InvalidStatusTransitionException();
+                        throw new InvalidStatusTransitionException(status, target);
         }
         status = target;
     }
