@@ -6,6 +6,7 @@ the fix, the verification and the process lesson.
 | ID | Found on | Found by | Work item | Status |
 | --- | --- | --- | --- | --- |
 | D-01 | 2026-12-17 | Onur Fidan | HD-23 | Fixed in the HD-23 pull request |
+| D-02 | 2026-12-17 | Onur Fidan (noted under D-01); fixed by Kaan Durusoy | HD-24 | Fixed in the HD-24 pull request |
 
 ## D-01 - Review-fix commit missing from `main`
 
@@ -28,3 +29,22 @@ the fix, the verification and the process lesson.
   Tool support: the branch rule "Require conversation resolution before merging".
 - **Related:** The same pattern affected b50141c (SRS review feedback, PR #5). That commit is still missing
   from `main` and is tracked separately.
+
+## D-02 - SRS review fix missing from `main`
+
+- **Symptom:** `docs/requirements/srs-v1.md` on `main` was version 0.1. The review answers on PR #5 said the
+  lunch-break question (A2) and open question A8 (scenario S3) had been added, but neither was on `main`.
+- **How it was found:** Noted by Onur under D-01 on 2026-12-17. Confirmed on 2026-12-21: `git merge-base
+  --is-ancestor b50141c origin/main` returned false, and the SRS on `main` had no A8 row.
+- **Cause:** Same pattern as D-01. PR #5 was merged at 20:54:48 on 2026-12-16 (merge commit fcdecbf). The
+  author committed the review fix b50141c at 20:55:33 and pushed it after the merge, so it stayed on the
+  branch only. The author replied to the comments and the reviewer merged at about the same time.
+- **Fix:** New branch from `main`, `git cherry-pick b50141c` (new commit 0760dc7). The cherry-pick had a
+  conflict in `docs/process/ai-usage-log.md` because other rows had been added since; both sides were kept,
+  in date order.
+- **Verification:** The SRS on the fix branch contains A8 and the 0.2 change-history row; CI result: checks
+  of the HD-24 pull request.
+- **Process lesson:** The D-01 lesson was proposed but not yet adopted, and the defect happened again. To be
+  decided at the 2026-12-22 improvement meeting: enable "Require conversation resolution before merging" on
+  `main` and agree that only the author merges. Comparing merges before and after the rule gives the evidence
+  for a process improvement.
