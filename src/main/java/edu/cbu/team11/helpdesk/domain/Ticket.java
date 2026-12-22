@@ -183,6 +183,7 @@ public class Ticket {
     }
 
     public void confirm(User actor) {
+        this.status = TicketStatus.CLOSED;
     }
 
     private void requireAssignee(User actor) {
