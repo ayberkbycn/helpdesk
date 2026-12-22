@@ -1,0 +1,813 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 25014 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------------< edu.cbu.team11:helpdesk >-----------------------
+[INFO] Building helpdesk 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.13:prepare-agent (prepare-agent) @ helpdesk ---
+[INFO] argLine set to -javaagent:C:\\Users\\Lenovo\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.13\\org.jacoco.agent-0.8.13-runtime.jar=destfile=C:\\helpdesk\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ helpdesk ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ helpdesk ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ helpdesk ---
+[INFO] skip non existing resourceDirectory C:\helpdesk\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ helpdesk ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 14 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ helpdesk ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+21:39:31.991 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.21.4
+21:39:32.815 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+21:39:33.446 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+21:39:33.450 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+21:39:33.481 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.10.2
+  API Version: 1.57
+  Operating System: Docker Desktop
+  Total Memory: 7833 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+21:39:33.520 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+21:39:33.525 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+21:39:33.647 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Creating container for image: testcontainers/ryuk:0.12.0
+21:39:33.823 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+21:39:33.999 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 is starting: de94c40fff631bb8a487fb8c04d11dd5fdb18622686e82b32dd5e960d50b75b7
+21:39:34.361 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 started in PT0.7146212S
+21:39:34.368 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+21:39:34.369 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+21:39:34.369 [main] INFO org.testcontainers.DockerClientFactory -- ?? Docker server version should be at least 1.6.0
+[INFO] Running edu.cbu.team11.helpdesk.api.TicketConfirmApiTest
+21:39:34.535 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.cbu.team11.helpdesk.api.TicketConfirmApiTest]: TicketConfirmApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:39:34.778 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.cbu.team11.helpdesk.HelpdeskApplication for test class edu.cbu.team11.helpdesk.api.TicketConfirmApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-12-22T21:39:35.438+03:00  INFO 2484 --- [helpdesk] [           main] e.c.t.helpdesk.api.TicketConfirmApiTest  : Starting TicketConfirmApiTest using Java 21.0.13.1 with PID 2484 (started by Lenovo in C:\helpdesk)
+2026-12-22T21:39:35.440+03:00  INFO 2484 --- [helpdesk] [           main] e.c.t.helpdesk.api.TicketConfirmApiTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-22T21:39:36.913+03:00  INFO 2484 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-22T21:39:36.989+03:00  INFO 2484 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 57 ms. Found 1 JPA repository interface.
+2026-12-22T21:39:37.531+03:00  INFO 2484 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Creating container for image: postgres:16-alpine
+2026-12-22T21:39:37.634+03:00  INFO 2484 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Container postgres:16-alpine is starting: 24dfe29999e3054e22bd3d5ea46c03b5e742a3ec8cc873f57481f53a1a7a1452
+2026-12-22T21:39:39.460+03:00  INFO 2484 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Container postgres:16-alpine started in PT1.9290886S
+2026-12-22T21:39:39.462+03:00  INFO 2484 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:63639/test?loggerLevel=OFF)
+2026-12-22T21:39:40.009+03:00  INFO 2484 --- [helpdesk] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:63639/test?loggerLevel=OFF (PostgreSQL 16.16)
+2026-12-22T21:39:40.065+03:00  INFO 2484 --- [helpdesk] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-22T21:39:40.070+03:00  INFO 2484 --- [helpdesk] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 1 migration (execution time 00:00.025s)
+2026-12-22T21:39:40.088+03:00  INFO 2484 --- [helpdesk] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-22T21:39:40.148+03:00  INFO 2484 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-22T21:39:40.164+03:00  INFO 2484 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create ticket"
+2026-12-22T21:39:40.201+03:00  INFO 2484 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 1 migration to schema "public", now at version v1 (execution time 00:00.013s)
+2026-12-22T21:39:40.350+03:00  INFO 2484 --- [helpdesk] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-22T21:39:40.439+03:00  INFO 2484 --- [helpdesk] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.15.Final
+2026-12-22T21:39:40.488+03:00  INFO 2484 --- [helpdesk] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-22T21:39:41.035+03:00  INFO 2484 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-22T21:39:41.085+03:00  INFO 2484 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-22T21:39:41.126+03:00  INFO 2484 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2a6b4454
+2026-12-22T21:39:41.129+03:00  INFO 2484 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-22T21:39:41.280+03:00  INFO 2484 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.16
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-22T21:39:42.943+03:00  INFO 2484 --- [helpdesk] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-22T21:39:42.947+03:00  INFO 2484 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-22T21:39:44.980+03:00  INFO 2484 --- [helpdesk] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-22T21:39:44.981+03:00  INFO 2484 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-22T21:39:44.992+03:00  INFO 2484 --- [helpdesk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-22T21:39:45.016+03:00  INFO 2484 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 34 ms
+2026-12-22T21:39:45.128+03:00  INFO 2484 --- [helpdesk] [           main] e.c.t.helpdesk.api.TicketConfirmApiTest  : Started TicketConfirmApiTest in 10.109 seconds (process running for 14.693)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\Lenovo\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.5\byte-buddy-agent-1.17.5.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User:"requester1", Content-Length:"136"]
+             Body = {"title": "Projector broken", "category": "HARDWARE",
+ "description": "Projector does not turn on", "location": "Building B, Room 204"}
+
+    Session Attrs = {}
+
+Handler:
+             Type = edu.cbu.team11.helpdesk.api.TicketController
+           Method = edu.cbu.team11.helpdesk.api.TicketController#create(String, CreateTicketRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Location:"/api/tickets/1", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":1,"title":"Projector broken","category":"HARDWARE","description":"Projector does not turn on","location":"Building B, Room 204","status":"NEW","priority":null,"owner":"requester1","assignee":null,"createdAt":"2026-12-22T18:39:45.916789700Z","resolutionNote":null,"resolvedAt":null}
+    Forwarded URL = null
+   Redirected URL = /api/tickets/1
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/1/confirm
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User:"requester1", Content-Length:"2"]
+             Body = {}
+    Session Attrs = {}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource api/tickets/1/confirm.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User:"requester1", Content-Length:"136"]
+             Body = {"title": "Projector broken", "category": "HARDWARE",
+ "description": "Projector does not turn on", "location": "Building B, Room 204"}
+
+    Session Attrs = {}
+
+Handler:
+             Type = edu.cbu.team11.helpdesk.api.TicketController
+           Method = edu.cbu.team11.helpdesk.api.TicketController#create(String, CreateTicketRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Location:"/api/tickets/2", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":2,"title":"Projector broken","category":"HARDWARE","description":"Projector does not turn on","location":"Building B, Room 204","status":"NEW","priority":null,"owner":"requester1","assignee":null,"createdAt":"2026-12-22T18:39:46.123622400Z","resolutionNote":null,"resolvedAt":null}
+    Forwarded URL = null
+   Redirected URL = /api/tickets/2
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/2/assign
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User:"manager1", Content-Length:"23"]
+             Body = {"technician": "tech1"}
+    Session Attrs = {}
+
+Handler:
+             Type = edu.cbu.team11.helpdesk.api.TicketController
+           Method = edu.cbu.team11.helpdesk.api.TicketController#assign(String, Long, AssignRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":2,"title":"Projector broken","category":"HARDWARE","description":"Projector does not turn on","location":"Building B, Room 204","status":"ASSIGNED","priority":null,"owner":"requester1","assignee":"tech1","createdAt":"2026-12-22T18:39:46.123622Z","resolutionNote":null,"resolvedAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/2/start
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User:"tech1", Content-Length:"2"]
+             Body = {}
+    Session Attrs = {}
+
+Handler:
+             Type = edu.cbu.team11.helpdesk.api.TicketController
+           Method = edu.cbu.team11.helpdesk.api.TicketController#startWork(String, Long)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":2,"title":"Projector broken","category":"HARDWARE","description":"Projector does not turn on","location":"Building B, Room 204","status":"IN_PROGRESS","priority":null,"owner":"requester1","assignee":"tech1","createdAt":"2026-12-22T18:39:46.123622Z","resolutionNote":null,"resolvedAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/2/resolve
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User:"tech1", Content-Length:"39"]
+             Body = {"note": "Replaced the projector lamp"}
+    Session Attrs = {}
+
+Handler:
+             Type = edu.cbu.team11.helpdesk.api.TicketController
+           Method = edu.cbu.team11.helpdesk.api.TicketController#resolve(String, Long, ResolveRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":2,"title":"Projector broken","category":"HARDWARE","description":"Projector does not turn on","location":"Building B, Room 204","status":"RESOLVED","priority":null,"owner":"requester1","assignee":"tech1","createdAt":"2026-12-22T18:39:46.123622Z","resolutionNote":"Replaced the projector lamp","resolvedAt":"2026-12-22T18:39:46.211348600Z"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/2/confirm
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User:"manager1", Content-Length:"2"]
+             Body = {}
+    Session Attrs = {}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource api/tickets/2/confirm.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User:"requester1", Content-Length:"136"]
+             Body = {"title": "Projector broken", "category": "HARDWARE",
+ "description": "Projector does not turn on", "location": "Building B, Room 204"}
+
+    Session Attrs = {}
+
+Handler:
+             Type = edu.cbu.team11.helpdesk.api.TicketController
+           Method = edu.cbu.team11.helpdesk.api.TicketController#create(String, CreateTicketRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Location:"/api/tickets/3", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":3,"title":"Projector broken","category":"HARDWARE","description":"Projector does not turn on","location":"Building B, Room 204","status":"NEW","priority":null,"owner":"requester1","assignee":null,"createdAt":"2026-12-22T18:39:46.232757700Z","resolutionNote":null,"resolvedAt":null}
+    Forwarded URL = null
+   Redirected URL = /api/tickets/3
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/3/assign
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User:"manager1", Content-Length:"23"]
+             Body = {"technician": "tech1"}
+    Session Attrs = {}
+
+Handler:
+             Type = edu.cbu.team11.helpdesk.api.TicketController
+           Method = edu.cbu.team11.helpdesk.api.TicketController#assign(String, Long, AssignRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":3,"title":"Projector broken","category":"HARDWARE","description":"Projector does not turn on","location":"Building B, Room 204","status":"ASSIGNED","priority":null,"owner":"requester1","assignee":"tech1","createdAt":"2026-12-22T18:39:46.232758Z","resolutionNote":null,"resolvedAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/3/start
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User:"tech1", Content-Length:"2"]
+             Body = {}
+    Session Attrs = {}
+
+Handler:
+             Type = edu.cbu.team11.helpdesk.api.TicketController
+           Method = edu.cbu.team11.helpdesk.api.TicketController#startWork(String, Long)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":3,"title":"Projector broken","category":"HARDWARE","description":"Projector does not turn on","location":"Building B, Room 204","status":"IN_PROGRESS","priority":null,"owner":"requester1","assignee":"tech1","createdAt":"2026-12-22T18:39:46.232758Z","resolutionNote":null,"resolvedAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/3/resolve
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User:"tech1", Content-Length:"39"]
+             Body = {"note": "Replaced the projector lamp"}
+    Session Attrs = {}
+
+Handler:
+             Type = edu.cbu.team11.helpdesk.api.TicketController
+           Method = edu.cbu.team11.helpdesk.api.TicketController#resolve(String, Long, ResolveRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":3,"title":"Projector broken","category":"HARDWARE","description":"Projector does not turn on","location":"Building B, Room 204","status":"RESOLVED","priority":null,"owner":"requester1","assignee":"tech1","createdAt":"2026-12-22T18:39:46.232758Z","resolutionNote":"Replaced the projector lamp","resolvedAt":"2026-12-22T18:39:46.266284900Z"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/3/confirm
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User:"requester2", Content-Length:"2"]
+             Body = {}
+    Session Attrs = {}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource api/tickets/3/confirm.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User:"requester1", Content-Length:"136"]
+             Body = {"title": "Projector broken", "category": "HARDWARE",
+ "description": "Projector does not turn on", "location": "Building B, Room 204"}
+
+    Session Attrs = {}
+
+Handler:
+             Type = edu.cbu.team11.helpdesk.api.TicketController
+           Method = edu.cbu.team11.helpdesk.api.TicketController#create(String, CreateTicketRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 201
+    Error message = null
+          Headers = [Location:"/api/tickets/4", Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":4,"title":"Projector broken","category":"HARDWARE","description":"Projector does not turn on","location":"Building B, Room 204","status":"NEW","priority":null,"owner":"requester1","assignee":null,"createdAt":"2026-12-22T18:39:46.293475100Z","resolutionNote":null,"resolvedAt":null}
+    Forwarded URL = null
+   Redirected URL = /api/tickets/4
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/4/assign
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User:"manager1", Content-Length:"23"]
+             Body = {"technician": "tech1"}
+    Session Attrs = {}
+
+Handler:
+             Type = edu.cbu.team11.helpdesk.api.TicketController
+           Method = edu.cbu.team11.helpdesk.api.TicketController#assign(String, Long, AssignRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":4,"title":"Projector broken","category":"HARDWARE","description":"Projector does not turn on","location":"Building B, Room 204","status":"ASSIGNED","priority":null,"owner":"requester1","assignee":"tech1","createdAt":"2026-12-22T18:39:46.293475Z","resolutionNote":null,"resolvedAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/4/start
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User:"tech1", Content-Length:"2"]
+             Body = {}
+    Session Attrs = {}
+
+Handler:
+             Type = edu.cbu.team11.helpdesk.api.TicketController
+           Method = edu.cbu.team11.helpdesk.api.TicketController#startWork(String, Long)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":4,"title":"Projector broken","category":"HARDWARE","description":"Projector does not turn on","location":"Building B, Room 204","status":"IN_PROGRESS","priority":null,"owner":"requester1","assignee":"tech1","createdAt":"2026-12-22T18:39:46.293475Z","resolutionNote":null,"resolvedAt":null}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/4/resolve
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User:"tech1", Content-Length:"39"]
+             Body = {"note": "Replaced the projector lamp"}
+    Session Attrs = {}
+
+Handler:
+             Type = edu.cbu.team11.helpdesk.api.TicketController
+           Method = edu.cbu.team11.helpdesk.api.TicketController#resolve(String, Long, ResolveRequest)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Type:"application/json"]
+     Content type = application/json
+             Body = {"id":4,"title":"Projector broken","category":"HARDWARE","description":"Projector does not turn on","location":"Building B, Room 204","status":"RESOLVED","priority":null,"owner":"requester1","assignee":"tech1","createdAt":"2026-12-22T18:39:46.293475Z","resolutionNote":"Replaced the projector lamp","resolvedAt":"2026-12-22T18:39:46.326335500Z"}
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /api/tickets/4/confirm
+       Parameters = {}
+          Headers = [Content-Type:"application/json;charset=UTF-8", X-User:"requester1", Content-Length:"2"]
+             Body = {}
+    Session Attrs = {}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.servlet.resource.NoResourceFoundException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 404
+    Error message = No static resource api/tickets/4/confirm.
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 4, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 11.98 s <<< FAILURE! -- in edu.cbu.team11.helpdesk.api.TicketConfirmApiTest
+[ERROR] edu.cbu.team11.helpdesk.api.TicketConfirmApiTest.newTicketCannotBeConfirmed -- Time elapsed: 0.844 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<409> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:640)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at edu.cbu.team11.helpdesk.api.TicketConfirmApiTest.newTicketCannotBeConfirmed(TicketConfirmApiTest.java:98)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] edu.cbu.team11.helpdesk.api.TicketConfirmApiTest.managerClosesResolvedTicket -- Time elapsed: 0.110 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:640)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at edu.cbu.team11.helpdesk.api.TicketConfirmApiTest.managerClosesResolvedTicket(TicketConfirmApiTest.java:77)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] edu.cbu.team11.helpdesk.api.TicketConfirmApiTest.otherRequesterCannotConfirm -- Time elapsed: 0.055 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:640)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at edu.cbu.team11.helpdesk.api.TicketConfirmApiTest.otherRequesterCannotConfirm(TicketConfirmApiTest.java:86)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] edu.cbu.team11.helpdesk.api.TicketConfirmApiTest.ownerConfirmsResolvedTicketAndItIsStoredAsClosed -- Time elapsed: 0.056 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<404>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:640)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at edu.cbu.team11.helpdesk.api.TicketConfirmApiTest.ownerConfirmsResolvedTicketAndItIsStoredAsClosed(TicketConfirmApiTest.java:64)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   TicketConfirmApiTest.managerClosesResolvedTicket:77 Status expected:<200> but was:<404>
+[ERROR]   TicketConfirmApiTest.newTicketCannotBeConfirmed:98 Status expected:<409> but was:<404>
+[ERROR]   TicketConfirmApiTest.otherRequesterCannotConfirm:86 Status expected:<403> but was:<404>
+[ERROR]   TicketConfirmApiTest.ownerConfirmsResolvedTicketAndItIsStoredAsClosed:64 Status expected:<200> but was:<404>
+[INFO] 
+[ERROR] Tests run: 4, Failures: 4, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  21.092 s
+[INFO] Finished at: 2026-12-22T21:39:47+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.3:test (default-test) on project helpdesk: There are test failures.
+[ERROR] 
+[ERROR] See C:\helpdesk\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
