@@ -86,6 +86,12 @@ users: `manager1`, `tech1`, `tech2`, `tech3` (inactive), `requester1`, `requeste
 | --- | --- | --- | --- |
 | `POST /api/tickets` | Creates a ticket from `title`, `category`, `description` and `location` | `201` with the ticket and a `Location` header | `400 MISSING_FIELDS`, `400 UNKNOWN_CATEGORY`, `401 UNKNOWN_USER` |
 | `GET /api/tickets/{id}` | Returns one ticket | `200` with the ticket | `401 UNKNOWN_USER`, `404 TICKET_NOT_FOUND` |
+| `PUT /api/tickets/{id}/priority` | The manager sets the priority: `{"priority": "HIGH"}` (`HIGH`, `MEDIUM`, `LOW`) | `200` with the ticket | `400 MISSING_FIELDS`, `400 UNKNOWN_PRIORITY`, `403 FORBIDDEN` |
+| `POST /api/tickets/{id}/assign` | The manager assigns an active technician: `{"technician": "tech1"}` (New -> Assigned) | `200` with the ticket | `400 MISSING_FIELDS`, `400 INVALID_ASSIGNEE`, `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
+| `POST /api/tickets/{id}/start` | The assigned technician starts work (Assigned -> In Progress) | `200` with the ticket | `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
+| `POST /api/tickets/{id}/resolve` | The assigned technician resolves the ticket with a note: `{"note": "..."}` (In Progress -> Resolved) | `200` with the ticket | `400 MISSING_FIELDS`, `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
+
+The four operations on an existing ticket also return `401 UNKNOWN_USER` and `404 TICKET_NOT_FOUND`.
 
 Categories: `HARDWARE`, `NETWORK`, `ACCOUNT_AND_ACCESS`, `SOFTWARE`, `CLASSROOM_EQUIPMENT`.
 
