@@ -61,6 +61,10 @@ Starts the application and its PostgreSQL database together:
 
 3. Check <http://localhost:8080/actuator/health> → `{"status":"UP"}`.
 
+**Tests are not run inside the image build** (`Dockerfile` uses `-DskipTests`): in CI the `build-and-test` job runs
+all tests before the `docker-image` job builds the image. Before you build an image on your own machine, run
+`mvn verify` (with Docker running) so that you do not package untested code.
+
 Stop with `docker compose down` (the data stays in the `db-data` volume; `docker compose down -v` deletes it).
 
 ## Run without Docker
