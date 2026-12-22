@@ -1,20 +1,65 @@
 package edu.cbu.team11.helpdesk.domain;
 
+import jakarta.persistence.AttributeOverride;
+import jakarta.persistence.AttributeOverrides;
+import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@Table(name = "ticket")
 public class Ticket {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    // Optimistic locking: a save based on an outdated copy of the ticket is rejected (SRS scenario S3, risk R6).
+    @Version
+    private Long version;
+
+    @Enumerated(EnumType.STRING)
     private TicketStatus status = TicketStatus.NEW;
+
+    @Enumerated(EnumType.STRING)
     private Priority priority;
+
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "name", column = @Column(name = "assignee_name")),
+            @AttributeOverride(name = "role", column = @Column(name = "assignee_role")),
+            @AttributeOverride(name = "active", column = @Column(name = "assignee_active"))
+    })
     private User assignee;
+
     private String title;
+
+    @Enumerated(EnumType.STRING)
     private Category category;
+
     private String description;
     private String location;
+
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "name", column = @Column(name = "owner_name")),
+            @AttributeOverride(name = "role", column = @Column(name = "owner_role")),
+            @AttributeOverride(name = "active", column = @Column(name = "owner_active"))
+    })
     private User owner;
+
     private Instant createdAt;
     private String resolutionNote;
     private Instant resolvedAt;
@@ -49,6 +94,14 @@ public class Ticket {
 
     private static boolean isMissing(String value) {
         return value == null || value.isBlank();
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getVersion() {
+        return version;
     }
 
     public String getTitle() {
