@@ -20,6 +20,7 @@ All data is synthetic.
 - Java 21 (Temurin recommended)
 - Maven 3.9+
 - Docker Desktop or Docker Engine (integration tests start PostgreSQL in Docker; without Docker they are skipped locally, CI always runs them)
+- On Windows, Docker Desktop needs WSL 2. If the installer or Docker Desktop reports that WSL or the "Virtual Machine Platform" feature is missing, run `wsl --install` in an administrator PowerShell and restart the computer.
 
 ## Build and test
 
@@ -50,14 +51,19 @@ repository. Never commit real passwords; keep them in an `.env` file, which `.gi
 
 Starts the application and its PostgreSQL database together:
 
-1. Create your local settings file and set `DB_PASSWORD` in it:
-   - Windows: `copy .env.example .env`
-   - Mac/Linux: `cp .env.example .env`
+1. Create your local settings file:
+   - Windows (Command Prompt): `copy .env.example .env`
+   - Git Bash, Mac, Linux: `cp .env.example .env`
+
+   Open `.env` in a text editor and replace `change-me` after `DB_PASSWORD=` with a password of your own
+   (letters and digits). Do this before the first start, because the database is created with this password.
 2. Build and start:
 
    ```bash
    docker compose up -d --build
    ```
+
+   The first build downloads the Java libraries and takes several minutes (about 4 minutes in the HD-32 check).
 
 3. Check <http://localhost:8080/actuator/health> → `{"status":"UP"}`.
 
@@ -100,6 +106,12 @@ Example with the application running on port 8080:
 ```bash
 curl -i -X POST http://localhost:8080/api/tickets -H "X-User: requester1" -H "Content-Type: application/json" -d '{"title":"Projector broken","category":"HARDWARE","description":"Projector does not turn on","location":"Building B, Room 204"}'
 curl -H "X-User: requester1" http://localhost:8080/api/tickets/1
+
+# The same ticket through the workflow: set priority, assign, start work, resolve
+curl -X PUT http://localhost:8080/api/tickets/1/priority -H "X-User: manager1" -H "Content-Type: application/json" -d '{"priority":"HIGH"}'
+curl -X POST http://localhost:8080/api/tickets/1/assign -H "X-User: manager1" -H "Content-Type: application/json" -d '{"technician":"tech1"}'
+curl -X POST http://localhost:8080/api/tickets/1/start -H "X-User: tech1"
+curl -X POST http://localhost:8080/api/tickets/1/resolve -H "X-User: tech1" -H "Content-Type: application/json" -d '{"note":"Replaced the projector lamp"}'
 ```
 
 ## Project documents
@@ -114,3 +126,4 @@ curl -H "X-User: requester1" http://localhost:8080/api/tickets/1
 | Elicitation records | [docs/requirements/elicitation/](docs/requirements/elicitation/) |
 | Integration tests | [docs/quality/integration-tests.md](docs/quality/integration-tests.md) |
 | API tests | [docs/quality/api-tests.md](docs/quality/api-tests.md) |
+| Independent setup check | [docs/delivery/independent-setup.md](docs/delivery/independent-setup.md) |
