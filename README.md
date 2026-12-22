@@ -19,7 +19,7 @@ All data is synthetic.
 
 - Java 21 (Temurin recommended)
 - Maven 3.9+
-- Docker (needed later for integration tests and packaging)
+- Docker Desktop or Docker Engine (integration tests start PostgreSQL in Docker; without Docker they are skipped locally, CI always runs them)
 
 ## Build and test
 
@@ -27,12 +27,28 @@ All data is synthetic.
 mvn verify
 ```
 
-This compiles the code, runs all tests and writes:
+This compiles the code, runs all tests (start Docker first for the integration tests) and writes:
 
 - test results to `target/surefire-reports/`
 - the coverage report to `target/site/jacoco/index.html`
 
+## Configuration
+
+The application reads its database connection from environment variables:
+
+| Variable | Meaning | Default |
+| --- | --- | --- |
+| `DB_URL` | JDBC URL of the PostgreSQL database | `jdbc:postgresql://localhost:5432/helpdesk` |
+| `DB_USER` | Database user | `helpdesk` |
+| `DB_PASSWORD` | Database password | `helpdesk` |
+
+The defaults are **only for a local development database**. In the test environment and in any shared
+deployment, `DB_PASSWORD` (and usually `DB_USER` and `DB_URL`) **must be set** to values that are not in the
+repository. Never commit real passwords; keep them in an `.env` file, which `.gitignore` excludes.
+
 ## Run
+
+The application needs a PostgreSQL database (see Configuration). Then:
 
 ```bash
 mvn spring-boot:run
@@ -50,3 +66,4 @@ Health check: <http://localhost:8080/actuator/health> should return `{"status":"
 | Meeting records | [docs/process/meetings/](docs/process/meetings/) |
 | AI usage log | [docs/process/ai-usage-log.md](docs/process/ai-usage-log.md) |
 | Elicitation records | [docs/requirements/elicitation/](docs/requirements/elicitation/) |
+| Integration tests | [docs/quality/integration-tests.md](docs/quality/integration-tests.md) |
