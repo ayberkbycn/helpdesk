@@ -1,0 +1,46 @@
+# Integration Tests – Persistence (HD-27)
+
+- **Work item:** HD-27 – Persistence: PostgreSQL, JPA, Flyway and Testcontainers integration tests
+- **Member:** Ayberk Bayçın
+- **Date:** 2026-12-22
+
+## What is tested
+
+The tests run against a real PostgreSQL 16 database that Testcontainers starts in Docker for the test run and
+removes afterwards. The schema is created by the Flyway migration `V1__create_ticket.sql`, the same one the
+application uses.
+
+| Test (`TicketPersistenceTest`) | What it shows | Requirement / risk |
+| --- | --- | --- |
+| `savedTicketIsReadBackWithAllFields` | A new ticket is stored and read back with title, category, description, location, owner, creation time and status New, without priority or assignee | SR-03, US-01 |
+| `assignedTicketKeepsStatusPriorityAndAssignee` | After the manager sets priority and assigns a technician, the stored ticket keeps status Assigned, priority High and the assignee | SR-04, SR-05 |
+| `saveBasedOnAnOutdatedCopyIsRejected` | Two copies of the same ticket are loaded; the first save wins, the save based on the outdated copy fails with `ObjectOptimisticLockingFailureException` and the stored priority stays High | SRS scenario S3, risk R6 |
+
+`HealthEndpointSmokeTest` now also starts the application with its database, so a broken mapping or migration
+fails the build.
+
+## How to run
+
+1. Start Docker Desktop (Windows/Mac) or the Docker service (Linux).
+2. Run `mvn test` (or `mvn verify` for the coverage report).
+
+Without Docker the two Spring tests are **skipped** (`@Testcontainers(disabledWithoutDocker = true)`); the domain
+tests still run. CI (GitHub Actions, `ubuntu-latest`) has Docker, so all tests always run there.
+
+Testcontainers is pinned to 1.21.4 in `pom.xml`, because Docker Engine 29 rejects the older client API that
+earlier 1.x versions use.
+
+## Results
+
+| Where | Result | Evidence |
+| --- | --- | --- |
+| Local (Ayberk, Windows 10, Docker Engine 29.10.2), 2026-12-22 17:40 | `Tests run: 40, Failures: 0, Errors: 0, Skipped: 0` | `HD-27-integration-test-output.txt` |
+| CI on the pull request | _to fill after the pull request is opened_ | _CI run link_ |
+
+## Design decision (input for the architecture section)
+
+JPA annotations are placed directly on the domain class `Ticket` instead of a separate persistence entity and
+mapper. Reason: less code to write and review in the remaining time; the domain tests do not start Spring, so the
+business rules stay testable without a database. Trade-off: the domain package now depends on `jakarta.persistence`
+annotations, and `Ticket` keeps a public no-argument constructor that JPA needs. Users are stored as columns of the
+ticket table (`owner_*`, `assignee_*`) because there is no separate user store yet.
