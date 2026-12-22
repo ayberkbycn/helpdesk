@@ -41,7 +41,7 @@ Flyway created the schema in that database (version v1), and the health endpoint
 
 | Event | What CI does | Evidence |
 | --- | --- | --- |
-| Pull request | Builds the image (proves the Dockerfile works) | _CI run link: to fill_ |
+| Pull request #20 | Built the image (proves the Dockerfile works); not pushed | [run 51090015759](https://github.com/ayberkbycn/helpdesk/actions/runs/51090015759/job/157757268704) |
 | Commit on `main` (after merge) | Builds and pushes `sha-<commit>` and `main` tags to GitHub Container Registry | _CI run link and package page: to fill after merge_ |
 
 ## Next steps (separate cards)
