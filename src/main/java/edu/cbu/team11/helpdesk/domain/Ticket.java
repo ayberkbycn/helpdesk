@@ -183,6 +183,9 @@ public class Ticket {
     }
 
     public void confirm(User actor) {
+        if (status != TicketStatus.RESOLVED) {
+            throw new InvalidStatusTransitionException(status, TicketStatus.CLOSED);
+        }
         if (!actor.equals(owner) && actor.role() != Role.MANAGER) {
             throw new UnauthorizedActionException();
         }
