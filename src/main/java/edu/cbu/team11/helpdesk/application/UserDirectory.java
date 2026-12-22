@@ -5,6 +5,7 @@ import edu.cbu.team11.helpdesk.domain.User;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * Fixed synthetic users. Authentication is simulated (SRS, section "Users and roles"):
@@ -22,11 +23,11 @@ public class UserDirectory {
             "requester2", new User("requester2", Role.REQUESTER),
             "requester3", new User("requester3", Role.REQUESTER));
 
+    public Optional<User> find(String name) {
+        return name == null ? Optional.empty() : Optional.ofNullable(USERS.get(name));
+    }
+
     public User require(String name) {
-        User user = name == null ? null : USERS.get(name);
-        if (user == null) {
-            throw new UnknownUserException();
-        }
-        return user;
+        return find(name).orElseThrow(UnknownUserException::new);
     }
 }

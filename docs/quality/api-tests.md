@@ -54,7 +54,7 @@ written test-first earlier, one rule at a time (HD-4, HD-21); their records are 
 - `GET /api/tickets/{id}` does not yet limit a requester to their own tickets (US-02 criterion 2, NFR-02).
   This belongs to HD-13.
 - Any known user can create a ticket, not only requesters. US-01 and SR-03 do not decide this.
-- Setting the priority, assigning, starting work and resolving have no endpoints yet (next API work item).
+- Setting the priority, assigning, starting work and resolving were added in HD-31 (part 2 of this document).
 
 ## Results
 
@@ -62,3 +62,65 @@ written test-first earlier, one rule at a time (HD-4, HD-21); their records are 
 | --- | --- | --- |
 | Local (Onur, Windows 11, Docker Engine 29.10.2), 2026-12-22 19:51 | `Tests run: 48, Failures: 0, Errors: 0, Skipped: 0` | `HD-30-api-green-output.txt` |
 | CI (GitHub Actions, `ubuntu-latest`) | Checks of the HD-30 pull request | Pull request page |
+
+# Part 2 – Ticket workflow (HD-31)
+
+- **Work item:** HD-31 – REST API: priority, assign, start work, resolve
+- **Member:** Onur Fidan
+- **Date:** 2026-12-22
+
+## What is tested
+
+Same setup as part 1: MockMvc requests through controller, service, domain class and repository into a real
+PostgreSQL database. The business rules themselves were written test-first in HD-6, HD-7, HD-8 and HD-9; these
+tests show that each rule is reachable over HTTP and that a rejection becomes the right status code.
+
+| Test (`TicketWorkflowApiTest`) | What it shows | Requirement |
+| --- | --- | --- |
+| `managerSetsPriority` | `PUT .../priority` by the manager returns 200 and the priority | SR-04, US-04 |
+| `requesterCannotSetPriority` | The same request by a requester: 403 `FORBIDDEN` | SR-04 |
+| `unknownPriorityIsRejected` | Priority `URGENT`: 400 `UNKNOWN_PRIORITY` | SR-04 |
+| `managerAssignsTicket` | `POST .../assign` by the manager: 200, status Assigned, assignee `tech1` | SR-05, US-05 |
+| `technicianCannotAssign` | Assign by a technician: 403 `FORBIDDEN` | SR-05 |
+| `inactiveTechnicianCannotBeAssigned` | Assign to the inactive `tech3`: 400 `INVALID_ASSIGNEE` | SR-05 |
+| `unknownTechnicianCannotBeAssigned` | Assign to a name that is not in the user directory: 400 `INVALID_ASSIGNEE` | SR-05 |
+| `assignedTicketCannotBeAssignedAgain` | Second assign: 409 `INVALID_STATUS_TRANSITION` | SR-01, SR-05 |
+| `assignedTechnicianStartsWork` | `POST .../start` by the assignee: 200, status In Progress | SR-06, US-06 |
+| `otherTechnicianCannotStartWork` | Start by another technician: 403 `FORBIDDEN` | SR-06 |
+| `workCannotStartOnNewTicket` | Start on a New ticket: 409 `INVALID_STATUS_TRANSITION` | SR-01, SR-06 |
+| `ticketGoesFromNewToResolvedAndIsStored` | Create, set priority, assign, start, resolve; a later `GET` returns status Resolved with priority, assignee, note and resolution time | SR-03 to SR-07 |
+| `resolveWithoutNoteIsRejected` | Resolve with a blank note: 400 `MISSING_FIELDS` naming `resolutionNote` | SR-07, US-07 |
+| `operationOnUnknownTicketIsNotFound` | Start on ticket 999999: 404 `TICKET_NOT_FOUND` | – |
+
+## Test-first evidence
+
+| Step | Commit | Result | Saved output |
+| --- | --- | --- | --- |
+| RED | 5c6161f | 62 tests, 14 failures, all in `TicketWorkflowApiTest`. Thirteen tests got 404 instead of 200, 400, 403 or 409, because the endpoints did not exist. `operationOnUnknownTicketIsNotFound` got 404 but no error body | `HD-31-api-red-output.txt` |
+| GREEN | c351df7 | 62 tests, 0 failures, 0 errors, 0 skipped | `HD-31-api-green-output.txt` |
+
+## Design decisions
+
+- **Status codes:** 401 the caller is unknown; 403 the caller is known but may not do this; 409 the ticket is
+  not in a status that allows the action; 400 the request itself is wrong (missing or unknown value).
+- **Every use case has the same shape:** find the user, load the ticket, call one method of `Ticket`, save.
+- **The technician is named by user name** in the assign request and looked up in `UserDirectory`. A name that
+  is not in the directory is treated like any other invalid assignee.
+
+## Not covered
+
+- `InvalidStatusTransitionException` carries a message only when it comes from `changeStatus` (HD-18). For
+  assign, start and resolve the API returns a general text, so SR-01 ("name the current and the requested
+  status") is not met for these three actions yet.
+- Two users changing the same ticket at the same time (SRS scenario S3): the database rejects the second save
+  (HD-27), but the API does not map this to a status code yet.
+- A request that has both an invalid value and a caller who is not allowed can return 400 instead of 403,
+  because the value is checked before the domain rule runs.
+- Confirm, reopen, cancel, the ticket list and the dashboard have no endpoints yet (HD-10 to HD-16).
+
+## Results
+
+| Where | Result | Evidence |
+| --- | --- | --- |
+| Local (Onur, Windows 11, Docker Engine 29.10.2), 2026-12-22 20:14 | `Tests run: 62, Failures: 0, Errors: 0, Skipped: 0` | `HD-31-api-green-output.txt` |
+| CI (GitHub Actions, `ubuntu-latest`) | Checks of the HD-31 pull request | Pull request page |
