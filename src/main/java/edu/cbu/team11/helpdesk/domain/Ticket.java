@@ -182,6 +182,9 @@ public class Ticket {
         return resolvedAt;
     }
 
+    public void confirm(User actor) {
+    }
+
     private void requireAssignee(User actor) {
         if (!actor.equals(assignee)) {
             throw new UnauthorizedActionException();
