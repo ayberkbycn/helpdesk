@@ -62,4 +62,24 @@ class TicketConfirmTest {
         assertThrows(UnauthorizedActionException.class, () -> ticket.confirm(technician));
         assertEquals(TicketStatus.RESOLVED, ticket.getStatus());
     }
+
+    @Test
+    void ticketInProgressCannotBeConfirmed() {
+        Ticket ticket = ticketInProgress();
+
+        InvalidStatusTransitionException exception = assertThrows(InvalidStatusTransitionException.class,
+                () -> ticket.confirm(TicketFixtures.REQUESTER));
+
+        assertEquals("Cannot change status from IN_PROGRESS to CLOSED", exception.getMessage());
+        assertEquals(TicketStatus.IN_PROGRESS, ticket.getStatus());
+    }
+
+    @Test
+    void closedTicketCannotBeConfirmedAgain() {
+        Ticket ticket = resolvedTicket();
+        ticket.confirm(TicketFixtures.REQUESTER);
+
+        assertThrows(InvalidStatusTransitionException.class, () -> ticket.confirm(manager));
+        assertEquals(TicketStatus.CLOSED, ticket.getStatus());
+    }
 }
