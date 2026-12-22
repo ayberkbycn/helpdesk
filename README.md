@@ -46,7 +46,24 @@ The defaults are **only for a local development database**. In the test environm
 deployment, `DB_PASSWORD` (and usually `DB_USER` and `DB_URL`) **must be set** to values that are not in the
 repository. Never commit real passwords; keep them in an `.env` file, which `.gitignore` excludes.
 
-## Run
+## Run with Docker (recommended)
+
+Starts the application and its PostgreSQL database together:
+
+1. Create your local settings file and set `DB_PASSWORD` in it:
+   - Windows: `copy .env.example .env`
+   - Mac/Linux: `cp .env.example .env`
+2. Build and start:
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+3. Check <http://localhost:8080/actuator/health> → `{"status":"UP"}`.
+
+Stop with `docker compose down` (the data stays in the `db-data` volume; `docker compose down -v` deletes it).
+
+## Run without Docker
 
 The application needs a PostgreSQL database (see Configuration). Then:
 
