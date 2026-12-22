@@ -1,6 +1,9 @@
 package edu.cbu.team11.helpdesk.application;
 
 import edu.cbu.team11.helpdesk.domain.Category;
+import edu.cbu.team11.helpdesk.domain.InvalidAssigneeException;
+import edu.cbu.team11.helpdesk.domain.MissingFieldsException;
+import edu.cbu.team11.helpdesk.domain.Priority;
 import edu.cbu.team11.helpdesk.domain.Ticket;
 import edu.cbu.team11.helpdesk.domain.User;
 import edu.cbu.team11.helpdesk.persistence.TicketRepository;
@@ -8,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
+import java.util.List;
 import java.util.Locale;
 
 /**
@@ -37,6 +41,46 @@ public class TicketService {
     @Transactional(readOnly = true)
     public Ticket get(String userName, Long id) {
         users.require(userName);
+        return find(id);
+    }
+
+    @Transactional
+    public Ticket setPriority(String userName, Long id, String priority) {
+        User actor = users.require(userName);
+        Ticket ticket = find(id);
+        ticket.setPriority(parsePriority(priority), actor);
+        return repository.save(ticket);
+    }
+
+    @Transactional
+    public Ticket assign(String userName, Long id, String technicianName) {
+        User actor = users.require(userName);
+        Ticket ticket = find(id);
+        if (technicianName == null || technicianName.isBlank()) {
+            throw new MissingFieldsException(List.of("technician"));
+        }
+        User technician = users.find(technicianName).orElseThrow(InvalidAssigneeException::new);
+        ticket.assign(technician, actor);
+        return repository.save(ticket);
+    }
+
+    @Transactional
+    public Ticket startWork(String userName, Long id) {
+        User actor = users.require(userName);
+        Ticket ticket = find(id);
+        ticket.startWork(actor);
+        return repository.save(ticket);
+    }
+
+    @Transactional
+    public Ticket resolve(String userName, Long id, String note) {
+        User actor = users.require(userName);
+        Ticket ticket = find(id);
+        ticket.resolve(note, actor, clock);
+        return repository.save(ticket);
+    }
+
+    private Ticket find(Long id) {
         return repository.findById(id).orElseThrow(() -> new TicketNotFoundException(id));
     }
 
@@ -49,6 +93,17 @@ public class TicketService {
             return Category.valueOf(value.trim().toUpperCase(Locale.ROOT));
         } catch (IllegalArgumentException e) {
             throw new UnknownCategoryException(value);
+        }
+    }
+
+    private static Priority parsePriority(String value) {
+        if (value == null || value.isBlank()) {
+            throw new MissingFieldsException(List.of("priority"));
+        }
+        try {
+            return Priority.valueOf(value.trim().toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            throw new UnknownPriorityException(value);
         }
     }
 }
