@@ -7,6 +7,7 @@ import java.time.ZoneOffset;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class TicketConfirmTest {
 
@@ -34,5 +35,31 @@ class TicketConfirmTest {
         ticket.confirm(TicketFixtures.REQUESTER);
 
         assertEquals(TicketStatus.CLOSED, ticket.getStatus());
+    }
+
+    @Test
+    void managerClosesResolvedTicket() {
+        Ticket ticket = resolvedTicket();
+
+        ticket.confirm(manager);
+
+        assertEquals(TicketStatus.CLOSED, ticket.getStatus());
+    }
+
+    @Test
+    void otherRequesterCannotConfirm() {
+        Ticket ticket = resolvedTicket();
+        User otherRequester = new User("Other Requester", Role.REQUESTER);
+
+        assertThrows(UnauthorizedActionException.class, () -> ticket.confirm(otherRequester));
+        assertEquals(TicketStatus.RESOLVED, ticket.getStatus());
+    }
+
+    @Test
+    void assignedTechnicianCannotConfirm() {
+        Ticket ticket = resolvedTicket();
+
+        assertThrows(UnauthorizedActionException.class, () -> ticket.confirm(technician));
+        assertEquals(TicketStatus.RESOLVED, ticket.getStatus());
     }
 }
