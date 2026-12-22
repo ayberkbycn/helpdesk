@@ -35,7 +35,7 @@ earlier 1.x versions use.
 | Where | Result | Evidence |
 | --- | --- | --- |
 | Local (Ayberk, Windows 10, Docker Engine 29.10.2), 2026-12-22 17:40 | `Tests run: 40, Failures: 0, Errors: 0, Skipped: 0` | `HD-27-integration-test-output.txt` |
-| CI on the pull request | _to fill after the pull request is opened_ | _CI run link_ |
+| CI on pull request #19 (GitHub Actions, `ubuntu-latest`), 2026-12-22 | Green; integration tests ran against PostgreSQL in Docker | [run 51085820805](https://github.com/ayberkbycn/helpdesk/actions/runs/51085820805/job/157742629869) |
 
 ## Design decision (input for the architecture section)
 
