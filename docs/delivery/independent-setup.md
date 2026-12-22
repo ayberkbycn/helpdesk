@@ -69,7 +69,7 @@ went from New to Resolved over HTTP in the running container. A request that is 
 
 | # | Finding | Change in this pull request |
 | --- | --- | --- |
-| 1 | Docker Desktop on Windows needs WSL 2; the README did not say so, and the installation failed twice | Note added under "Requirements" |
+| 1 | Docker Desktop on Windows normally runs on WSL 2, which was missing on this machine; the README did not mention it, and the installation failed twice | Note added under "Requirements" |
 | 2 | Step 1 gave only `copy` for Windows; in Git Bash the command is `cp` | Step 1 names Command Prompt and Git Bash |
 | 3 | The README said to set `DB_PASSWORD` but not how, or that it must happen before the first start | Sentence added to step 1 |
 | 4 | The first build took about 4 minutes with no visible progress for 3 of them | Sentence added to step 2 |
