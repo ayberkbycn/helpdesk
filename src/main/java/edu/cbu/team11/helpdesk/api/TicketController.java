@@ -73,4 +73,11 @@ public class TicketController {
             @RequestBody ResolveRequest request) {
         return TicketResponse.from(service.resolve(userName, id, request.note()));
     }
+
+    @PostMapping("/{id}/confirm")
+    public TicketResponse confirm(
+            @RequestHeader(value = USER_HEADER, required = false) String userName,
+            @PathVariable("id") Long id) {
+        return TicketResponse.from(service.confirm(userName, id));
+    }
 }

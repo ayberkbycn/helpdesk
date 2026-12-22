@@ -124,3 +124,27 @@ tests show that each rule is reachable over HTTP and that a rejection becomes th
 | --- | --- | --- |
 | Local (Onur, Windows 11, Docker Engine 29.10.2), 2026-12-22 20:14 | `Tests run: 62, Failures: 0, Errors: 0, Skipped: 0` | `HD-31-api-green-output.txt` |
 | CI (GitHub Actions, `ubuntu-latest`) | Checks of the HD-31 pull request | Pull request page |
+
+# Part 3 – Confirm resolution (HD-10)
+
+- **Work item:** HD-10 – US-08 Confirm resolution
+- **Member:** Onur Fidan
+- **Date:** 2026-12-22
+
+The rule was written test-first in the domain (`docs/tdd/HD-10-confirm-resolution.md`). These tests show that it
+is reachable over HTTP. Setup as in parts 1 and 2.
+
+| Test (`TicketConfirmApiTest`) | What it shows | Requirement |
+| --- | --- | --- |
+| `ownerConfirmsResolvedTicketAndItIsStoredAsClosed` | `POST .../confirm` by the owner returns 200 and status Closed; a later `GET` returns Closed | SR-08, US-08 criterion 1 |
+| `managerClosesResolvedTicket` | The same request by the manager: 200, Closed | SR-08, US-08 criterion 2 |
+| `otherRequesterCannotConfirm` | The same request by `requester2`: 403 `FORBIDDEN`; the ticket is still Resolved | SR-08, US-08 criterion 3 |
+| `newTicketCannotBeConfirmed` | Confirm on a New ticket: 409 `INVALID_STATUS_TRANSITION` with the message "Cannot change status from NEW to CLOSED" | SR-01, SR-08 |
+
+| Step | Commit | Result | Saved output |
+| --- | --- | --- | --- |
+| RED | 0a1e433 | `TicketConfirmApiTest` alone: 4 tests, 4 failures; 404 instead of 200, 403 or 409, because the endpoint did not exist | `HD-10-api-red-output.txt` |
+| GREEN | 164ec50 | Full run: 72 tests, 0 failures, 0 errors, 0 skipped | `docs/tdd/HD-10-green-output.txt` |
+
+No new status code or error mapping was needed: the 403 and 409 mappings of HD-31 apply. For confirm the 409
+message names both statuses, because `Ticket.confirm` throws the exception with them.

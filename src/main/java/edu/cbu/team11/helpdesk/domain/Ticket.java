@@ -182,6 +182,16 @@ public class Ticket {
         return resolvedAt;
     }
 
+    public void confirm(User actor) {
+        if (status != TicketStatus.RESOLVED) {
+            throw new InvalidStatusTransitionException(status, TicketStatus.CLOSED);
+        }
+        if (!actor.equals(owner) && actor.role() != Role.MANAGER) {
+            throw new UnauthorizedActionException();
+        }
+        this.status = TicketStatus.CLOSED;
+    }
+
     private void requireAssignee(User actor) {
         if (!actor.equals(assignee)) {
             throw new UnauthorizedActionException();

@@ -80,6 +80,14 @@ public class TicketService {
         return repository.save(ticket);
     }
 
+    @Transactional
+    public Ticket confirm(String userName, Long id) {
+        User actor = users.require(userName);
+        Ticket ticket = find(id);
+        ticket.confirm(actor);
+        return repository.save(ticket);
+    }
+
     private Ticket find(Long id) {
         return repository.findById(id).orElseThrow(() -> new TicketNotFoundException(id));
     }

@@ -96,8 +96,9 @@ users: `manager1`, `tech1`, `tech2`, `tech3` (inactive), `requester1`, `requeste
 | `POST /api/tickets/{id}/assign` | The manager assigns an active technician: `{"technician": "tech1"}` (New -> Assigned) | `200` with the ticket | `400 MISSING_FIELDS`, `400 INVALID_ASSIGNEE`, `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
 | `POST /api/tickets/{id}/start` | The assigned technician starts work (Assigned -> In Progress) | `200` with the ticket | `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
 | `POST /api/tickets/{id}/resolve` | The assigned technician resolves the ticket with a note: `{"note": "..."}` (In Progress -> Resolved) | `200` with the ticket | `400 MISSING_FIELDS`, `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
+| `POST /api/tickets/{id}/confirm` | The owner of the ticket or the manager confirms the resolution (Resolved -> Closed) | `200` with the ticket | `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
 
-The four operations on an existing ticket also return `401 UNKNOWN_USER` and `404 TICKET_NOT_FOUND`.
+The five operations on an existing ticket also return `401 UNKNOWN_USER` and `404 TICKET_NOT_FOUND`.
 
 Categories: `HARDWARE`, `NETWORK`, `ACCOUNT_AND_ACCESS`, `SOFTWARE`, `CLASSROOM_EQUIPMENT`.
 
@@ -107,11 +108,12 @@ Example with the application running on port 8080:
 curl -i -X POST http://localhost:8080/api/tickets -H "X-User: requester1" -H "Content-Type: application/json" -d '{"title":"Projector broken","category":"HARDWARE","description":"Projector does not turn on","location":"Building B, Room 204"}'
 curl -H "X-User: requester1" http://localhost:8080/api/tickets/1
 
-# The same ticket through the workflow: set priority, assign, start work, resolve
+# The same ticket through the workflow: set priority, assign, start work, resolve, confirm
 curl -X PUT http://localhost:8080/api/tickets/1/priority -H "X-User: manager1" -H "Content-Type: application/json" -d '{"priority":"HIGH"}'
 curl -X POST http://localhost:8080/api/tickets/1/assign -H "X-User: manager1" -H "Content-Type: application/json" -d '{"technician":"tech1"}'
 curl -X POST http://localhost:8080/api/tickets/1/start -H "X-User: tech1"
 curl -X POST http://localhost:8080/api/tickets/1/resolve -H "X-User: tech1" -H "Content-Type: application/json" -d '{"note":"Replaced the projector lamp"}'
+curl -X POST http://localhost:8080/api/tickets/1/confirm -H "X-User: requester1"
 ```
 
 ## Project documents
