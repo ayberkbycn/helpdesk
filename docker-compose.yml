@@ -1,0 +1,37 @@
+# HD-28: application + PostgreSQL with one command.
+#   1. copy .env.example .env   (then set DB_PASSWORD)
+#   2. docker compose up -d --build
+#   3. http://localhost:8080/actuator/health  ->  {"status":"UP"}
+# Rollback: set HELPDESK_IMAGE in .env to an earlier image tag and run "docker compose up -d" again
+# (see docs/delivery/deployment.md once it exists).
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: helpdesk
+      POSTGRES_USER: ${DB_USER:-helpdesk}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the .env file}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-helpdesk} -d helpdesk"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    image: ${HELPDESK_IMAGE:-helpdesk:local}
+    build: .
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/helpdesk
+      DB_USER: ${DB_USER:-helpdesk}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in the .env file}
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

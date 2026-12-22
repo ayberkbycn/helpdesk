@@ -1,0 +1,8 @@
+target/
+.git/
+.github/
+docs/
+.idea/
+.vscode/
+*.iml
+.env
