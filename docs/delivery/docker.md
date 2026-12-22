@@ -56,4 +56,4 @@ denied even though the workflow has `packages: write` (see D-04 in `docs/quality
 - Test deployment from a pushed image tag, health check record (T41).
 - Rollback rehearsal: run an earlier `sha-` tag with `HELPDESK_IMAGE` in `.env`; Flyway migrations are forward-only, so a
   rollback across a schema change needs a compatibility note (T52).
-- Independent installation by a member who did not write this setup, using only the README (T53).
+- Independent installation by a member who did not write this setup (T53): done in HD-32, see `independent-setup.md`.
