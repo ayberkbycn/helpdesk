@@ -204,7 +204,7 @@ They must stay consistent with DT-1 and with the requirements above.
 
 | User requirement | System requirements | Backlog story | Jira |
 | --- | --- | --- | --- |
-| UR-01 | SR-03 | US-01 | HD-4, HD-21 |
+| UR-01 | SR-03 | US-01 | HD-4, HD-21, HD-30 |
 | UR-02 | SR-14 | US-02 | HD-13 |
 | UR-03 | SR-04, SR-05 | US-04, US-05 | HD-6, HD-7 |
 | UR-04 | SR-06, SR-07 | US-06, US-07 | HD-8, HD-9 |

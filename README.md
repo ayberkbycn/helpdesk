@@ -77,6 +77,25 @@ mvn spring-boot:run
 
 Health check: <http://localhost:8080/actuator/health> should return `{"status":"UP"}`.
 
+## API
+
+Every request names the acting user in the `X-User` header. Authentication is simulated with fixed synthetic
+users: `manager1`, `tech1`, `tech2`, `tech3` (inactive), `requester1`, `requester2`, `requester3`.
+
+| Method and path | What it does | Success | Errors |
+| --- | --- | --- | --- |
+| `POST /api/tickets` | Creates a ticket from `title`, `category`, `description` and `location` | `201` with the ticket and a `Location` header | `400 MISSING_FIELDS`, `400 UNKNOWN_CATEGORY`, `401 UNKNOWN_USER` |
+| `GET /api/tickets/{id}` | Returns one ticket | `200` with the ticket | `401 UNKNOWN_USER`, `404 TICKET_NOT_FOUND` |
+
+Categories: `HARDWARE`, `NETWORK`, `ACCOUNT_AND_ACCESS`, `SOFTWARE`, `CLASSROOM_EQUIPMENT`.
+
+Example with the application running on port 8080:
+
+```bash
+curl -i -X POST http://localhost:8080/api/tickets -H "X-User: requester1" -H "Content-Type: application/json" -d '{"title":"Projector broken","category":"HARDWARE","description":"Projector does not turn on","location":"Building B, Room 204"}'
+curl -H "X-User: requester1" http://localhost:8080/api/tickets/1
+```
+
 ## Project documents
 
 | Document | Location |
@@ -88,3 +107,4 @@ Health check: <http://localhost:8080/actuator/health> should return `{"status":"
 | AI usage log | [docs/process/ai-usage-log.md](docs/process/ai-usage-log.md) |
 | Elicitation records | [docs/requirements/elicitation/](docs/requirements/elicitation/) |
 | Integration tests | [docs/quality/integration-tests.md](docs/quality/integration-tests.md) |
+| API tests | [docs/quality/api-tests.md](docs/quality/api-tests.md) |
