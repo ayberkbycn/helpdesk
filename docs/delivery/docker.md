@@ -42,7 +42,14 @@ Flyway created the schema in that database (version v1), and the health endpoint
 | Event | What CI does | Evidence |
 | --- | --- | --- |
 | Pull request #20 | Built the image (proves the Dockerfile works); not pushed | [run 51090015759](https://github.com/ayberkbycn/helpdesk/actions/runs/51090015759/job/157757268704) |
-| Commit on `main` (after merge) | Builds and pushes `sha-<commit>` and `main` tags to GitHub Container Registry | _CI run link and package page: to fill after merge_ |
+| Commit on `main` (merge of PR #20), attempt 1 | Push denied by the registry (defect D-04) | [run 51092264449, attempt 1](https://github.com/ayberkbycn/helpdesk/actions/runs/51092264449/job/157765766841) |
+| Same run, attempt 2 (after the package access fix) | Built and pushed `sha-<commit>` and `main` tags to GitHub Container Registry | [run 51092264449, attempt 2](https://github.com/ayberkbycn/helpdesk/actions/runs/51092264449/job/157770786696); [package page](https://github.com/users/ayberkbycn/packages/container/package/helpdesk) |
+
+## Registry setup (needed once)
+
+The first push creates the package `helpdesk` under the account. In the package settings, under
+"Manage Actions access", the repository `helpdesk` must have the role **Write**; otherwise the push from CI is
+denied even though the workflow has `packages: write` (see D-04 in `docs/quality/defect-log.md`).
 
 ## Next steps (separate cards)
 
