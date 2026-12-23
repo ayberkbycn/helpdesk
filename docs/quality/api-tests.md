@@ -148,3 +148,28 @@ is reachable over HTTP. Setup as in parts 1 and 2.
 
 No new status code or error mapping was needed: the 403 and 409 mappings of HD-31 apply. For confirm the 409
 message names both statuses, because `Ticket.confirm` throws the exception with them.
+
+# Part 4 – Reopen (HD-11)
+
+- **Work item:** HD-11 – US-09 Reopen (limit)
+- **Member:** Onur Fidan
+- **Date:** 2026-12-23
+
+The rule was written test-first in the domain (`docs/tdd/HD-11-reopen.md`). These tests show that it is
+reachable over HTTP and that the reopen count is stored in the database (new column, migration V2).
+
+| Test (`TicketReopenApiTest`) | What it shows | Requirement |
+| --- | --- | --- |
+| `ownerReopensResolvedTicketAndItIsStored` | `POST .../reopen` by the owner: 200, status Reopened, `reopenCount` 1, assignee still `tech1`; a later `GET` returns the same | SR-09, US-09 criterion 1 |
+| `reopenedTicketCanBeWorkedOnAndResolvedAgain` | After a reopen, `tech1` starts work (In Progress) and resolves again (Resolved, `reopenCount` still 1) | DT-1 row 7 |
+| `thirdReopenIsRejectedAndTheTicketStaysResolved` | After two reopens the third returns 409 `REOPEN_LIMIT_REACHED`; a later `GET` returns Resolved and `reopenCount` 2 | SR-09, US-09 criterion 2 |
+| `managerCannotReopen` | Reopen by the manager: 403 `FORBIDDEN` | SR-09 |
+| `closedTicketCannotBeReopened` | Reopen after confirm: 409 `INVALID_STATUS_TRANSITION`, "Cannot change status from CLOSED to REOPENED" | SR-09, US-09 criterion 3, SR-01 |
+
+| Step | Commit | Result | Saved output |
+| --- | --- | --- | --- |
+| RED | 9a0ff67 | `TicketReopenApiTest` alone: 5 tests, 5 failures; 404 instead of 200, 403 or 409, because the endpoint did not exist | `HD-11-api-red-output.txt` |
+| GREEN | e2897e6 | Full run: 85 tests, 0 failures, 0 errors, 0 skipped | `docs/tdd/HD-11-green-output.txt` |
+
+New in the API: the ticket response has the field `reopenCount`, and `ReopenLimitReachedException` is mapped to
+409 `REOPEN_LIMIT_REACHED`.

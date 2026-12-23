@@ -9,7 +9,7 @@ import java.time.Instant;
 
 public record TicketResponse(Long id, String title, Category category, String description, String location,
         TicketStatus status, Priority priority, String owner, String assignee, Instant createdAt,
-        String resolutionNote, Instant resolvedAt) {
+        String resolutionNote, Instant resolvedAt, int reopenCount) {
 
     public static TicketResponse from(Ticket ticket) {
         return new TicketResponse(
@@ -24,6 +24,7 @@ public record TicketResponse(Long id, String title, Category category, String de
                 ticket.getAssignee() == null ? null : ticket.getAssignee().name(),
                 ticket.getCreatedAt(),
                 ticket.getResolutionNote(),
-                ticket.getResolvedAt());
+                ticket.getResolvedAt(),
+                ticket.getReopenCount());
     }
 }

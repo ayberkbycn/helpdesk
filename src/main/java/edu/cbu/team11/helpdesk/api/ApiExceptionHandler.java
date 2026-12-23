@@ -7,6 +7,7 @@ import edu.cbu.team11.helpdesk.application.UnknownUserException;
 import edu.cbu.team11.helpdesk.domain.InvalidAssigneeException;
 import edu.cbu.team11.helpdesk.domain.InvalidStatusTransitionException;
 import edu.cbu.team11.helpdesk.domain.MissingFieldsException;
+import edu.cbu.team11.helpdesk.domain.ReopenLimitReachedException;
 import edu.cbu.team11.helpdesk.domain.UnauthorizedActionException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -57,6 +58,12 @@ public class ApiExceptionHandler {
     public ResponseEntity<ErrorResponse> ticketNotFound(TicketNotFoundException e) {
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(new ErrorResponse("TICKET_NOT_FOUND", e.getMessage()));
+    }
+
+    @ExceptionHandler(ReopenLimitReachedException.class)
+    public ResponseEntity<ErrorResponse> reopenLimitReached(ReopenLimitReachedException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(new ErrorResponse("REOPEN_LIMIT_REACHED", e.getMessage()));
     }
 
     @ExceptionHandler(InvalidStatusTransitionException.class)

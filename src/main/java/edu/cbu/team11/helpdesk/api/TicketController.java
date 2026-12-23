@@ -80,4 +80,11 @@ public class TicketController {
             @PathVariable("id") Long id) {
         return TicketResponse.from(service.confirm(userName, id));
     }
+
+    @PostMapping("/{id}/reopen")
+    public TicketResponse reopen(
+            @RequestHeader(value = USER_HEADER, required = false) String userName,
+            @PathVariable("id") Long id) {
+        return TicketResponse.from(service.reopen(userName, id));
+    }
 }
