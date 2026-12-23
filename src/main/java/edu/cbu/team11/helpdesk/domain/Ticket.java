@@ -145,7 +145,7 @@ public class Ticket {
     public void assign(User technician, User actor) {
         requireManager(actor);
         if (status != TicketStatus.NEW) {
-            throw new InvalidStatusTransitionException();
+            throw new InvalidStatusTransitionException(status, TicketStatus.ASSIGNED);
         }
         if (technician.role() != Role.TECHNICIAN || !technician.active()) {
             throw new InvalidAssigneeException();
@@ -156,7 +156,7 @@ public class Ticket {
 
     public void startWork(User actor) {
         if (status != TicketStatus.ASSIGNED && status != TicketStatus.REOPENED) {
-            throw new InvalidStatusTransitionException();
+            throw new InvalidStatusTransitionException(status, TicketStatus.IN_PROGRESS);
         }
         requireAssignee(actor);
         this.status = TicketStatus.IN_PROGRESS;
@@ -164,7 +164,7 @@ public class Ticket {
 
     public void resolve(String note, User actor, Clock clock) {
         if (status != TicketStatus.IN_PROGRESS) {
-            throw new InvalidStatusTransitionException();
+            throw new InvalidStatusTransitionException(status, TicketStatus.RESOLVED);
         }
         requireAssignee(actor);
         if (isMissing(note)) {
@@ -184,8 +184,11 @@ public class Ticket {
     }
 
     public void confirm(User actor) {
-        if (status != TicketStatus.RESOLVED) {
+        if (status != TicketStatus.RESOLVED && status != TicketStatus.REOPENED) {
             throw new InvalidStatusTransitionException(status, TicketStatus.CLOSED);
+        }
+        if (status == TicketStatus.REOPENED && actor.role() != Role.MANAGER) {
+            throw new UnauthorizedActionException();
         }
         if (!actor.equals(owner) && actor.role() != Role.MANAGER) {
             throw new UnauthorizedActionException();

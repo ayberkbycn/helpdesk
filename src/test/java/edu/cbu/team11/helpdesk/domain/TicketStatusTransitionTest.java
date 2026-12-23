@@ -61,4 +61,70 @@ class TicketStatusTransitionTest {
 
         assertEquals("Cannot change status from CANCELLED to ASSIGNED", exception.getMessage());
     }
+
+    @Test
+    void rejectedAssignNamesBothStatuses() {
+        User manager = new User("Manager", Role.MANAGER);
+        User technician = new User("Tech", Role.TECHNICIAN);
+        Ticket ticket = TicketFixtures.newTicket();
+        ticket.assign(technician, manager);
+
+        InvalidStatusTransitionException exception = assertThrows(InvalidStatusTransitionException.class,
+                () -> ticket.assign(technician, manager));
+
+        assertEquals("Cannot change status from ASSIGNED to ASSIGNED", exception.getMessage());
+    }
+
+    @Test
+    void rejectedStartWorkNamesBothStatuses() {
+        User technician = new User("Tech", Role.TECHNICIAN);
+        Ticket ticket = TicketFixtures.newTicket();
+
+        InvalidStatusTransitionException exception = assertThrows(InvalidStatusTransitionException.class,
+                () -> ticket.startWork(technician));
+
+        assertEquals("Cannot change status from NEW to IN_PROGRESS", exception.getMessage());
+    }
+
+    @Test
+    void rejectedResolveNamesBothStatuses() {
+        User manager = new User("Manager", Role.MANAGER);
+        User technician = new User("Tech", Role.TECHNICIAN);
+        Ticket ticket = TicketFixtures.newTicket();
+        ticket.assign(technician, manager);
+
+        InvalidStatusTransitionException exception = assertThrows(InvalidStatusTransitionException.class,
+                () -> ticket.resolve("Fixed", technician, TicketFixtures.CLOCK));
+
+        assertEquals("Cannot change status from ASSIGNED to RESOLVED", exception.getMessage());
+    }
+
+    @Test
+    void managerClosesReopenedTicket() {
+        User manager = new User("Manager", Role.MANAGER);
+        User technician = new User("Tech", Role.TECHNICIAN);
+        Ticket ticket = TicketFixtures.newTicket();
+        ticket.assign(technician, manager);
+        ticket.startWork(technician);
+        ticket.resolve("Replaced the lamp", technician, TicketFixtures.CLOCK);
+        ticket.reopen(TicketFixtures.REQUESTER);
+
+        ticket.confirm(manager);
+
+        assertEquals(TicketStatus.CLOSED, ticket.getStatus());
+    }
+
+    @Test
+    void ownerCannotCloseReopenedTicket() {
+        User manager = new User("Manager", Role.MANAGER);
+        User technician = new User("Tech", Role.TECHNICIAN);
+        Ticket ticket = TicketFixtures.newTicket();
+        ticket.assign(technician, manager);
+        ticket.startWork(technician);
+        ticket.resolve("Replaced the lamp", technician, TicketFixtures.CLOCK);
+        ticket.reopen(TicketFixtures.REQUESTER);
+
+        assertThrows(UnauthorizedActionException.class, () -> ticket.confirm(TicketFixtures.REQUESTER));
+        assertEquals(TicketStatus.REOPENED, ticket.getStatus());
+    }
 }
