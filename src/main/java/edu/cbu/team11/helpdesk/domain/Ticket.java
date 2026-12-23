@@ -194,6 +194,9 @@ public class Ticket {
     }
 
     public void reopen(User actor) {
+        if (!actor.equals(owner)) {
+            throw new UnauthorizedActionException();
+        }
         if (reopenCount >= 2) {
             throw new ReopenLimitReachedException();
         }
