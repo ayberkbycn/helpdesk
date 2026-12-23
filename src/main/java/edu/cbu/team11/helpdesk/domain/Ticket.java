@@ -194,6 +194,9 @@ public class Ticket {
     }
 
     public void reopen(User actor) {
+        if (reopenCount >= 2) {
+            throw new ReopenLimitReachedException();
+        }
         this.reopenCount++;
         this.status = TicketStatus.REOPENED;
     }
