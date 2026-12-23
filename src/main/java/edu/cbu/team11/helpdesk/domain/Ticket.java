@@ -1,23 +1,69 @@
 package edu.cbu.team11.helpdesk.domain;
 
+import jakarta.persistence.AttributeOverride;
+import jakarta.persistence.AttributeOverrides;
+import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import jakarta.persistence.Version;
+
 import java.time.Clock;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@Table(name = "ticket")
 public class Ticket {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    // Optimistic locking: a save based on an outdated copy of the ticket is rejected (SRS scenario S3, risk R6).
+    @Version
+    private Long version;
+
+    @Enumerated(EnumType.STRING)
     private TicketStatus status = TicketStatus.NEW;
+
+    @Enumerated(EnumType.STRING)
     private Priority priority;
+
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "name", column = @Column(name = "assignee_name")),
+            @AttributeOverride(name = "role", column = @Column(name = "assignee_role")),
+            @AttributeOverride(name = "active", column = @Column(name = "assignee_active"))
+    })
     private User assignee;
+
     private String title;
+
+    @Enumerated(EnumType.STRING)
     private Category category;
+
     private String description;
     private String location;
+
+    @Embedded
+    @AttributeOverrides({
+            @AttributeOverride(name = "name", column = @Column(name = "owner_name")),
+            @AttributeOverride(name = "role", column = @Column(name = "owner_role")),
+            @AttributeOverride(name = "active", column = @Column(name = "owner_active"))
+    })
     private User owner;
+
     private Instant createdAt;
     private String resolutionNote;
     private Instant resolvedAt;
+    private int reopenCount;
 
     public static Ticket create(User requester, String title, Category category,
             String description, String location, Clock clock) {
@@ -49,6 +95,14 @@ public class Ticket {
 
     private static boolean isMissing(String value) {
         return value == null || value.isBlank();
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getVersion() {
+        return version;
     }
 
     public String getTitle() {
@@ -91,7 +145,7 @@ public class Ticket {
     public void assign(User technician, User actor) {
         requireManager(actor);
         if (status != TicketStatus.NEW) {
-            throw new InvalidStatusTransitionException();
+            throw new InvalidStatusTransitionException(status, TicketStatus.ASSIGNED);
         }
         if (technician.role() != Role.TECHNICIAN || !technician.active()) {
             throw new InvalidAssigneeException();
@@ -101,8 +155,8 @@ public class Ticket {
     }
 
     public void startWork(User actor) {
-        if (status != TicketStatus.ASSIGNED) {
-            throw new InvalidStatusTransitionException();
+        if (status != TicketStatus.ASSIGNED && status != TicketStatus.REOPENED) {
+            throw new InvalidStatusTransitionException(status, TicketStatus.IN_PROGRESS);
         }
         requireAssignee(actor);
         this.status = TicketStatus.IN_PROGRESS;
@@ -110,7 +164,7 @@ public class Ticket {
 
     public void resolve(String note, User actor, Clock clock) {
         if (status != TicketStatus.IN_PROGRESS) {
-            throw new InvalidStatusTransitionException();
+            throw new InvalidStatusTransitionException(status, TicketStatus.RESOLVED);
         }
         requireAssignee(actor);
         if (isMissing(note)) {
@@ -127,6 +181,37 @@ public class Ticket {
 
     public Instant getResolvedAt() {
         return resolvedAt;
+    }
+
+    public void confirm(User actor) {
+        if (status != TicketStatus.RESOLVED && status != TicketStatus.REOPENED) {
+            throw new InvalidStatusTransitionException(status, TicketStatus.CLOSED);
+        }
+        if (status == TicketStatus.REOPENED && actor.role() != Role.MANAGER) {
+            throw new UnauthorizedActionException();
+        }
+        if (!actor.equals(owner) && actor.role() != Role.MANAGER) {
+            throw new UnauthorizedActionException();
+        }
+        this.status = TicketStatus.CLOSED;
+    }
+
+    public void reopen(User actor) {
+        if (status != TicketStatus.RESOLVED) {
+            throw new InvalidStatusTransitionException(status, TicketStatus.REOPENED);
+        }
+        if (!actor.equals(owner)) {
+            throw new UnauthorizedActionException();
+        }
+        if (reopenCount >= 2) {
+            throw new ReopenLimitReachedException();
+        }
+        this.reopenCount++;
+        this.status = TicketStatus.REOPENED;
+    }
+
+    public int getReopenCount() {
+        return reopenCount;
     }
 
     private void requireAssignee(User actor) {
@@ -146,11 +231,8 @@ public class Ticket {
     }
 
     public void changeStatus(TicketStatus target) {
-        if (isFinal(status)) {
-            throw new InvalidStatusTransitionException();
-        }
-        if (status == TicketStatus.NEW && target == TicketStatus.CLOSED) {
-                        throw new InvalidStatusTransitionException(status, target);
+        if (isFinal(status) || (status == TicketStatus.NEW && target == TicketStatus.CLOSED)) {
+            throw new InvalidStatusTransitionException(status, target);
         }
         status = target;
     }

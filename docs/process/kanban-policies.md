@@ -35,6 +35,8 @@ The workflow starts when an item enters **Backlog** and ends when it reaches **D
 
 ## WIP limit breaches
 
+In addition, each member has at most 2 items In Progress at a time (agreed 2026-12-22).
+
 A breach is allowed only to fix a broken `main` or a critical defect. The member writes
 the reason on the card; the breach is inspected at the next improvement meeting.
 
@@ -64,3 +66,4 @@ Each meeting is recorded in `docs/process/meetings/` with date, participants, fi
 | Date | Change | Reason | Evidence |
 | --- | --- | --- | --- |
 | 2026-12-15 | Version 1 approved | Team meeting | meetings/2026-12-15-team-meeting.md |
+| 2026-12-22 | At most 2 items In Progress per member; author merges; conversations resolved before merge | Improvement meeting: WIP at the limit with one member's items; D-01, D-02, D-03 | meetings/2026-12-22-improvement-meeting.md |

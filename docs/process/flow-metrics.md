@@ -10,7 +10,7 @@ Recorded weekly from Jira. Cycle time = enters In Progress → enters Done (see 
 
 | Date | Observation | Evidence | Action taken | Effect (before → after) |
 | --- | --- | --- | --- | --- |
-| 2026-12-21 | Review is not acting as a stage: pull requests are merged a few minutes after they open, and review fixes arrive after the merge | Median 23 minutes from first commit to merge (14 pull requests); HD-19 and HD-20 merged 5 minutes after the first commit; D-01, D-02 and D-03 (commits pushed 15 minutes, 45 seconds and 17 seconds after the merge) | Proposed for the 22 Dec meeting: "Require conversation resolution before merging" on `main`; only the author merges | Before: 3 defects of this kind in one week (D-03 found on 2026-12-21 at 20:00, after the measurement). After: to be measured in week 2 |
+| 2026-12-21 | Review is not acting as a stage: pull requests are merged a few minutes after they open, and review fixes arrive after the merge | Median 23 minutes from first commit to merge (14 pull requests); HD-19 and HD-20 merged 5 minutes after the first commit; D-01, D-02 and D-03 (commits pushed 15 minutes, 45 seconds and 17 seconds after the merge) | Decided at the 22 Dec meeting: "Require conversation resolution before merging" on `main`, a `git status` item in the PR template, only the author merges | Before: 3 defects of this kind in one week (D-03 found on 2026-12-21 at 20:00, after the measurement). After: to be measured in week 2 |
 
 ## How the week-1 numbers were measured
 
@@ -18,8 +18,8 @@ Recorded weekly from Jira. Cycle time = enters In Progress → enters Done (see 
    Jira does not keep a daily WIP history on this plan, so no average could be computed for week 1.
 2. **Cycle time (git proxy):** for each merged pull request, time from the first commit on its branch to the merge
    commit, from `git log` on 2026-12-21. This is not the policy definition (Jira In Progress → Done): cards that
-   span several pull requests (HD-18) or have no code (HD-1) are not covered. The 22 Dec meeting decides whether
-   to read Jira's control chart from week 2 on.
+   span several pull requests (HD-18) or have no code (HD-1) are not covered. The 22 Dec meeting decided to keep
+   the git proxy from week 2 on.
 
 | PR | Item | First commit | Merged | Duration |
 | --- | --- | --- | --- | --- |

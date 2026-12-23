@@ -19,7 +19,8 @@ All data is synthetic.
 
 - Java 21 (Temurin recommended)
 - Maven 3.9+
-- Docker (needed later for integration tests and packaging)
+- Docker Desktop or Docker Engine (integration tests start PostgreSQL in Docker; without Docker they are skipped locally, CI always runs them)
+- On Windows, Docker Desktop normally runs on WSL 2. If the installer or Docker Desktop reports that WSL or the "Virtual Machine Platform" feature is missing, run `wsl --install` in an administrator PowerShell and restart the computer.
 
 ## Build and test
 
@@ -27,18 +28,94 @@ All data is synthetic.
 mvn verify
 ```
 
-This compiles the code, runs all tests and writes:
+This compiles the code, runs all tests (start Docker first for the integration tests) and writes:
 
 - test results to `target/surefire-reports/`
 - the coverage report to `target/site/jacoco/index.html`
 
-## Run
+## Configuration
+
+The application reads its database connection from environment variables:
+
+| Variable | Meaning | Default |
+| --- | --- | --- |
+| `DB_URL` | JDBC URL of the PostgreSQL database | `jdbc:postgresql://localhost:5432/helpdesk` |
+| `DB_USER` | Database user | `helpdesk` |
+| `DB_PASSWORD` | Database password | `helpdesk` |
+
+The defaults are **only for a local development database**. In the test environment and in any shared
+deployment, `DB_PASSWORD` (and usually `DB_USER` and `DB_URL`) **must be set** to values that are not in the
+repository. Never commit real passwords; keep them in an `.env` file, which `.gitignore` excludes.
+
+## Run with Docker (recommended)
+
+Starts the application and its PostgreSQL database together:
+
+1. Create your local settings file:
+   - Windows (Command Prompt): `copy .env.example .env`
+   - Git Bash, Mac, Linux: `cp .env.example .env`
+
+   Open `.env` in a text editor and replace `change-me` after `DB_PASSWORD=` with a password of your own
+   (letters and digits). Do this before the first start, because the database is created with this password.
+2. Build and start:
+
+   ```bash
+   docker compose up -d --build
+   ```
+
+   The first build downloads the Java libraries and takes several minutes (about 4 minutes in the HD-32 check).
+
+3. Check <http://localhost:8080/actuator/health> → `{"status":"UP"}`.
+
+**Tests are not run inside the image build** (`Dockerfile` uses `-DskipTests`): in CI the `build-and-test` job runs
+all tests before the `docker-image` job builds the image. Before you build an image on your own machine, run
+`mvn verify` (with Docker running) so that you do not package untested code.
+
+Stop with `docker compose down` (the data stays in the `db-data` volume; `docker compose down -v` deletes it).
+
+## Run without Docker
+
+The application needs a PostgreSQL database (see Configuration). Then:
 
 ```bash
 mvn spring-boot:run
 ```
 
 Health check: <http://localhost:8080/actuator/health> should return `{"status":"UP"}`.
+
+## API
+
+Every request names the acting user in the `X-User` header. Authentication is simulated with fixed synthetic
+users: `manager1`, `tech1`, `tech2`, `tech3` (inactive), `requester1`, `requester2`, `requester3`.
+
+| Method and path | What it does | Success | Errors |
+| --- | --- | --- | --- |
+| `POST /api/tickets` | Creates a ticket from `title`, `category`, `description` and `location` | `201` with the ticket and a `Location` header | `400 MISSING_FIELDS`, `400 UNKNOWN_CATEGORY`, `401 UNKNOWN_USER` |
+| `GET /api/tickets/{id}` | Returns one ticket | `200` with the ticket | `401 UNKNOWN_USER`, `404 TICKET_NOT_FOUND` |
+| `PUT /api/tickets/{id}/priority` | The manager sets the priority: `{"priority": "HIGH"}` (`HIGH`, `MEDIUM`, `LOW`) | `200` with the ticket | `400 MISSING_FIELDS`, `400 UNKNOWN_PRIORITY`, `403 FORBIDDEN` |
+| `POST /api/tickets/{id}/assign` | The manager assigns an active technician: `{"technician": "tech1"}` (New -> Assigned) | `200` with the ticket | `400 MISSING_FIELDS`, `400 INVALID_ASSIGNEE`, `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
+| `POST /api/tickets/{id}/start` | The assigned technician starts work (Assigned -> In Progress) | `200` with the ticket | `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
+| `POST /api/tickets/{id}/resolve` | The assigned technician resolves the ticket with a note: `{"note": "..."}` (In Progress -> Resolved) | `200` with the ticket | `400 MISSING_FIELDS`, `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
+| `POST /api/tickets/{id}/confirm` | The owner of the ticket or the manager confirms the resolution (Resolved -> Closed) | `200` with the ticket | `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
+| `POST /api/tickets/{id}/reopen` | The owner reopens a resolved ticket, at most twice (Resolved -> Reopened). The assignee is kept and can start work again | `200` with the ticket | `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION`, `409 REOPEN_LIMIT_REACHED` |
+
+The six operations on an existing ticket also return `401 UNKNOWN_USER` and `404 TICKET_NOT_FOUND`.
+
+Categories: `HARDWARE`, `NETWORK`, `ACCOUNT_AND_ACCESS`, `SOFTWARE`, `CLASSROOM_EQUIPMENT`.
+
+Example with the application running on port 8080:
+
+```bash
+curl -i -X POST http://localhost:8080/api/tickets -H "X-User: requester1" -H "Content-Type: application/json" -d '{"title":"Projector broken","category":"HARDWARE","description":"Projector does not turn on","location":"Building B, Room 204"}'
+curl -H "X-User: requester1" http://localhost:8080/api/tickets/1
+
+# The same ticket through the workflow: set priority, assign, start work, resolve, confirm
+curl -X PUT http://localhost:8080/api/tickets/1/priority -H "X-User: manager1" -H "Content-Type: application/json" -d '{"priority":"HIGH"}'
+curl -X POST http://localhost:8080/api/tickets/1/assign -H "X-User: manager1" -H "Content-Type: application/json" -d '{"technician":"tech1"}'
+curl -X POST http://localhost:8080/api/tickets/1/start -H "X-User: tech1"
+curl -X POST http://localhost:8080/api/tickets/1/resolve -H "X-User: tech1" -H "Content-Type: application/json" -d '{"note":"Replaced the projector lamp"}'
+curl -X POST http://localhost:8080/api/tickets/1/confirm -H "X-User: requester1"
+```
 
 ## Project documents
 
@@ -50,3 +127,6 @@ Health check: <http://localhost:8080/actuator/health> should return `{"status":"
 | Meeting records | [docs/process/meetings/](docs/process/meetings/) |
 | AI usage log | [docs/process/ai-usage-log.md](docs/process/ai-usage-log.md) |
 | Elicitation records | [docs/requirements/elicitation/](docs/requirements/elicitation/) |
+| Integration tests | [docs/quality/integration-tests.md](docs/quality/integration-tests.md) |
+| API tests | [docs/quality/api-tests.md](docs/quality/api-tests.md) |
+| Independent setup check | [docs/delivery/independent-setup.md](docs/delivery/independent-setup.md) |

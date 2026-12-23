@@ -1,0 +1,125 @@
+package edu.cbu.team11.helpdesk.application;
+
+import edu.cbu.team11.helpdesk.domain.Category;
+import edu.cbu.team11.helpdesk.domain.InvalidAssigneeException;
+import edu.cbu.team11.helpdesk.domain.MissingFieldsException;
+import edu.cbu.team11.helpdesk.domain.Priority;
+import edu.cbu.team11.helpdesk.domain.Ticket;
+import edu.cbu.team11.helpdesk.domain.User;
+import edu.cbu.team11.helpdesk.persistence.TicketRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.Clock;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * Use cases of the help desk. Finds the acting user, lets the domain class apply the business rules
+ * and stores the result. Contains no business rule itself.
+ */
+@Service
+public class TicketService {
+
+    private final TicketRepository repository;
+    private final UserDirectory users;
+    private final Clock clock;
+
+    public TicketService(TicketRepository repository, UserDirectory users, Clock clock) {
+        this.repository = repository;
+        this.users = users;
+        this.clock = clock;
+    }
+
+    @Transactional
+    public Ticket create(String userName, String title, String category, String description, String location) {
+        User requester = users.require(userName);
+        Ticket ticket = Ticket.create(requester, title, parseCategory(category), description, location, clock);
+        return repository.save(ticket);
+    }
+
+    @Transactional(readOnly = true)
+    public Ticket get(String userName, Long id) {
+        users.require(userName);
+        return find(id);
+    }
+
+    @Transactional
+    public Ticket setPriority(String userName, Long id, String priority) {
+        User actor = users.require(userName);
+        Ticket ticket = find(id);
+        ticket.setPriority(parsePriority(priority), actor);
+        return repository.save(ticket);
+    }
+
+    @Transactional
+    public Ticket assign(String userName, Long id, String technicianName) {
+        User actor = users.require(userName);
+        Ticket ticket = find(id);
+        if (technicianName == null || technicianName.isBlank()) {
+            throw new MissingFieldsException(List.of("technician"));
+        }
+        User technician = users.find(technicianName).orElseThrow(InvalidAssigneeException::new);
+        ticket.assign(technician, actor);
+        return repository.save(ticket);
+    }
+
+    @Transactional
+    public Ticket startWork(String userName, Long id) {
+        User actor = users.require(userName);
+        Ticket ticket = find(id);
+        ticket.startWork(actor);
+        return repository.save(ticket);
+    }
+
+    @Transactional
+    public Ticket resolve(String userName, Long id, String note) {
+        User actor = users.require(userName);
+        Ticket ticket = find(id);
+        ticket.resolve(note, actor, clock);
+        return repository.save(ticket);
+    }
+
+    @Transactional
+    public Ticket confirm(String userName, Long id) {
+        User actor = users.require(userName);
+        Ticket ticket = find(id);
+        ticket.confirm(actor);
+        return repository.save(ticket);
+    }
+
+    @Transactional
+    public Ticket reopen(String userName, Long id) {
+        User actor = users.require(userName);
+        Ticket ticket = find(id);
+        ticket.reopen(actor);
+        return repository.save(ticket);
+    }
+
+    private Ticket find(Long id) {
+        return repository.findById(id).orElseThrow(() -> new TicketNotFoundException(id));
+    }
+
+    // An empty category is left to Ticket.create, which reports it as a missing field.
+    private static Category parseCategory(String value) {
+        if (value == null || value.isBlank()) {
+            return null;
+        }
+        try {
+            return Category.valueOf(value.trim().toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            throw new UnknownCategoryException(value);
+        }
+    }
+
+    private static Priority parsePriority(String value) {
+        if (value == null || value.isBlank()) {
+            throw new MissingFieldsException(List.of("priority"));
+        }
+        try {
+            return Priority.valueOf(value.trim().toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException e) {
+            throw new UnknownPriorityException(value);
+        }
+    }
+}

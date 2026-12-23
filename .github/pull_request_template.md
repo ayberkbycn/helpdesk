@@ -22,6 +22,11 @@ HD-
 - [ ] Documentation updated (SRS, traceability, README) where affected
 - [ ] No secrets or real personal data
 
+## Before merging (author)
+
+- [ ] All review conversations are resolved
+- [ ] `git status` is clean and the last commit is pushed (see D-01, D-02, D-03)
+
 ## Notes for the reviewer
 
 <!-- What should the reviewer look at most closely? -->

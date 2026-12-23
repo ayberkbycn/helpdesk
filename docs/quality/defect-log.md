@@ -8,6 +8,7 @@ the fix, the verification and the process lesson.
 | D-01 | 2026-12-17 | Onur Fidan | HD-23 | Fixed in the HD-23 pull request |
 | D-02 | 2026-12-17 | Onur Fidan (noted under D-01); fixed by Kaan Durusoy | HD-24 | Fixed in the HD-24 pull request |
 | D-03 | 2026-12-21 | Kaan Durusoy | HD-26 | Fixed in the HD-26 pull request |
+| D-04 | 2026-12-22 | Ayberk Bayçın | HD-29 | Fixed (package setting); recorded in the HD-29 pull request |
 
 ## D-01 - Review-fix commit missing from `main`
 
@@ -66,3 +67,27 @@ the fix, the verification and the process lesson.
   An agreement alone did not prevent it. Input for the 2026-12-22 meeting: a tool rule ("Require conversation
   resolution before merging") plus a pre-merge checklist in the pull request template ("`git status` is clean and
   the last commit is pushed").
+
+## D-04 - CI image push to GitHub Container Registry denied on `main`
+
+- **Symptom:** After PR #20 (HD-28, Docker) was merged, the `docker-image` job of the CI run on `main` failed in
+  the step "Push image (sha tag and main)". The image layers were uploaded ("Pushed"), then the registry answered
+  `error from registry: denied` and the job ended with exit code 1. `build-and-test` in the same run was green.
+- **How it was found:** CI run on `main` after the merge, first attempt:
+  [run 51092264449, attempt 1](https://github.com/ayberkbycn/helpdesk/actions/runs/51092264449/job/157765766841).
+  The pull request build of the same image (run 51090015759) had been green because pull requests only build the
+  image and do not push it.
+- **Cause:** The first push created the container package `helpdesk` under the account and linked it to the
+  repository (package settings, "Repository source": `ayberkbycn/helpdesk`). The repository's role under
+  "Manage Actions access" on the package was not Write, so the workflow token could upload layers but was not
+  allowed to write the image to the package. The workflow already had `packages: write`; that permission is not
+  enough when the package's own access setting does not give the repository Write.
+- **Fix:** Package settings → Manage Actions access → repository `helpdesk` → Role: Write (set by Ayberk on
+  2026-12-22). No code change was needed. The failed job was re-run.
+- **Verification:** Re-run of the same CI run, attempt 2, green:
+  [run 51092264449, job 157770786696](https://github.com/ayberkbycn/helpdesk/actions/runs/51092264449/job/157770786696).
+  The image is on the package page: https://github.com/users/ayberkbycn/packages/container/package/helpdesk
+- **Process lesson:** A pull request build cannot show a registry permission problem, because it does not push.
+  The first push to a new registry package must be watched on `main`, and the package access setting is part
+  of the setup. This is now written in `docs/delivery/docker.md`. The failed attempt is kept as evidence and was
+  not deleted.
