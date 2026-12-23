@@ -63,6 +63,7 @@ public class Ticket {
     private Instant createdAt;
     private String resolutionNote;
     private Instant resolvedAt;
+    private int reopenCount;
 
     public static Ticket create(User requester, String title, Category category,
             String description, String location, Clock clock) {
@@ -190,6 +191,13 @@ public class Ticket {
             throw new UnauthorizedActionException();
         }
         this.status = TicketStatus.CLOSED;
+    }
+
+    public void reopen(User actor) {
+    }
+
+    public int getReopenCount() {
+        return reopenCount;
     }
 
     private void requireAssignee(User actor) {
