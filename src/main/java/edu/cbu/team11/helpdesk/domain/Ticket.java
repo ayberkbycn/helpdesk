@@ -187,6 +187,9 @@ public class Ticket {
         if (status != TicketStatus.RESOLVED && status != TicketStatus.REOPENED) {
             throw new InvalidStatusTransitionException(status, TicketStatus.CLOSED);
         }
+        if (status == TicketStatus.REOPENED && actor.role() != Role.MANAGER) {
+            throw new UnauthorizedActionException();
+        }
         if (!actor.equals(owner) && actor.role() != Role.MANAGER) {
             throw new UnauthorizedActionException();
         }
