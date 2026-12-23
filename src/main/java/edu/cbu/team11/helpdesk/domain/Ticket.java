@@ -155,7 +155,7 @@ public class Ticket {
     }
 
     public void startWork(User actor) {
-        if (status != TicketStatus.ASSIGNED) {
+        if (status != TicketStatus.ASSIGNED && status != TicketStatus.REOPENED) {
             throw new InvalidStatusTransitionException();
         }
         requireAssignee(actor);
