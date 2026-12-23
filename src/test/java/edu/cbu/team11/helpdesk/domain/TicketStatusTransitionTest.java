@@ -113,4 +113,18 @@ class TicketStatusTransitionTest {
 
         assertEquals(TicketStatus.CLOSED, ticket.getStatus());
     }
+
+    @Test
+    void ownerCannotCloseReopenedTicket() {
+        User manager = new User("Manager", Role.MANAGER);
+        User technician = new User("Tech", Role.TECHNICIAN);
+        Ticket ticket = TicketFixtures.newTicket();
+        ticket.assign(technician, manager);
+        ticket.startWork(technician);
+        ticket.resolve("Replaced the lamp", technician, TicketFixtures.CLOCK);
+        ticket.reopen(TicketFixtures.REQUESTER);
+
+        assertThrows(UnauthorizedActionException.class, () -> ticket.confirm(TicketFixtures.REQUESTER));
+        assertEquals(TicketStatus.REOPENED, ticket.getStatus());
+    }
 }
