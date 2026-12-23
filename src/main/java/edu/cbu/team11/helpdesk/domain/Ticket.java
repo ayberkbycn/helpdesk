@@ -194,6 +194,8 @@ public class Ticket {
     }
 
     public void reopen(User actor) {
+        this.reopenCount++;
+        this.status = TicketStatus.REOPENED;
     }
 
     public int getReopenCount() {
