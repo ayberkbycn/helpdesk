@@ -97,8 +97,9 @@ users: `manager1`, `tech1`, `tech2`, `tech3` (inactive), `requester1`, `requeste
 | `POST /api/tickets/{id}/start` | The assigned technician starts work (Assigned -> In Progress) | `200` with the ticket | `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
 | `POST /api/tickets/{id}/resolve` | The assigned technician resolves the ticket with a note: `{"note": "..."}` (In Progress -> Resolved) | `200` with the ticket | `400 MISSING_FIELDS`, `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
 | `POST /api/tickets/{id}/confirm` | The owner of the ticket or the manager confirms the resolution (Resolved -> Closed) | `200` with the ticket | `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
+| `POST /api/tickets/{id}/reopen` | The owner reopens a resolved ticket, at most twice (Resolved -> Reopened). The assignee is kept and can start work again | `200` with the ticket | `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION`, `409 REOPEN_LIMIT_REACHED` |
 
-The five operations on an existing ticket also return `401 UNKNOWN_USER` and `404 TICKET_NOT_FOUND`.
+The six operations on an existing ticket also return `401 UNKNOWN_USER` and `404 TICKET_NOT_FOUND`.
 
 Categories: `HARDWARE`, `NETWORK`, `ACCOUNT_AND_ACCESS`, `SOFTWARE`, `CLASSROOM_EQUIPMENT`.
 
