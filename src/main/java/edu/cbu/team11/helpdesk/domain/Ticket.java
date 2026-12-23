@@ -194,6 +194,9 @@ public class Ticket {
     }
 
     public void reopen(User actor) {
+        if (status != TicketStatus.RESOLVED) {
+            throw new InvalidStatusTransitionException(status, TicketStatus.REOPENED);
+        }
         if (!actor.equals(owner)) {
             throw new UnauthorizedActionException();
         }
