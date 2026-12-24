@@ -96,8 +96,9 @@ users: `manager1`, `tech1`, `tech2`, `tech3` (inactive), `requester1`, `requeste
 | `POST /api/tickets/{id}/assign` | The manager assigns an active technician: `{"technician": "tech1"}` (New -> Assigned) | `200` with the ticket | `400 MISSING_FIELDS`, `400 INVALID_ASSIGNEE`, `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
 | `POST /api/tickets/{id}/start` | The assigned technician starts work (Assigned -> In Progress) | `200` with the ticket | `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
 | `POST /api/tickets/{id}/resolve` | The assigned technician resolves the ticket with a note: `{"note": "..."}` (In Progress -> Resolved) | `200` with the ticket | `400 MISSING_FIELDS`, `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
-| `POST /api/tickets/{id}/confirm` | The owner of the ticket or the manager confirms the resolution (Resolved -> Closed) | `200` with the ticket | `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
+| `POST /api/tickets/{id}/confirm` | The owner of the ticket or the manager confirms the resolution (Resolved -> Closed); only the manager can close a reopened ticket (Reopened -> Closed) | `200` with the ticket | `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
 | `POST /api/tickets/{id}/reopen` | The owner reopens a resolved ticket, at most twice (Resolved -> Reopened). The assignee is kept and can start work again | `200` with the ticket | `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION`, `409 REOPEN_LIMIT_REACHED` |
+| `POST /api/tickets/{id}/cancel` | The owner cancels a ticket that is still New (New -> Cancelled) | `200` with the ticket | `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
 
 The six operations on an existing ticket also return `401 UNKNOWN_USER` and `404 TICKET_NOT_FOUND`.
 

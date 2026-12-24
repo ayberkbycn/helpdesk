@@ -173,3 +173,25 @@ reachable over HTTP and that the reopen count is stored in the database (new col
 
 New in the API: the ticket response has the field `reopenCount`, and `ReopenLimitReachedException` is mapped to
 409 `REOPEN_LIMIT_REACHED`.
+
+# Part 5 – Cancel (HD-16)
+
+- **Work item:** HD-16 – US-03 Cancel
+- **Member:** Kaan Durusoy
+- **Date:** 2026-12-24
+
+The rule was written test-first in the domain (`docs/tdd/HD-16-cancel.md`). These tests show it over HTTP with
+the database.
+
+| Test (`TicketCancelApiTest`) | What it shows | Requirement |
+| --- | --- | --- |
+| `ownerCancelsNewTicketAndItIsStored` | `POST .../cancel` by the owner: 200, status Cancelled; a later `GET` returns the same | SR-10, US-03 criterion 1 |
+| `assignedTicketCannotBeCancelled` | Cancel after assignment: 409 `INVALID_STATUS_TRANSITION`, "Cannot change status from ASSIGNED to CANCELLED" | SR-10, US-03 criterion 2, SR-01 |
+| `otherRequesterCannotCancel` | Cancel by `requester2`: 403; a later `GET` returns New | SR-10 |
+
+| Step | Commit | Result | Saved output |
+| --- | --- | --- | --- |
+| RED | eaa028d | `TicketCancelApiTest` alone: 3 tests, 3 failures; 404 instead of 200, 409 or 403, because the endpoint did not exist | `HD-16-api-red-output.txt` |
+| GREEN | 957c5e1 | Full run: 99 tests, 0 failures, 0 errors, 0 skipped | `docs/tdd/HD-16-full-test-output.txt` |
+
+No new status code or error mapping was needed.
