@@ -215,6 +215,9 @@ public class Ticket {
     }
 
     public void cancel(User actor) {
+        if (status != TicketStatus.NEW) {
+            throw new InvalidStatusTransitionException(status, TicketStatus.CANCELLED);
+        }
         this.status = TicketStatus.CANCELLED;
     }
 
