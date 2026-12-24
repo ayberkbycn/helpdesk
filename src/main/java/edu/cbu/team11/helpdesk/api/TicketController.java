@@ -74,6 +74,13 @@ public class TicketController {
         return TicketResponse.from(service.resolve(userName, id, request.note()));
     }
 
+    @PostMapping("/{id}/cancel")
+    public TicketResponse cancel(
+            @RequestHeader(value = USER_HEADER, required = false) String userName,
+            @PathVariable("id") Long id) {
+        return TicketResponse.from(service.cancel(userName, id));
+    }
+
     @PostMapping("/{id}/confirm")
     public TicketResponse confirm(
             @RequestHeader(value = USER_HEADER, required = false) String userName,

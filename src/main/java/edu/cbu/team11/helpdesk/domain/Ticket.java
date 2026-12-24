@@ -214,6 +214,16 @@ public class Ticket {
         return reopenCount;
     }
 
+    public void cancel(User actor) {
+        if (status != TicketStatus.NEW) {
+            throw new InvalidStatusTransitionException(status, TicketStatus.CANCELLED);
+        }
+        if (!actor.equals(owner)) {
+            throw new UnauthorizedActionException();
+        }
+        this.status = TicketStatus.CANCELLED;
+    }
+
     private void requireAssignee(User actor) {
         if (!actor.equals(assignee)) {
             throw new UnauthorizedActionException();
