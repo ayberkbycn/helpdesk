@@ -3,6 +3,7 @@ package edu.cbu.team11.helpdesk.domain;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /** US-03 / SR-10: a requester cancels their own ticket while it is still New (DT-1 row 2). */
 class TicketCancelTest {
@@ -14,5 +15,19 @@ class TicketCancelTest {
         ticket.cancel(TicketFixtures.REQUESTER);
 
         assertEquals(TicketStatus.CANCELLED, ticket.getStatus());
+    }
+
+    @Test
+    void assignedTicketCannotBeCancelled() {
+        User manager = new User("Manager", Role.MANAGER);
+        User technician = new User("Tech", Role.TECHNICIAN);
+        Ticket ticket = TicketFixtures.newTicket();
+        ticket.assign(technician, manager);
+
+        InvalidStatusTransitionException exception = assertThrows(InvalidStatusTransitionException.class,
+                () -> ticket.cancel(TicketFixtures.REQUESTER));
+
+        assertEquals("Cannot change status from ASSIGNED to CANCELLED", exception.getMessage());
+        assertEquals(TicketStatus.ASSIGNED, ticket.getStatus());
     }
 }
