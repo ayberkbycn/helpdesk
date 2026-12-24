@@ -81,6 +81,13 @@ public class TicketService {
     }
 
     @Transactional
+    public Ticket cancel(String userName, Long id) {
+        User actor = users.require(userName);
+        Ticket ticket = find(id);
+        ticket.cancel(actor);
+        return repository.save(ticket);
+    }
+
     public Ticket confirm(String userName, Long id) {
         User actor = users.require(userName);
         Ticket ticket = find(id);
