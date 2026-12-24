@@ -214,6 +214,10 @@ public class Ticket {
         return reopenCount;
     }
 
+    public void cancel(User actor) {
+        // behaviour intentionally missing (TDD: added after the RED tests)
+    }
+
     private void requireAssignee(User actor) {
         if (!actor.equals(assignee)) {
             throw new UnauthorizedActionException();
