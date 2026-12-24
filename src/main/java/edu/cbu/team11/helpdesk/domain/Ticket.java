@@ -218,6 +218,9 @@ public class Ticket {
         if (status != TicketStatus.NEW) {
             throw new InvalidStatusTransitionException(status, TicketStatus.CANCELLED);
         }
+        if (!actor.equals(owner)) {
+            throw new UnauthorizedActionException();
+        }
         this.status = TicketStatus.CANCELLED;
     }
 
