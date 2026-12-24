@@ -30,4 +30,13 @@ class TicketCancelTest {
         assertEquals("Cannot change status from ASSIGNED to CANCELLED", exception.getMessage());
         assertEquals(TicketStatus.ASSIGNED, ticket.getStatus());
     }
+
+    @Test
+    void otherRequesterCannotCancel() {
+        Ticket ticket = TicketFixtures.newTicket();
+        User otherRequester = new User("Other requester", Role.REQUESTER);
+
+        assertThrows(UnauthorizedActionException.class, () -> ticket.cancel(otherRequester));
+        assertEquals(TicketStatus.NEW, ticket.getStatus());
+    }
 }
