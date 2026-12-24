@@ -215,7 +215,7 @@ public class Ticket {
     }
 
     public void cancel(User actor) {
-        // behaviour intentionally missing (TDD: added after the RED tests)
+        this.status = TicketStatus.CANCELLED;
     }
 
     private void requireAssignee(User actor) {
