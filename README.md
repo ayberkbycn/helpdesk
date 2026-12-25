@@ -131,4 +131,5 @@ curl -X POST http://localhost:8080/api/tickets/1/confirm -H "X-User: requester1"
 | Integration tests | [docs/quality/integration-tests.md](docs/quality/integration-tests.md) |
 | API tests | [docs/quality/api-tests.md](docs/quality/api-tests.md) |
 | Acceptance tests | [docs/quality/acceptance-tests.md](docs/quality/acceptance-tests.md) |
+| Coverage and fault injection | [docs/quality/coverage-and-fault-injection.md](docs/quality/coverage-and-fault-injection.md) |
 | Independent setup check | [docs/delivery/independent-setup.md](docs/delivery/independent-setup.md) |
