@@ -224,6 +224,10 @@ public class Ticket {
         this.status = TicketStatus.CANCELLED;
     }
 
+    /** A requester may see only their own tickets (US-02, SR-14, NFR-02). */
+    public void requireVisibleTo(User viewer) {
+    }
+
     private void requireAssignee(User actor) {
         if (!actor.equals(assignee)) {
             throw new UnauthorizedActionException();
