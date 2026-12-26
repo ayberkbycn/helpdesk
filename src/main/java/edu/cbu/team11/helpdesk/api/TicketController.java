@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/tickets")
@@ -34,6 +35,12 @@ public class TicketController {
                 request.description(), request.location());
         return ResponseEntity.created(URI.create("/api/tickets/" + ticket.getId()))
                 .body(TicketResponse.from(ticket));
+    }
+
+    @GetMapping
+    public List<TicketResponse> list(
+            @RequestHeader(value = USER_HEADER, required = false) String userName) {
+        return service.list(userName).stream().map(TicketResponse::from).toList();
     }
 
     @GetMapping("/{id}")
