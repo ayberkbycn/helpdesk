@@ -91,7 +91,8 @@ users: `manager1`, `tech1`, `tech2`, `tech3` (inactive), `requester1`, `requeste
 | Method and path | What it does | Success | Errors |
 | --- | --- | --- | --- |
 | `POST /api/tickets` | Creates a ticket from `title`, `category`, `description` and `location` | `201` with the ticket and a `Location` header | `400 MISSING_FIELDS`, `400 UNKNOWN_CATEGORY`, `401 UNKNOWN_USER` |
-| `GET /api/tickets/{id}` | Returns one ticket | `200` with the ticket | `401 UNKNOWN_USER`, `404 TICKET_NOT_FOUND` |
+| `GET /api/tickets` | Lists tickets: a requester gets only their own tickets, technicians and the manager get all | `200` with a list of tickets | `401 UNKNOWN_USER` |
+| `GET /api/tickets/{id}` | Returns one ticket; a requester can open only their own tickets | `200` with the ticket | `401 UNKNOWN_USER`, `403 FORBIDDEN`, `404 TICKET_NOT_FOUND` |
 | `PUT /api/tickets/{id}/priority` | The manager sets the priority: `{"priority": "HIGH"}` (`HIGH`, `MEDIUM`, `LOW`) | `200` with the ticket | `400 MISSING_FIELDS`, `400 UNKNOWN_PRIORITY`, `403 FORBIDDEN` |
 | `POST /api/tickets/{id}/assign` | The manager assigns an active technician: `{"technician": "tech1"}` (New -> Assigned) | `200` with the ticket | `400 MISSING_FIELDS`, `400 INVALID_ASSIGNEE`, `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
 | `POST /api/tickets/{id}/start` | The assigned technician starts work (Assigned -> In Progress) | `200` with the ticket | `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
@@ -109,6 +110,7 @@ Example with the application running on port 8080:
 ```bash
 curl -i -X POST http://localhost:8080/api/tickets -H "X-User: requester1" -H "Content-Type: application/json" -d '{"title":"Projector broken","category":"HARDWARE","description":"Projector does not turn on","location":"Building B, Room 204"}'
 curl -H "X-User: requester1" http://localhost:8080/api/tickets/1
+curl -H "X-User: requester1" http://localhost:8080/api/tickets
 
 # The same ticket through the workflow: set priority, assign, start work, resolve, confirm
 curl -X PUT http://localhost:8080/api/tickets/1/priority -H "X-User: manager1" -H "Content-Type: application/json" -d '{"priority":"HIGH"}'

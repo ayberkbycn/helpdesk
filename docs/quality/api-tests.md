@@ -195,3 +195,26 @@ the database.
 | GREEN | 957c5e1 | Full run: 99 tests, 0 failures, 0 errors, 0 skipped | `docs/tdd/HD-16-full-test-output.txt` |
 
 No new status code or error mapping was needed.
+
+# Part 6 – Own tickets (HD-13)
+
+- **Work item:** HD-13 – US-02 Own tickets
+- **Member:** Ayberk Bayçın
+- **Date:** 2026-12-27
+
+The rule was written test-first in the domain (`docs/tdd/HD-13-own-tickets.md`). These tests show it over HTTP
+with the database. Other test classes share the database, so the list tests check the owner of every returned
+ticket and the IDs created in the test instead of an exact total.
+
+| Test (`TicketVisibilityApiTest`) | What it shows | Requirement |
+| --- | --- | --- |
+| `otherRequesterCannotOpenTicket` | `GET /api/tickets/{id}` of `requester1`'s ticket by `requester2`: 403 `FORBIDDEN` | US-02 criterion 2, SR-14, NFR-02 |
+| `requesterListsOnlyTheirOwnTickets` | `requester3` creates 3 tickets, `requester1` one: `GET /api/tickets` by `requester3` returns only tickets owned by `requester3`, including the 3, and not `requester1`'s | US-02 criterion 1, SR-14 |
+| `managerListsTicketsOfAllRequesters` | `GET /api/tickets` by `manager1` contains tickets of `requester1` and `requester2` | SR-14 (decision: staff see all) |
+
+| Step | Commit | Result | Saved output |
+| --- | --- | --- | --- |
+| RED | e09c2c6 | `TicketVisibilityApiTest` alone: 3 tests, 3 failures, 0 skipped; 200 instead of 403 (the gap), 405 for the missing list endpoint | `HD-13-api-red-output.txt` |
+| GREEN | 64dd860 | `TicketVisibilityApiTest`: 3 tests pass; full run: 103 tests, 0 failures, 0 errors, 0 skipped | `HD-13-api-green-output.txt`, `docs/tdd/HD-13-full-test-output.txt` |
+
+New in the API: `GET /api/tickets`. No new status code or error mapping was needed.
