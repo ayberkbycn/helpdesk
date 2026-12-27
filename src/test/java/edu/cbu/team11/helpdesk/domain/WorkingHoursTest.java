@@ -1,0 +1,26 @@
+package edu.cbu.team11.helpdesk.domain;
+
+import java.time.Duration;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+/**
+ * 2026-12-21 is a Monday, 2026-12-25 a Friday. Times are written in Europe/Istanbul local time.
+ */
+class WorkingHoursTest {
+
+    private static Instant at(String localDateTime) {
+        return LocalDateTime.parse(localDateTime).atZone(ZoneId.of("Europe/Istanbul")).toInstant();
+    }
+
+    @Test
+    void timeIsAddedWithinTheSameWorkingDay() {
+        assertEquals(at("2026-12-21T11:00"),
+                WorkingHours.add(at("2026-12-21T10:00"), Duration.ofHours(1)));
+    }
+}
