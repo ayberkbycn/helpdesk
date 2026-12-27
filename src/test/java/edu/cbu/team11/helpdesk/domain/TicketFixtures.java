@@ -2,6 +2,8 @@ package edu.cbu.team11.helpdesk.domain;
 
 import java.time.Clock;
 import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 
 final class TicketFixtures {
@@ -15,5 +17,11 @@ final class TicketFixtures {
     static Ticket newTicket() {
         return Ticket.create(REQUESTER, "Projector broken", Category.HARDWARE,
                 "Projector does not turn on", "Building B, Room 204", CLOCK);
+    }
+
+    /** A clock that stands still at the given Europe/Istanbul local time, for example "2026-12-21T10:00". */
+    static Clock clockAt(String localDateTime) {
+        Instant instant = LocalDateTime.parse(localDateTime).atZone(ZoneId.of("Europe/Istanbul")).toInstant();
+        return Clock.fixed(instant, ZoneOffset.UTC);
     }
 }
