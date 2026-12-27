@@ -54,4 +54,28 @@ class WorkingHoursTest {
         assertEquals(at("2026-12-28T09:30"),
                 WorkingHours.add(at("2026-12-26T12:00"), Duration.ofHours(1)));
     }
+
+    @Test
+    void fullWorkingDayEndsAtClosingTimeOfTheSameDay() {
+        assertEquals(at("2026-12-21T17:30"),
+                WorkingHours.add(at("2026-12-21T08:30"), Duration.ofHours(9)));
+    }
+
+    @Test
+    void closingTimeItselfIsOutsideWorkingHours() {
+        assertEquals(at("2026-12-22T09:30"),
+                WorkingHours.add(at("2026-12-21T17:30"), Duration.ofHours(1)));
+    }
+
+    @Test
+    void threeWorkingDaysEndAtTheSameTimeThreeWorkingDaysLater() {
+        assertEquals(at("2026-12-24T10:00"),
+                WorkingHours.add(at("2026-12-21T10:00"), Duration.ofHours(27)));
+    }
+
+    @Test
+    void fiveWorkingDaysAcrossAWeekendEndOneWeekLater() {
+        assertEquals(at("2026-12-31T10:00"),
+                WorkingHours.add(at("2026-12-24T10:00"), Duration.ofHours(45)));
+    }
 }
