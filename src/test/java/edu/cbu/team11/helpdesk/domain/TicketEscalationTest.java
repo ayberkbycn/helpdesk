@@ -60,4 +60,9 @@ class TicketEscalationTest {
     void ticketThatLeftNewIsNotEscalatedByTheResponseDeadline() {
         assertFalse(escalatedAt(assignedHighTicket(), "2026-12-21T12:01"));
     }
+
+    @Test
+    void assignedHighTicketIsEscalatedOneMinuteAfterOneWorkingHourPastTheResolutionDeadline() {
+        assertTrue(escalatedAt(assignedHighTicket(), "2026-12-22T11:01"));
+    }
 }
