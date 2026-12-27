@@ -23,4 +23,10 @@ class WorkingHoursTest {
         assertEquals(at("2026-12-21T11:00"),
                 WorkingHours.add(at("2026-12-21T10:00"), Duration.ofHours(1)));
     }
+
+    @Test
+    void timeLeftAfterTheEndOfTheDayContinuesOnTheNextMorning() {
+        assertEquals(at("2026-12-22T09:00"),
+                WorkingHours.add(at("2026-12-21T17:00"), Duration.ofHours(1)));
+    }
 }
