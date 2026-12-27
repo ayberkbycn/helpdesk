@@ -29,4 +29,28 @@ class TicketOverdueTest {
     void newTicketIsOverdueOneMinuteAfterTheResponseDeadline() {
         assertTrue(overdueAt(newTicketWithHighPriority(), "2026-12-21T11:01"));
     }
+
+    @Test
+    void newTicketIsNotOverdueAtTheResponseDeadline() {
+        // Assumption A5: at the deadline instant the ticket is not overdue yet.
+        assertFalse(overdueAt(newTicketWithHighPriority(), "2026-12-21T11:00"));
+    }
+
+    @Test
+    void newTicketIsNotOverdueOneMinuteBeforeTheResponseDeadline() {
+        assertFalse(overdueAt(newTicketWithHighPriority(), "2026-12-21T10:59"));
+    }
+
+    @Test
+    void ticketWithoutPriorityIsNeverOverdue() {
+        assertFalse(overdueAt(TicketFixtures.newTicket(), "2027-06-01T10:00"));
+    }
+
+    @Test
+    void ticketThatLeftNewIsNotOverdueAfterTheResponseDeadline() {
+        Ticket ticket = newTicketWithHighPriority();
+        ticket.assign(technician, manager);
+
+        assertFalse(overdueAt(ticket, "2026-12-21T11:01"));
+    }
 }
