@@ -125,4 +125,13 @@ class TicketMissingArgumentTest {
         assertEquals(TicketStatus.NEW, ticket.getStatus());
         assertNull(ticket.getAssignee());
     }
+
+    @Test
+    void requesterCannotSetPriority() {
+        Ticket ticket = TicketFixtures.newTicket();
+
+        assertThrows(UnauthorizedActionException.class,
+                () -> ticket.setPriority(Priority.HIGH, TicketFixtures.REQUESTER, TicketFixtures.CLOCK));
+        assertNull(ticket.getPriority());
+    }
 }
