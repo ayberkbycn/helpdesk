@@ -249,3 +249,25 @@ error mapping was needed.
 
 Not covered over HTTP: overdue by the resolution deadline and the statuses after Assigned (covered by
 `TicketOverdueTest` in the domain), and the list endpoint, which uses the same response.
+
+# Part 8 – Escalation (HD-36, change CHG-01)
+
+- **Work item:** HD-36 – CHG-01 Priority-based escalation
+- **Member:** Onur Fidan
+- **Date:** 2026-12-27
+
+The rule was written test-first in the domain (`docs/tdd/HD-36-escalation.md`). The test below shows it over
+HTTP with the database. It was added to `TicketDeadlineApiTest`, because that class controls the clock of the
+application (Part 7).
+
+| Test (`TicketDeadlineApiTest`) | What it shows | Requirement |
+| --- | --- | --- |
+| `overdueTicketIsEscalatedAfterTheDelayOfItsPriority` | Priority High set on Monday 10:00 and the ticket stays New: at 11:01 `overdue` is true and `escalated` false; at 12:01 `escalated` is true; the answer to the assignment has `escalated` false | SR-17, US-11 criterion 6 |
+
+| Step | Commit | Result | Saved output |
+| --- | --- | --- | --- |
+| RED | 760feff | `TicketDeadlineApiTest` alone: 4 tests, 1 failure, 0 skipped; `No value at JSON path "$.escalated"`, because the response did not have the field. The three tests of Part 7 passed | `HD-36-api-red-output.txt` |
+| GREEN | 19b0c6a | Full run: 157 tests, 0 failures, 0 errors, 0 skipped | `docs/tdd/HD-36-green-output.txt` |
+
+New in the API: every ticket in a response has `escalated`, calculated by `Ticket.isEscalated` at the time of the
+request and not stored. No new endpoint, status code or error mapping was needed.

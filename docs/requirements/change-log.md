@@ -9,7 +9,7 @@ client, the entry says so.
 
 | ID | Date | Requester | Reason | Affected requirements | Impact | Decision | Implementation status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| CHG-01 | 2026-12-27 | Course instructor (change challenge of Topic 4 in the project guide) | The manager sees that a ticket is late (SR-12) but not how late; long-overdue tickets should stand out, urgent ones first | New SR-17; changed SR-15 and US-12 criterion 2; new US-11 criteria 6 to 8; glossary, FS-2, assumption A11 | Small: two domain classes and the ticket response; no database change; no implemented rule changes; HD-14 (not started) shows one more number | Approved (see below) | Not started (HD-36) |
+| CHG-01 | 2026-12-27 | Course instructor (change challenge of Topic 4 in the project guide) | The manager sees that a ticket is late (SR-12) but not how late; long-overdue tickets should stand out, urgent ones first | New SR-17; changed SR-15 and US-12 criterion 2; new US-11 criteria 6 to 8; glossary, FS-2, assumption A11 | Small: two domain classes and the ticket response; no database change; no implemented rule changes; HD-14 (not started) shows one more number | Approved (see below) | Implemented on 2026-12-27 (HD-36, pull request of branch `HD-36-escalation`) |
 
 ## CHG-01 Priority-based escalation
 
@@ -83,4 +83,15 @@ approval is the review of the pull request that adds this entry.
 
 ### Implementation
 
-Not started. The implementing pull request adds here: commits, new tests and the regression result.
+Implemented on 2026-12-27 in the pull request of branch `HD-36-escalation` (work item HD-36).
+
+| Item | Evidence |
+| --- | --- |
+| Original criterion | SR-12 and US-11 criterion 4 (overdue). Unchanged |
+| Approved change | This entry, reviewed and merged to `main` as 106ef27 before the implementation started |
+| New tests | `TicketEscalationTest` (15 tests), `PriorityTest.eachPriorityHasItsEscalationDelay`, `TicketDeadlineApiTest.overdueTicketIsEscalatedAfterTheDelayOfItsPriority` |
+| Test-first evidence | Three RED-GREEN cycles in the domain and one for the API: `docs/tdd/HD-36-escalation.md`, tag `tdd/HD-36-red`, `docs/quality/api-tests.md` Part 8 |
+| Implementation | `Priority.escalationDelay()`, `Ticket.isEscalated(clock)` and the field `escalated` in `TicketResponse` (commits 56f68d3, 6597f01, a0da0ec, 19b0c6a) |
+| Tests intentionally replaced | None. `git diff main --numstat -- src/test` on the branch shows three test files with 177 added and 0 deleted lines |
+| Regression result | Full run with the database: 157 tests, 0 failures, 0 errors, 0 skipped (`docs/tdd/HD-36-green-output.txt`): the 140 tests that existed before the change and 17 new ones |
+| Still open | The number of escalated tickets on the dashboard (changed SR-15) belongs to HD-14 |
