@@ -137,6 +137,9 @@ public class Ticket {
 
     public void setPriority(Priority priority, User actor, Clock clock) {
         requireManager(actor);
+        if (priority == null) {
+            throw new MissingFieldsException(List.of("priority"));
+        }
         this.priority = priority;
         Instant now = clock.instant();
         this.responseDeadline = WorkingHours.add(now, priority.responseTime());
@@ -187,7 +190,7 @@ public class Ticket {
         if (status != TicketStatus.NEW) {
             throw new InvalidStatusTransitionException(status, TicketStatus.ASSIGNED);
         }
-        if (technician.role() != Role.TECHNICIAN || !technician.active()) {
+        if (technician == null || technician.role() != Role.TECHNICIAN || !technician.active()) {
             throw new InvalidAssigneeException();
         }
         this.assignee = technician;
@@ -227,6 +230,7 @@ public class Ticket {
         if (status != TicketStatus.RESOLVED && status != TicketStatus.REOPENED) {
             throw new InvalidStatusTransitionException(status, TicketStatus.CLOSED);
         }
+        requireActor(actor);
         if (status == TicketStatus.REOPENED && actor.role() != Role.MANAGER) {
             throw new UnauthorizedActionException();
         }
@@ -240,6 +244,7 @@ public class Ticket {
         if (status != TicketStatus.RESOLVED) {
             throw new InvalidStatusTransitionException(status, TicketStatus.REOPENED);
         }
+        requireActor(actor);
         if (!actor.equals(owner)) {
             throw new UnauthorizedActionException();
         }
@@ -258,6 +263,7 @@ public class Ticket {
         if (status != TicketStatus.NEW) {
             throw new InvalidStatusTransitionException(status, TicketStatus.CANCELLED);
         }
+        requireActor(actor);
         if (!actor.equals(owner)) {
             throw new UnauthorizedActionException();
         }
@@ -266,18 +272,28 @@ public class Ticket {
 
     /** A requester may see only their own tickets (US-02, SR-14, NFR-02). */
     public void requireVisibleTo(User viewer) {
+        requireActor(viewer);
         if (viewer.role() == Role.REQUESTER && !viewer.equals(owner)) {
             throw new UnauthorizedActionException();
         }
     }
 
+    /** A call without an acting user is rejected like any other unauthorized call (HD-22). */
+    private static void requireActor(User actor) {
+        if (actor == null) {
+            throw new UnauthorizedActionException();
+        }
+    }
+
     private void requireAssignee(User actor) {
+        requireActor(actor);
         if (!actor.equals(assignee)) {
             throw new UnauthorizedActionException();
         }
     }
 
     private static void requireManager(User actor) {
+        requireActor(actor);
         if (actor.role() != Role.MANAGER) {
             throw new UnauthorizedActionException();
         }

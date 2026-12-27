@@ -1,0 +1,292 @@
+[INFO] Scanning for projects...
+[INFO] Loaded 25088 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------------< edu.cbu.team11:helpdesk >-----------------------
+[INFO] Building helpdesk 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.13:prepare-agent (prepare-agent) @ helpdesk ---
+[INFO] argLine set to -javaagent:C:\\Users\\Lenovo\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.13\\org.jacoco.agent-0.8.13-runtime.jar=destfile=C:\\helpdesk\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ helpdesk ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ helpdesk ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ helpdesk ---
+[INFO] skip non existing resourceDirectory C:\helpdesk\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ helpdesk ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ helpdesk ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+21:57:25.751 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.21.4
+21:57:26.394 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+21:57:30.841 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+21:57:30.844 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+21:57:30.870 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.10.2
+  API Version: 1.57
+  Operating System: Docker Desktop
+  Total Memory: 7833 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+21:57:30.898 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+21:57:30.904 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+21:57:31.010 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Creating container for image: testcontainers/ryuk:0.12.0
+21:57:31.151 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+21:57:31.363 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 is starting: 8dde07e6603cbadfbf30705dde30b905ebe2bb9a1791a3701f0ba170a9674d14
+21:57:31.751 [main] INFO tc.testcontainers/ryuk:0.12.0 -- Container testcontainers/ryuk:0.12.0 started in PT0.7412976S
+21:57:31.761 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+21:57:31.761 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+21:57:31.762 [main] INFO org.testcontainers.DockerClientFactory -- ?? Docker server version should be at least 1.6.0
+[INFO] Running edu.cbu.team11.helpdesk.acceptance.TicketAcceptanceTest
+21:57:31.916 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.cbu.team11.helpdesk.acceptance.TicketAcceptanceTest]: TicketAcceptanceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:57:32.121 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.cbu.team11.helpdesk.HelpdeskApplication for test class edu.cbu.team11.helpdesk.acceptance.TicketAcceptanceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-12-27T21:57:32.768+03:00  INFO 16796 --- [helpdesk] [           main] e.c.t.h.acceptance.TicketAcceptanceTest  : Starting TicketAcceptanceTest using Java 21.0.13.1 with PID 16796 (started by Lenovo in C:\helpdesk)
+2026-12-27T21:57:32.770+03:00  INFO 16796 --- [helpdesk] [           main] e.c.t.h.acceptance.TicketAcceptanceTest  : No active profile set, falling back to 1 default profile: "default"
+2026-12-27T21:57:34.216+03:00  INFO 16796 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-27T21:57:34.286+03:00  INFO 16796 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 57 ms. Found 1 JPA repository interface.
+2026-12-27T21:57:34.837+03:00  INFO 16796 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Creating container for image: postgres:16-alpine
+2026-12-27T21:57:34.944+03:00  INFO 16796 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Container postgres:16-alpine is starting: e732dbc85e19c83bdaa34d388eb049ce37ac583cfc8f36cdfca2406f363085a4
+2026-12-27T21:57:36.765+03:00  INFO 16796 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Container postgres:16-alpine started in PT1.9278972S
+2026-12-27T21:57:36.766+03:00  INFO 16796 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:53099/test?loggerLevel=OFF)
+2026-12-27T21:57:37.385+03:00  INFO 16796 --- [helpdesk] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53099/test?loggerLevel=OFF (PostgreSQL 16.16)
+2026-12-27T21:57:37.447+03:00  INFO 16796 --- [helpdesk] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-27T21:57:37.452+03:00  INFO 16796 --- [helpdesk] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.028s)
+2026-12-27T21:57:37.474+03:00  INFO 16796 --- [helpdesk] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-27T21:57:37.555+03:00  INFO 16796 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-27T21:57:37.571+03:00  INFO 16796 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create ticket"
+2026-12-27T21:57:37.608+03:00  INFO 16796 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - add reopen count"
+2026-12-27T21:57:37.632+03:00  INFO 16796 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - add deadlines"
+2026-12-27T21:57:37.651+03:00  INFO 16796 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.028s)
+2026-12-27T21:57:37.816+03:00  INFO 16796 --- [helpdesk] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-27T21:57:37.901+03:00  INFO 16796 --- [helpdesk] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.15.Final
+2026-12-27T21:57:37.954+03:00  INFO 16796 --- [helpdesk] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-27T21:57:38.520+03:00  INFO 16796 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-27T21:57:38.596+03:00  INFO 16796 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-27T21:57:38.765+03:00  INFO 16796 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5dafbb36
+2026-12-27T21:57:38.769+03:00  INFO 16796 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-27T21:57:38.906+03:00  INFO 16796 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.16
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-27T21:57:40.423+03:00  INFO 16796 --- [helpdesk] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-27T21:57:40.425+03:00  INFO 16796 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-27T21:57:41.842+03:00  INFO 16796 --- [helpdesk] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-27T21:57:41.843+03:00  INFO 16796 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-27T21:57:41.851+03:00  INFO 16796 --- [helpdesk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-27T21:57:41.875+03:00  INFO 16796 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 32 ms
+2026-12-27T21:57:41.984+03:00  INFO 16796 --- [helpdesk] [           main] e.c.t.h.acceptance.TicketAcceptanceTest  : Started TicketAcceptanceTest in 9.673 seconds (process running for 17.601)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\Lenovo\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.5\byte-buddy-agent-1.17.5.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.33 s -- in edu.cbu.team11.helpdesk.acceptance.TicketAcceptanceTest
+[INFO] Running edu.cbu.team11.helpdesk.api.TicketApiTest
+2026-12-27T21:57:43.101+03:00  INFO 16796 --- [helpdesk] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.team11.helpdesk.api.TicketApiTest]: TicketApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-27T21:57:43.138+03:00  INFO 16796 --- [helpdesk] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.team11.helpdesk.HelpdeskApplication for test class edu.cbu.team11.helpdesk.api.TicketApiTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.187 s -- in edu.cbu.team11.helpdesk.api.TicketApiTest
+[INFO] Running edu.cbu.team11.helpdesk.api.TicketCancelApiTest
+2026-12-27T21:57:43.288+03:00  INFO 16796 --- [helpdesk] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.team11.helpdesk.api.TicketCancelApiTest]: TicketCancelApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-27T21:57:43.295+03:00  INFO 16796 --- [helpdesk] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.team11.helpdesk.HelpdeskApplication for test class edu.cbu.team11.helpdesk.api.TicketCancelApiTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.087 s -- in edu.cbu.team11.helpdesk.api.TicketCancelApiTest
+[INFO] Running edu.cbu.team11.helpdesk.api.TicketConfirmApiTest
+2026-12-27T21:57:43.376+03:00  INFO 16796 --- [helpdesk] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.team11.helpdesk.api.TicketConfirmApiTest]: TicketConfirmApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-27T21:57:43.382+03:00  INFO 16796 --- [helpdesk] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.team11.helpdesk.HelpdeskApplication for test class edu.cbu.team11.helpdesk.api.TicketConfirmApiTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.160 s -- in edu.cbu.team11.helpdesk.api.TicketConfirmApiTest
+[INFO] Running edu.cbu.team11.helpdesk.api.TicketDeadlineApiTest
+2026-12-27T21:57:43.543+03:00  INFO 16796 --- [helpdesk] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.team11.helpdesk.HelpdeskApplication for test class edu.cbu.team11.helpdesk.api.TicketDeadlineApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-12-27T21:57:43.571+03:00  INFO 16796 --- [helpdesk] [           main] e.c.t.h.api.TicketDeadlineApiTest        : Starting TicketDeadlineApiTest using Java 21.0.13.1 with PID 16796 (started by Lenovo in C:\helpdesk)
+2026-12-27T21:57:43.571+03:00  INFO 16796 --- [helpdesk] [           main] e.c.t.h.api.TicketDeadlineApiTest        : No active profile set, falling back to 1 default profile: "default"
+2026-12-27T21:57:43.854+03:00  INFO 16796 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-27T21:57:43.864+03:00  INFO 16796 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 9 ms. Found 1 JPA repository interface.
+2026-12-27T21:57:43.940+03:00  INFO 16796 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Creating container for image: postgres:16-alpine
+2026-12-27T21:57:44.037+03:00  INFO 16796 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Container postgres:16-alpine is starting: 09465641304a0a4d47624c93b37db37381843ed36b3a54ae39c1bd6f179c6de6
+2026-12-27T21:57:45.593+03:00  INFO 16796 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Container postgres:16-alpine started in PT1.6539543S
+2026-12-27T21:57:45.593+03:00  INFO 16796 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:53113/test?loggerLevel=OFF)
+2026-12-27T21:57:45.708+03:00  INFO 16796 --- [helpdesk] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53113/test?loggerLevel=OFF (PostgreSQL 16.16)
+2026-12-27T21:57:45.727+03:00  INFO 16796 --- [helpdesk] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-27T21:57:45.728+03:00  INFO 16796 --- [helpdesk] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.006s)
+2026-12-27T21:57:45.741+03:00  INFO 16796 --- [helpdesk] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-27T21:57:45.782+03:00  INFO 16796 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-27T21:57:45.791+03:00  INFO 16796 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create ticket"
+2026-12-27T21:57:45.815+03:00  INFO 16796 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - add reopen count"
+2026-12-27T21:57:45.829+03:00  INFO 16796 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - add deadlines"
+2026-12-27T21:57:45.844+03:00  INFO 16796 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.022s)
+2026-12-27T21:57:45.865+03:00  INFO 16796 --- [helpdesk] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-27T21:57:45.868+03:00  INFO 16796 --- [helpdesk] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-27T21:57:45.879+03:00  INFO 16796 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-27T21:57:45.880+03:00  INFO 16796 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-27T21:57:45.892+03:00  INFO 16796 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@27d9103f
+2026-12-27T21:57:45.893+03:00  INFO 16796 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-27T21:57:45.899+03:00  INFO 16796 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-2)']
+	Database driver: undefined/unknown
+	Database version: 16.16
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-27T21:57:45.940+03:00  INFO 16796 --- [helpdesk] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-27T21:57:45.941+03:00  INFO 16796 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-27T21:57:46.149+03:00  INFO 16796 --- [helpdesk] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-27T21:57:46.150+03:00  INFO 16796 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-27T21:57:46.150+03:00  INFO 16796 --- [helpdesk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-27T21:57:46.156+03:00  INFO 16796 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 6 ms
+2026-12-27T21:57:46.172+03:00  INFO 16796 --- [helpdesk] [           main] e.c.t.h.api.TicketDeadlineApiTest        : Started TicketDeadlineApiTest in 2.624 seconds (process running for 21.788)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.764 s -- in edu.cbu.team11.helpdesk.api.TicketDeadlineApiTest
+[INFO] Running edu.cbu.team11.helpdesk.api.TicketReopenApiTest
+2026-12-27T21:57:46.303+03:00  INFO 16796 --- [helpdesk] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.team11.helpdesk.api.TicketReopenApiTest]: TicketReopenApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-27T21:57:46.310+03:00  INFO 16796 --- [helpdesk] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.team11.helpdesk.HelpdeskApplication for test class edu.cbu.team11.helpdesk.api.TicketReopenApiTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.285 s -- in edu.cbu.team11.helpdesk.api.TicketReopenApiTest
+[INFO] Running edu.cbu.team11.helpdesk.api.TicketVisibilityApiTest
+2026-12-27T21:57:46.588+03:00  INFO 16796 --- [helpdesk] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.team11.helpdesk.api.TicketVisibilityApiTest]: TicketVisibilityApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-27T21:57:46.594+03:00  INFO 16796 --- [helpdesk] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.team11.helpdesk.HelpdeskApplication for test class edu.cbu.team11.helpdesk.api.TicketVisibilityApiTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.210 s -- in edu.cbu.team11.helpdesk.api.TicketVisibilityApiTest
+[INFO] Running edu.cbu.team11.helpdesk.api.TicketWorkflowApiTest
+2026-12-27T21:57:46.799+03:00  INFO 16796 --- [helpdesk] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.team11.helpdesk.api.TicketWorkflowApiTest]: TicketWorkflowApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-27T21:57:46.805+03:00  INFO 16796 --- [helpdesk] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.team11.helpdesk.HelpdeskApplication for test class edu.cbu.team11.helpdesk.api.TicketWorkflowApiTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.272 s -- in edu.cbu.team11.helpdesk.api.TicketWorkflowApiTest
+[INFO] Running edu.cbu.team11.helpdesk.domain.PriorityTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in edu.cbu.team11.helpdesk.domain.PriorityTest
+[INFO] Running edu.cbu.team11.helpdesk.domain.TicketAssignmentTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in edu.cbu.team11.helpdesk.domain.TicketAssignmentTest
+[INFO] Running edu.cbu.team11.helpdesk.domain.TicketCancelTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in edu.cbu.team11.helpdesk.domain.TicketCancelTest
+[INFO] Running edu.cbu.team11.helpdesk.domain.TicketConfirmTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in edu.cbu.team11.helpdesk.domain.TicketConfirmTest
+[INFO] Running edu.cbu.team11.helpdesk.domain.TicketCreationTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in edu.cbu.team11.helpdesk.domain.TicketCreationTest
+[INFO] Running edu.cbu.team11.helpdesk.domain.TicketDeadlineTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in edu.cbu.team11.helpdesk.domain.TicketDeadlineTest
+[INFO] Running edu.cbu.team11.helpdesk.domain.TicketEscalationTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in edu.cbu.team11.helpdesk.domain.TicketEscalationTest
+[INFO] Running edu.cbu.team11.helpdesk.domain.TicketMissingArgumentTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in edu.cbu.team11.helpdesk.domain.TicketMissingArgumentTest
+[INFO] Running edu.cbu.team11.helpdesk.domain.TicketOverdueTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in edu.cbu.team11.helpdesk.domain.TicketOverdueTest
+[INFO] Running edu.cbu.team11.helpdesk.domain.TicketPriorityTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in edu.cbu.team11.helpdesk.domain.TicketPriorityTest
+[INFO] Running edu.cbu.team11.helpdesk.domain.TicketReopenTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in edu.cbu.team11.helpdesk.domain.TicketReopenTest
+[INFO] Running edu.cbu.team11.helpdesk.domain.TicketResolveTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in edu.cbu.team11.helpdesk.domain.TicketResolveTest
+[INFO] Running edu.cbu.team11.helpdesk.domain.TicketStartWorkTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in edu.cbu.team11.helpdesk.domain.TicketStartWorkTest
+[INFO] Running edu.cbu.team11.helpdesk.domain.TicketStatusTransitionTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in edu.cbu.team11.helpdesk.domain.TicketStatusTransitionTest
+[INFO] Running edu.cbu.team11.helpdesk.domain.TicketVisibilityTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in edu.cbu.team11.helpdesk.domain.TicketVisibilityTest
+[INFO] Running edu.cbu.team11.helpdesk.domain.WorkingHoursTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in edu.cbu.team11.helpdesk.domain.WorkingHoursTest
+[INFO] Running edu.cbu.team11.helpdesk.HealthEndpointSmokeTest
+2026-12-27T21:57:47.245+03:00  INFO 16796 --- [helpdesk] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.team11.helpdesk.HealthEndpointSmokeTest]: HealthEndpointSmokeTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-27T21:57:47.256+03:00  INFO 16796 --- [helpdesk] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.team11.helpdesk.HelpdeskApplication for test class edu.cbu.team11.helpdesk.HealthEndpointSmokeTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in edu.cbu.team11.helpdesk.HealthEndpointSmokeTest
+[INFO] Running edu.cbu.team11.helpdesk.persistence.TicketPersistenceTest
+2026-12-27T21:57:47.295+03:00  INFO 16796 --- [helpdesk] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [edu.cbu.team11.helpdesk.persistence.TicketPersistenceTest]: TicketPersistenceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-27T21:57:47.316+03:00  INFO 16796 --- [helpdesk] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration edu.cbu.team11.helpdesk.HelpdeskApplication for test class edu.cbu.team11.helpdesk.persistence.TicketPersistenceTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-12-27T21:57:47.344+03:00  INFO 16796 --- [helpdesk] [           main] e.c.t.h.p.TicketPersistenceTest          : Starting TicketPersistenceTest using Java 21.0.13.1 with PID 16796 (started by Lenovo in C:\helpdesk)
+2026-12-27T21:57:47.344+03:00  INFO 16796 --- [helpdesk] [           main] e.c.t.h.p.TicketPersistenceTest          : No active profile set, falling back to 1 default profile: "default"
+2026-12-27T21:57:47.423+03:00  INFO 16796 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-27T21:57:47.432+03:00  INFO 16796 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 7 ms. Found 1 JPA repository interface.
+2026-12-27T21:57:47.455+03:00  INFO 16796 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Creating container for image: postgres:16-alpine
+2026-12-27T21:57:47.552+03:00  INFO 16796 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Container postgres:16-alpine is starting: eedc4a0861c66cfcb8c2b2d71656b1b2ca9a84a30200f58a4fa555c9fef5c6fd
+2026-12-27T21:57:49.071+03:00  INFO 16796 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Container postgres:16-alpine started in PT1.6159104S
+2026-12-27T21:57:49.071+03:00  INFO 16796 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:53126/test?loggerLevel=OFF)
+2026-12-27T21:57:49.173+03:00  INFO 16796 --- [helpdesk] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:53126/test?loggerLevel=OFF (PostgreSQL 16.16)
+2026-12-27T21:57:49.189+03:00  INFO 16796 --- [helpdesk] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-27T21:57:49.189+03:00  INFO 16796 --- [helpdesk] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 3 migrations (execution time 00:00.005s)
+2026-12-27T21:57:49.201+03:00  INFO 16796 --- [helpdesk] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-27T21:57:49.235+03:00  INFO 16796 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-27T21:57:49.240+03:00  INFO 16796 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create ticket"
+2026-12-27T21:57:49.257+03:00  INFO 16796 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - add reopen count"
+2026-12-27T21:57:49.269+03:00  INFO 16796 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - add deadlines"
+2026-12-27T21:57:49.277+03:00  INFO 16796 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 3 migrations to schema "public", now at version v3 (execution time 00:00.015s)
+2026-12-27T21:57:49.292+03:00  INFO 16796 --- [helpdesk] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-27T21:57:49.294+03:00  INFO 16796 --- [helpdesk] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-27T21:57:49.304+03:00  INFO 16796 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-27T21:57:49.304+03:00  INFO 16796 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-27T21:57:49.315+03:00  INFO 16796 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@224da20d
+2026-12-27T21:57:49.316+03:00  INFO 16796 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-27T21:57:49.322+03:00  INFO 16796 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-3)']
+	Database driver: undefined/unknown
+	Database version: 16.16
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-27T21:57:49.353+03:00  INFO 16796 --- [helpdesk] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-27T21:57:49.354+03:00  INFO 16796 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-27T21:57:49.380+03:00  INFO 16796 --- [helpdesk] [           main] e.c.t.h.p.TicketPersistenceTest          : Started TicketPersistenceTest in 2.061 seconds (process running for 24.996)
+Hibernate: insert into ticket (assignee_name,assignee_role,assignee_active,category,created_at,description,location,owner_name,owner_role,owner_active,priority,reopen_count,resolution_deadline,resolution_note,resolved_at,response_deadline,status,title,version) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select t1_0.id,t1_0.assignee_name,t1_0.assignee_role,t1_0.assignee_active,t1_0.category,t1_0.created_at,t1_0.description,t1_0.location,t1_0.owner_name,t1_0.owner_role,t1_0.owner_active,t1_0.priority,t1_0.reopen_count,t1_0.resolution_deadline,t1_0.resolution_note,t1_0.resolved_at,t1_0.response_deadline,t1_0.status,t1_0.title,t1_0.version from ticket t1_0 where t1_0.id=?
+Hibernate: insert into ticket (assignee_name,assignee_role,assignee_active,category,created_at,description,location,owner_name,owner_role,owner_active,priority,reopen_count,resolution_deadline,resolution_note,resolved_at,response_deadline,status,title,version) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select t1_0.id,t1_0.assignee_name,t1_0.assignee_role,t1_0.assignee_active,t1_0.category,t1_0.created_at,t1_0.description,t1_0.location,t1_0.owner_name,t1_0.owner_role,t1_0.owner_active,t1_0.priority,t1_0.reopen_count,t1_0.resolution_deadline,t1_0.resolution_note,t1_0.resolved_at,t1_0.response_deadline,t1_0.status,t1_0.title,t1_0.version from ticket t1_0 where t1_0.id=?
+Hibernate: select t1_0.id,t1_0.assignee_name,t1_0.assignee_role,t1_0.assignee_active,t1_0.category,t1_0.created_at,t1_0.description,t1_0.location,t1_0.owner_name,t1_0.owner_role,t1_0.owner_active,t1_0.priority,t1_0.reopen_count,t1_0.resolution_deadline,t1_0.resolution_note,t1_0.resolved_at,t1_0.response_deadline,t1_0.status,t1_0.title,t1_0.version from ticket t1_0 where t1_0.id=?
+Hibernate: select t1_0.id,t1_0.assignee_name,t1_0.assignee_role,t1_0.assignee_active,t1_0.category,t1_0.created_at,t1_0.description,t1_0.location,t1_0.owner_name,t1_0.owner_role,t1_0.owner_active,t1_0.priority,t1_0.reopen_count,t1_0.resolution_deadline,t1_0.resolution_note,t1_0.resolved_at,t1_0.response_deadline,t1_0.status,t1_0.title,t1_0.version from ticket t1_0 where t1_0.id=?
+Hibernate: update ticket set assignee_name=?,assignee_role=?,assignee_active=?,category=?,created_at=?,description=?,location=?,owner_name=?,owner_role=?,owner_active=?,priority=?,reopen_count=?,resolution_deadline=?,resolution_note=?,resolved_at=?,response_deadline=?,status=?,title=?,version=? where id=? and version=?
+Hibernate: select t1_0.id,t1_0.assignee_name,t1_0.assignee_role,t1_0.assignee_active,t1_0.category,t1_0.created_at,t1_0.description,t1_0.location,t1_0.owner_name,t1_0.owner_role,t1_0.owner_active,t1_0.priority,t1_0.reopen_count,t1_0.resolution_deadline,t1_0.resolution_note,t1_0.resolved_at,t1_0.response_deadline,t1_0.status,t1_0.title,t1_0.version from ticket t1_0 where t1_0.id=?
+Hibernate: select t1_0.id,t1_0.assignee_name,t1_0.assignee_role,t1_0.assignee_active,t1_0.category,t1_0.created_at,t1_0.description,t1_0.location,t1_0.owner_name,t1_0.owner_role,t1_0.owner_active,t1_0.priority,t1_0.reopen_count,t1_0.resolution_deadline,t1_0.resolution_note,t1_0.resolved_at,t1_0.response_deadline,t1_0.status,t1_0.title,t1_0.version from ticket t1_0 where t1_0.id=?
+Hibernate: insert into ticket (assignee_name,assignee_role,assignee_active,category,created_at,description,location,owner_name,owner_role,owner_active,priority,reopen_count,resolution_deadline,resolution_note,resolved_at,response_deadline,status,title,version) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select t1_0.id,t1_0.assignee_name,t1_0.assignee_role,t1_0.assignee_active,t1_0.category,t1_0.created_at,t1_0.description,t1_0.location,t1_0.owner_name,t1_0.owner_role,t1_0.owner_active,t1_0.priority,t1_0.reopen_count,t1_0.resolution_deadline,t1_0.resolution_note,t1_0.resolved_at,t1_0.response_deadline,t1_0.status,t1_0.title,t1_0.version from ticket t1_0 where t1_0.id=?
+Hibernate: insert into ticket (assignee_name,assignee_role,assignee_active,category,created_at,description,location,owner_name,owner_role,owner_active,priority,reopen_count,resolution_deadline,resolution_note,resolved_at,response_deadline,status,title,version) values (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+Hibernate: select t1_0.id,t1_0.assignee_name,t1_0.assignee_role,t1_0.assignee_active,t1_0.category,t1_0.created_at,t1_0.description,t1_0.location,t1_0.owner_name,t1_0.owner_role,t1_0.owner_active,t1_0.priority,t1_0.reopen_count,t1_0.resolution_deadline,t1_0.resolution_note,t1_0.resolved_at,t1_0.response_deadline,t1_0.status,t1_0.title,t1_0.version from ticket t1_0 where t1_0.id=?
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.165 s -- in edu.cbu.team11.helpdesk.persistence.TicketPersistenceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 168, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  28.708 s
+[INFO] Finished at: 2026-12-27T21:57:51+03:00
+[INFO] ------------------------------------------------------------------------
