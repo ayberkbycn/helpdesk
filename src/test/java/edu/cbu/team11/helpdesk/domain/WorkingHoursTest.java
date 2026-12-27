@@ -36,4 +36,22 @@ class WorkingHoursTest {
         assertEquals(at("2026-12-28T09:00"),
                 WorkingHours.add(at("2026-12-25T17:00"), Duration.ofHours(1)));
     }
+
+    @Test
+    void countingStartsAtOpeningTimeWhenTheStartIsBeforeWorkingHours() {
+        assertEquals(at("2026-12-21T09:30"),
+                WorkingHours.add(at("2026-12-21T07:00"), Duration.ofHours(1)));
+    }
+
+    @Test
+    void countingStartsOnTheNextMorningWhenTheStartIsAfterWorkingHours() {
+        assertEquals(at("2026-12-22T09:30"),
+                WorkingHours.add(at("2026-12-21T20:00"), Duration.ofHours(1)));
+    }
+
+    @Test
+    void countingStartsOnMondayWhenTheStartIsAtTheWeekend() {
+        assertEquals(at("2026-12-28T09:30"),
+                WorkingHours.add(at("2026-12-26T12:00"), Duration.ofHours(1)));
+    }
 }
