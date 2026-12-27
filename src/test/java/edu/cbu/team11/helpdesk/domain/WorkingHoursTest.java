@@ -29,4 +29,11 @@ class WorkingHoursTest {
         assertEquals(at("2026-12-22T09:00"),
                 WorkingHours.add(at("2026-12-21T17:00"), Duration.ofHours(1)));
     }
+
+    @Test
+    void weekendIsSkipped() {
+        // US-11 criterion 3: Friday 17:00 plus one working hour is Monday 09:00.
+        assertEquals(at("2026-12-28T09:00"),
+                WorkingHours.add(at("2026-12-25T17:00"), Duration.ofHours(1)));
+    }
 }
