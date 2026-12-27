@@ -53,4 +53,12 @@ class TicketOverdueTest {
 
         assertFalse(overdueAt(ticket, "2026-12-21T11:01"));
     }
+
+    @Test
+    void assignedTicketIsOverdueOneMinuteAfterTheResolutionDeadline() {
+        Ticket ticket = newTicketWithHighPriority();
+        ticket.assign(technician, manager);
+
+        assertTrue(overdueAt(ticket, "2026-12-22T10:01"));
+    }
 }
