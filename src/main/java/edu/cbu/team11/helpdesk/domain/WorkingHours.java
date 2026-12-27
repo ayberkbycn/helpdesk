@@ -22,7 +22,7 @@ public final class WorkingHours {
 
     /** Returns the moment at which the given amount of working time has passed since {@code from}. */
     public static Instant add(Instant from, Duration workingTime) {
-        ZonedDateTime current = from.atZone(ZONE);
+        ZonedDateTime current = firstWorkingMoment(from.atZone(ZONE));
         Duration remaining = workingTime;
         while (true) {
             Duration leftToday = Duration.between(current, current.with(END));
@@ -32,6 +32,16 @@ public final class WorkingHours {
             remaining = remaining.minus(leftToday);
             current = nextWorkingDayStart(current);
         }
+    }
+
+    private static ZonedDateTime firstWorkingMoment(ZonedDateTime moment) {
+        if (isWeekend(moment) || !moment.toLocalTime().isBefore(END)) {
+            return nextWorkingDayStart(moment);
+        }
+        if (moment.toLocalTime().isBefore(START)) {
+            return moment.with(START);
+        }
+        return moment;
     }
 
     private static ZonedDateTime nextWorkingDayStart(ZonedDateTime moment) {
