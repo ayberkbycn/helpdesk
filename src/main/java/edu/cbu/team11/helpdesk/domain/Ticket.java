@@ -163,6 +163,11 @@ public class Ticket {
         return isWaitingForResolution() && now.isAfter(resolutionDeadline);
     }
 
+    /** SR-17 (CHG-01): overdue for longer than the escalation delay of the priority. */
+    public boolean isEscalated(Clock clock) {
+        return false;
+    }
+
     private boolean isWaitingForResolution() {
         return status == TicketStatus.ASSIGNED || status == TicketStatus.IN_PROGRESS
                 || status == TicketStatus.REOPENED;

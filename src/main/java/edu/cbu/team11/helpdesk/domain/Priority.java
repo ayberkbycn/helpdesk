@@ -25,4 +25,9 @@ public enum Priority {
     public Duration resolutionTime() {
         return resolutionTime;
     }
+
+    /** Working time an overdue ticket may stay overdue before it is escalated (SR-17, CHG-01). */
+    public Duration escalationDelay() {
+        return null;
+    }
 }
