@@ -193,6 +193,8 @@ These are not product features.
 | A6 | What happens to tickets of a technician who is deactivated? | Open tickets return to New and must be reassigned | Client |
 | A7 | Can the manager also act as a technician? | No; roles are separate in the MVP | Client |
 | A8 | When two managers assign the same New ticket at the same time, is the first one kept (scenario S3)? | First assignment wins; the second is rejected | Client (raised in PR review) |
+| A9 | Is a Reopened ticket overdue when its resolution deadline has passed? SR-12 says "has not reached Resolved" and does not name Reopened | Yes; it is open work again and is checked against its unchanged resolution deadline. Resolved, Closed and Cancelled tickets are never overdue | Client (raised in HD-12) |
+| A10 | From which moment are the deadlines counted when the manager changes the priority of a ticket? | Both deadlines are calculated again from the moment of the change | Client (raised in HD-12) |
 
 ## 11 Models
 
@@ -223,3 +225,4 @@ The full traceability matrix (requirement → story → test) is a separate docu
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-16 | First draft from backlog v1 and the elicitation records | Draft by Claude, to be reviewed by the team |
 | 0.2 | 2026-12-16 | Review feedback: lunch-break question added to A2; S3 concurrency added as open question A8 | Kaan Durusoy |
+| 0.3 | 2026-12-27 | Open questions A9 (overdue of a Reopened ticket) and A10 (deadlines after a priority change) added from HD-12 | Onur Fidan |

@@ -7,7 +7,7 @@
 ## What is tested
 
 The tests run against a real PostgreSQL 16 database that Testcontainers starts in Docker for the test run and
-removes afterwards. The schema is created by the Flyway migration `V1__create_ticket.sql`, the same one the
+removes afterwards. The schema is created by the Flyway migrations (`V1` to `V3` since HD-12), the same ones the
 application uses.
 
 | Test (`TicketPersistenceTest`) | What it shows | Requirement / risk |
@@ -15,6 +15,7 @@ application uses.
 | `savedTicketIsReadBackWithAllFields` | A new ticket is stored and read back with title, category, description, location, owner, creation time and status New, without priority or assignee | SR-03, US-01 |
 | `assignedTicketKeepsStatusPriorityAndAssignee` | After the manager sets priority and assigns a technician, the stored ticket keeps status Assigned, priority High and the assignee | SR-04, SR-05 |
 | `saveBasedOnAnOutdatedCopyIsRejected` | Two copies of the same ticket are loaded; the first save wins, the save based on the outdated copy fails with `ObjectOptimisticLockingFailureException` and the stored priority stays High | SRS scenario S3, risk R6 |
+| `deadlinesSetWithThePriorityAreReadBack` (added in HD-12) | After the manager sets priority High, the response and the resolution deadline are stored in the two columns added by `V3__add_deadlines.sql` and read back unchanged | SR-04, FS-2 |
 
 `HealthEndpointSmokeTest` now also starts the application with its database, so a broken mapping or migration
 fails the build.
