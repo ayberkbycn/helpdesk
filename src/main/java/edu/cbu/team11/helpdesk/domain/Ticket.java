@@ -138,7 +138,9 @@ public class Ticket {
     public void setPriority(Priority priority, User actor, Clock clock) {
         requireManager(actor);
         this.priority = priority;
-        this.responseDeadline = WorkingHours.add(clock.instant(), priority.responseTime());
+        Instant now = clock.instant();
+        this.responseDeadline = WorkingHours.add(now, priority.responseTime());
+        this.resolutionDeadline = WorkingHours.add(now, priority.resolutionTime());
     }
 
     public Instant getResponseDeadline() {
