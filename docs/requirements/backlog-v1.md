@@ -5,6 +5,7 @@
   document analysis (`elicitation/02-document-analysis-plan.md`, findings F1–F10), project proposal
 - **Status:** first baseline candidate. Becomes the input for the SRS (week 2).
 - **Drafted with AI assistance (Claude); reviewed by the team on:** _to fill_
+- **Changes after the baseline:** recorded in `change-log.md` and marked here with the change ID (CHG-01).
 
 Priority uses MoSCoW: **Must** (MVP cannot work without it), **Should** (planned for MVP, can slip),
 **Could** (only if time remains), **Won't** (deferred). The order of the table is the order of the
@@ -86,6 +87,9 @@ Kanban Backlog. Each story becomes one Jira work item (`HD-n`).
 3. Given a High ticket with priority set on Friday at 17:00, then its response deadline is Monday at 09:00 (30 minutes on Friday + 30 minutes on Monday).
 4. Given the current time is after a deadline and the ticket has not reached the target status, then the ticket is flagged **overdue**; one minute before the deadline it is not.
 5. Time is read from an injectable clock so that tests control it.
+6. (CHG-01) Given an overdue ticket, when it has stayed overdue for longer than the escalation delay of its priority, counted in working hours from the missed deadline, then it is flagged **escalated**. The delay is 1 working hour for High, 4 working hours for Medium and 1 working day for Low.
+7. (CHG-01) Given a High ticket that is still New and whose response deadline is Friday at 17:00, then it is escalated after Monday at 09:00; at Monday 09:00 it is not.
+8. (CHG-01) A ticket that is not overdue is not escalated.
 
 ### US-02 Own tickets
 1. Given a requester with 3 tickets and other requesters' tickets in the system, when they list tickets, then exactly their 3 tickets are returned.
@@ -93,7 +97,7 @@ Kanban Backlog. Each story becomes one Jira work item (`HD-n`).
 
 ### US-12 Dashboard
 1. Shows, per technician, the number of open tickets (Assigned, In Progress, Reopened).
-2. Shows the number of overdue tickets and the number closed in the last 7 days.
+2. Shows the number of overdue tickets, the number of escalated tickets (changed by CHG-01) and the number closed in the last 7 days.
 3. Only the manager can open the dashboard.
 
 ### US-10 Auto-close
