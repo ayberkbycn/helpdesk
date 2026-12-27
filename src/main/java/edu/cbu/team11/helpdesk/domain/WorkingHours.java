@@ -14,6 +14,6 @@ public final class WorkingHours {
 
     /** Returns the moment at which the given amount of working time has passed since {@code from}. */
     public static Instant add(Instant from, Duration workingTime) {
-        return null;
+        return from.plus(workingTime);
     }
 }
