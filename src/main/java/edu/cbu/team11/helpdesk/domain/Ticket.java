@@ -157,7 +157,10 @@ public class Ticket {
             return false;
         }
         Instant now = clock.instant();
-        return status == TicketStatus.NEW && now.isAfter(responseDeadline);
+        if (status == TicketStatus.NEW) {
+            return now.isAfter(responseDeadline);
+        }
+        return now.isAfter(resolutionDeadline);
     }
 
     public User getAssignee() {
