@@ -135,6 +135,7 @@ curl -X POST http://localhost:8080/api/tickets/1/confirm -H "X-User: requester1"
 | Meeting records | [docs/process/meetings/](docs/process/meetings/) |
 | AI usage log | [docs/process/ai-usage-log.md](docs/process/ai-usage-log.md) |
 | Elicitation records | [docs/requirements/elicitation/](docs/requirements/elicitation/) |
+| Requirement change log | [docs/requirements/change-log.md](docs/requirements/change-log.md) |
 | Integration tests | [docs/quality/integration-tests.md](docs/quality/integration-tests.md) |
 | API tests | [docs/quality/api-tests.md](docs/quality/api-tests.md) |
 | Acceptance tests | [docs/quality/acceptance-tests.md](docs/quality/acceptance-tests.md) |

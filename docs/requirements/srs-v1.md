@@ -28,7 +28,7 @@ dashboard. All data is synthetic.
   attachments, satisfaction surveys, public-holiday calendars.
 - **Deferred (Won't, first version):** pausing deadlines while waiting for the requester (I13, F4);
   priority derived from impact × urgency (I13, F9).
-- **Change challenge reserved by the course:** priority-based escalation (not part of this baseline).
+- **Change challenge of the course:** priority-based escalation. Not part of the baseline; added by change CHG-01 (SR-17, see `change-log.md`).
 
 ### 1.3 Glossary
 
@@ -45,6 +45,7 @@ dashboard. All data is synthetic.
 | Response deadline | Time until a ticket leaves status New, counted from the moment priority is set |
 | Resolution deadline | Time until a ticket reaches status Resolved, counted from the moment priority is set |
 | Overdue | A ticket whose current time is after its deadline and which has not reached the target status |
+| Escalated | An overdue ticket that has stayed overdue for longer than the escalation delay of its priority (CHG-01) |
 | Reopen count | Number of times a ticket was moved from Resolved to Reopened |
 
 ### 1.4 Stakeholders
@@ -87,8 +88,9 @@ Priority uses MoSCoW. Status values: Draft (not yet reviewed), Reviewed, Approve
 | SR-12 | The system shall flag a ticket as overdue when the current time is after its response deadline and the ticket is still New, or after its resolution deadline and the ticket has not reached Resolved. At the deadline instant and before it the ticket is not overdue. | System, functional | US-11, I9, D3, F6 | The manager must see late work. | Must | SR-11 | Draft | Unit tests (boundary), acceptance test |
 | SR-13 | The system shall close a Resolved ticket automatically when 7 calendar days have passed since resolution without requester action. A ticket resolved 6 days and 23 hours ago shall stay Resolved. | System, functional | US-10, I7, C4, F5 | Keeps the queue clean. | Should | SR-07, SR-11 | Draft | Unit tests (boundary) |
 | SR-14 | The system shall return to a requester exactly their own tickets, shall deny access to another requester's ticket, and shall allow only the manager to open the dashboard. | System, functional | US-02, US-12, I12, E3 | Privacy. | Must | UR-02 | Draft | Authorization tests |
-| SR-15 | The system shall show on the dashboard, per technician, the number of open tickets (Assigned, In Progress, Reopened), the number of overdue tickets, and the number of tickets closed in the last 7 days. | System, functional | US-12, I10, E1 | The manager's morning overview. | Must | SR-12 | Draft | Acceptance test |
+| SR-15 | The system shall show on the dashboard, per technician, the number of open tickets (Assigned, In Progress, Reopened), the number of overdue tickets, the number of escalated tickets (CHG-01), and the number of tickets closed in the last 7 days. | System, functional | US-12, I10, E1 | The manager's morning overview. | Must | SR-12 | Draft | Acceptance test |
 | SR-16 | The system shall record every status change with old status, new status, user and time, and shall show a ticket's history in time order. | System, functional | US-14, F2, F7 | Audit of a ticket's history. | Should | SR-01 | Draft | Unit tests, acceptance test |
+| SR-17 | The system shall flag an overdue ticket as escalated when the current time is after its escalation time. The escalation time is the missed deadline (the response deadline while the ticket is New, otherwise the resolution deadline) plus the escalation delay of the priority, counted in working hours: High 1 working hour, Medium 4 working hours, Low 1 working day. At the escalation time and before it the ticket is not escalated. A ticket that is not overdue is not escalated. | System, functional | CHG-01 (change challenge of the project guide), US-11 criteria 6–8 | Long-overdue tickets must stand out, urgent ones first. | Must | SR-11, SR-12 | Draft | Unit tests with a controlled clock (boundary), API test |
 
 ## 4 Non-functional requirements
 
@@ -133,6 +135,7 @@ These are not product features.
 | Inputs | Moment priority was set, priority, kind (response or resolution) |
 | Rules | Working hours: Monday–Friday, 08:30–17:30, Europe/Istanbul. Counting starts at the moment priority is set, or at the next 08:30 working time if that moment is outside working hours. One working day = 9 working hours (assumption A2). Public holidays are ignored (assumption A3) |
 | Allowed time | High: response 1 working hour, resolution 1 working day. Medium: response 4 working hours, resolution 3 working days. Low: response 1 working day, resolution 5 working days |
+| Escalation delay (CHG-01) | Counted in working hours from the missed deadline. High: 1 working hour. Medium: 4 working hours. Low: 1 working day |
 | Outputs | The deadline as a timestamp |
 | Examples | High, priority set Friday 17:00, response: 30 minutes on Friday + 30 minutes on Monday = Monday 09:00. Medium, priority set Monday 10:00, response: Monday 14:00 |
 | Exceptions | No priority set: no deadline is calculated |
@@ -195,6 +198,7 @@ These are not product features.
 | A8 | When two managers assign the same New ticket at the same time, is the first one kept (scenario S3)? | First assignment wins; the second is rejected | Client (raised in PR review) |
 | A9 | Is a Reopened ticket overdue when its resolution deadline has passed? SR-12 says "has not reached Resolved" and does not name Reopened | Yes; it is open work again and is checked against its unchanged resolution deadline. Resolved, Closed and Cancelled tickets are never overdue | Client (raised in HD-12) |
 | A10 | From which moment are the deadlines counted when the manager changes the priority of a ticket? | Both deadlines are calculated again from the moment of the change | Client (raised in HD-12) |
+| A11 | After which delay is an overdue ticket escalated (CHG-01)? | High 1 working hour, Medium 4 working hours, Low 1 working day after the missed deadline | Client (the delays are a choice of the team) |
 
 ## 11 Models
 
@@ -214,6 +218,7 @@ They must stay consistent with DT-1 and with the requirements above.
 | UR-06 | SR-12, SR-15 | US-11, US-12 | HD-12, HD-14 |
 | (all) | SR-01, SR-02 | US-13 | HD-5, HD-18 |
 | UR-06 | SR-11 | US-11 | HD-12 |
+| UR-06 | SR-17 | US-11 (criteria 6–8, CHG-01) | HD-36 |
 | UR-05 | SR-13 | US-10 | HD-15 |
 | (all) | SR-16 | US-14 | HD-17 |
 
@@ -226,3 +231,4 @@ The full traceability matrix (requirement → story → test) is a separate docu
 | 0.1 | 2026-12-16 | First draft from backlog v1 and the elicitation records | Draft by Claude, to be reviewed by the team |
 | 0.2 | 2026-12-16 | Review feedback: lunch-break question added to A2; S3 concurrency added as open question A8 | Kaan Durusoy |
 | 0.3 | 2026-12-27 | Open questions A9 (overdue of a Reopened ticket) and A10 (deadlines after a priority change) added from HD-12 | Onur Fidan |
+| 0.4 | 2026-12-27 | Change CHG-01 (priority-based escalation): SR-17 added, SR-15 changed, glossary, FS-2, A11 and traceability updated; details in `change-log.md` | Onur Fidan |
