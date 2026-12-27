@@ -1,5 +1,6 @@
 package edu.cbu.team11.helpdesk.domain;
 
+import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalTime;
@@ -29,7 +30,19 @@ public final class WorkingHours {
                 return current.plus(remaining).toInstant();
             }
             remaining = remaining.minus(leftToday);
-            current = current.plusDays(1).with(START);
+            current = nextWorkingDayStart(current);
         }
+    }
+
+    private static ZonedDateTime nextWorkingDayStart(ZonedDateTime moment) {
+        ZonedDateTime next = moment.plusDays(1).with(START);
+        while (isWeekend(next)) {
+            next = next.plusDays(1);
+        }
+        return next;
+    }
+
+    private static boolean isWeekend(ZonedDateTime moment) {
+        return moment.getDayOfWeek() == DayOfWeek.SATURDAY || moment.getDayOfWeek() == DayOfWeek.SUNDAY;
     }
 }
