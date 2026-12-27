@@ -4,6 +4,7 @@ import edu.cbu.team11.helpdesk.domain.Category;
 import edu.cbu.team11.helpdesk.domain.InvalidAssigneeException;
 import edu.cbu.team11.helpdesk.domain.MissingFieldsException;
 import edu.cbu.team11.helpdesk.domain.Priority;
+import edu.cbu.team11.helpdesk.domain.Role;
 import edu.cbu.team11.helpdesk.domain.Ticket;
 import edu.cbu.team11.helpdesk.domain.User;
 import edu.cbu.team11.helpdesk.persistence.TicketRepository;
@@ -40,8 +41,20 @@ public class TicketService {
 
     @Transactional(readOnly = true)
     public Ticket get(String userName, Long id) {
-        users.require(userName);
-        return find(id);
+        User viewer = users.require(userName);
+        Ticket ticket = find(id);
+        ticket.requireVisibleTo(viewer);
+        return ticket;
+    }
+
+    // US-02 / SR-14: a requester gets only their own tickets; technicians and the manager get all of them.
+    @Transactional(readOnly = true)
+    public List<Ticket> list(String userName) {
+        User viewer = users.require(userName);
+        if (viewer.role() == Role.REQUESTER) {
+            return repository.findByOwnerNameOrderByIdAsc(viewer.name());
+        }
+        return repository.findAllByOrderByIdAsc();
     }
 
     @Transactional
