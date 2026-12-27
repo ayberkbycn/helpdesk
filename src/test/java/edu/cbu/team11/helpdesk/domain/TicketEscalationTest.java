@@ -65,4 +65,81 @@ class TicketEscalationTest {
     void assignedHighTicketIsEscalatedOneMinuteAfterOneWorkingHourPastTheResolutionDeadline() {
         assertTrue(escalatedAt(assignedHighTicket(), "2026-12-22T11:01"));
     }
+
+    @Test
+    void assignedHighTicketIsNotEscalatedAtItsEscalationTime() {
+        assertFalse(escalatedAt(assignedHighTicket(), "2026-12-22T11:00"));
+    }
+
+    @Test
+    void mediumTicketIsEscalatedAfterFourWorkingHours() {
+        // Medium on Monday 10:00: response deadline Monday 14:00; four working hours later is Tuesday 09:00.
+        Ticket ticket = newTicket(Priority.MEDIUM, "2026-12-21T10:00");
+
+        assertFalse(escalatedAt(ticket, "2026-12-22T09:00"));
+        assertTrue(escalatedAt(ticket, "2026-12-22T09:01"));
+    }
+
+    @Test
+    void lowTicketIsEscalatedAfterOneWorkingDay() {
+        // Low on Monday 10:00: response deadline Tuesday 10:00; one working day later is Wednesday 10:00.
+        Ticket ticket = newTicket(Priority.LOW, "2026-12-21T10:00");
+
+        assertFalse(escalatedAt(ticket, "2026-12-23T10:00"));
+        assertTrue(escalatedAt(ticket, "2026-12-23T10:01"));
+    }
+
+    @Test
+    void highTicketDueOnFridayAt1700IsEscalatedAfterMondayAt0900() {
+        // US-11 criterion 7: 30 minutes on Friday and 30 minutes on Monday.
+        Ticket ticket = newTicket(Priority.HIGH, "2026-12-25T16:00");
+
+        assertFalse(escalatedAt(ticket, "2026-12-28T09:00"));
+        assertTrue(escalatedAt(ticket, "2026-12-28T09:01"));
+    }
+
+    @Test
+    void ticketInProgressIsEscalated() {
+        Ticket ticket = assignedHighTicket();
+        ticket.startWork(technician);
+
+        assertTrue(escalatedAt(ticket, "2026-12-22T11:01"));
+    }
+
+    @Test
+    void reopenedTicketIsEscalated() {
+        Ticket ticket = assignedHighTicket();
+        ticket.startWork(technician);
+        ticket.resolve("Replaced the projector lamp", technician, TicketFixtures.clockAt("2026-12-21T15:00"));
+        ticket.reopen(TicketFixtures.REQUESTER);
+
+        assertTrue(escalatedAt(ticket, "2026-12-22T11:01"));
+    }
+
+    @Test
+    void resolvedTicketIsNotEscalated() {
+        Ticket ticket = assignedHighTicket();
+        ticket.startWork(technician);
+        ticket.resolve("Replaced the projector lamp", technician, TicketFixtures.clockAt("2026-12-21T15:00"));
+
+        assertFalse(escalatedAt(ticket, "2026-12-22T11:01"));
+    }
+
+    @Test
+    void closedTicketIsNotEscalated() {
+        Ticket ticket = assignedHighTicket();
+        ticket.startWork(technician);
+        ticket.resolve("Replaced the projector lamp", technician, TicketFixtures.clockAt("2026-12-21T15:00"));
+        ticket.confirm(TicketFixtures.REQUESTER);
+
+        assertFalse(escalatedAt(ticket, "2026-12-22T11:01"));
+    }
+
+    @Test
+    void cancelledTicketIsNotEscalated() {
+        Ticket ticket = newHighTicket();
+        ticket.cancel(TicketFixtures.REQUESTER);
+
+        assertFalse(escalatedAt(ticket, "2026-12-22T11:01"));
+    }
 }
