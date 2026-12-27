@@ -137,6 +137,9 @@ public class Ticket {
 
     public void setPriority(Priority priority, User actor, Clock clock) {
         requireManager(actor);
+        if (priority == null) {
+            throw new MissingFieldsException(List.of("priority"));
+        }
         this.priority = priority;
         Instant now = clock.instant();
         this.responseDeadline = WorkingHours.add(now, priority.responseTime());
