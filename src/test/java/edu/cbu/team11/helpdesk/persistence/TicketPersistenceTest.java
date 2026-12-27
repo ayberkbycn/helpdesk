@@ -85,6 +85,20 @@ class TicketPersistenceTest {
         assertEquals(TECHNICIAN, loaded.getAssignee());
     }
 
+    // HD-12: the two deadline columns of migration V3.
+    @Test
+    void deadlinesSetWithThePriorityAreReadBack() {
+        Ticket ticket = newTicket();
+        ticket.setPriority(Priority.HIGH, MANAGER, CLOCK);
+        Long id = repository.saveAndFlush(ticket).getId();
+        entityManager.clear();
+
+        Ticket loaded = repository.findById(id).orElseThrow();
+
+        assertEquals(Instant.parse("2026-12-22T10:00:00Z"), loaded.getResponseDeadline());
+        assertEquals(Instant.parse("2026-12-23T09:00:00Z"), loaded.getResolutionDeadline());
+    }
+
     // SRS scenario S3 / risk R6: two people change the same ticket at the same time.
     @Test
     @Transactional(propagation = Propagation.NOT_SUPPORTED)
