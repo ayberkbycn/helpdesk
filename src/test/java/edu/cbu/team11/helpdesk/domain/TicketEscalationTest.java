@@ -40,4 +40,24 @@ class TicketEscalationTest {
     void newHighTicketIsEscalatedOneMinuteAfterOneWorkingHourOverdue() {
         assertTrue(escalatedAt(newHighTicket(), "2026-12-21T12:01"));
     }
+
+    @Test
+    void newHighTicketIsNotEscalatedAtItsEscalationTime() {
+        assertFalse(escalatedAt(newHighTicket(), "2026-12-21T12:00"));
+    }
+
+    @Test
+    void overdueTicketIsNotEscalatedBeforeTheDelayHasPassed() {
+        assertFalse(escalatedAt(newHighTicket(), "2026-12-21T11:01"));
+    }
+
+    @Test
+    void ticketWithoutPriorityIsNeverEscalated() {
+        assertFalse(escalatedAt(TicketFixtures.newTicket(), "2027-06-01T10:00"));
+    }
+
+    @Test
+    void ticketThatLeftNewIsNotEscalatedByTheResponseDeadline() {
+        assertFalse(escalatedAt(assignedHighTicket(), "2026-12-21T12:01"));
+    }
 }
