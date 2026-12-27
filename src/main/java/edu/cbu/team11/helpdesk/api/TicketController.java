@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
+import java.time.Clock;
 import java.util.List;
 
 @RestController
@@ -22,9 +23,11 @@ public class TicketController {
     private static final String USER_HEADER = "X-User";
 
     private final TicketService service;
+    private final Clock clock;
 
-    public TicketController(TicketService service) {
+    public TicketController(TicketService service, Clock clock) {
         this.service = service;
+        this.clock = clock;
     }
 
     @PostMapping
@@ -34,20 +37,20 @@ public class TicketController {
         Ticket ticket = service.create(userName, request.title(), request.category(),
                 request.description(), request.location());
         return ResponseEntity.created(URI.create("/api/tickets/" + ticket.getId()))
-                .body(TicketResponse.from(ticket));
+                .body(TicketResponse.from(ticket, clock));
     }
 
     @GetMapping
     public List<TicketResponse> list(
             @RequestHeader(value = USER_HEADER, required = false) String userName) {
-        return service.list(userName).stream().map(TicketResponse::from).toList();
+        return service.list(userName).stream().map(ticket -> TicketResponse.from(ticket, clock)).toList();
     }
 
     @GetMapping("/{id}")
     public TicketResponse get(
             @RequestHeader(value = USER_HEADER, required = false) String userName,
             @PathVariable("id") Long id) {
-        return TicketResponse.from(service.get(userName, id));
+        return TicketResponse.from(service.get(userName, id), clock);
     }
 
     @PutMapping("/{id}/priority")
@@ -55,7 +58,7 @@ public class TicketController {
             @RequestHeader(value = USER_HEADER, required = false) String userName,
             @PathVariable("id") Long id,
             @RequestBody SetPriorityRequest request) {
-        return TicketResponse.from(service.setPriority(userName, id, request.priority()));
+        return TicketResponse.from(service.setPriority(userName, id, request.priority()), clock);
     }
 
     @PostMapping("/{id}/assign")
@@ -63,14 +66,14 @@ public class TicketController {
             @RequestHeader(value = USER_HEADER, required = false) String userName,
             @PathVariable("id") Long id,
             @RequestBody AssignRequest request) {
-        return TicketResponse.from(service.assign(userName, id, request.technician()));
+        return TicketResponse.from(service.assign(userName, id, request.technician()), clock);
     }
 
     @PostMapping("/{id}/start")
     public TicketResponse startWork(
             @RequestHeader(value = USER_HEADER, required = false) String userName,
             @PathVariable("id") Long id) {
-        return TicketResponse.from(service.startWork(userName, id));
+        return TicketResponse.from(service.startWork(userName, id), clock);
     }
 
     @PostMapping("/{id}/resolve")
@@ -78,27 +81,27 @@ public class TicketController {
             @RequestHeader(value = USER_HEADER, required = false) String userName,
             @PathVariable("id") Long id,
             @RequestBody ResolveRequest request) {
-        return TicketResponse.from(service.resolve(userName, id, request.note()));
+        return TicketResponse.from(service.resolve(userName, id, request.note()), clock);
     }
 
     @PostMapping("/{id}/cancel")
     public TicketResponse cancel(
             @RequestHeader(value = USER_HEADER, required = false) String userName,
             @PathVariable("id") Long id) {
-        return TicketResponse.from(service.cancel(userName, id));
+        return TicketResponse.from(service.cancel(userName, id), clock);
     }
 
     @PostMapping("/{id}/confirm")
     public TicketResponse confirm(
             @RequestHeader(value = USER_HEADER, required = false) String userName,
             @PathVariable("id") Long id) {
-        return TicketResponse.from(service.confirm(userName, id));
+        return TicketResponse.from(service.confirm(userName, id), clock);
     }
 
     @PostMapping("/{id}/reopen")
     public TicketResponse reopen(
             @RequestHeader(value = USER_HEADER, required = false) String userName,
             @PathVariable("id") Long id) {
-        return TicketResponse.from(service.reopen(userName, id));
+        return TicketResponse.from(service.reopen(userName, id), clock);
     }
 }

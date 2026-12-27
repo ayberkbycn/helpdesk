@@ -218,3 +218,34 @@ ticket and the IDs created in the test instead of an exact total.
 | GREEN | 64dd860 | `TicketVisibilityApiTest`: 3 tests pass; full run: 103 tests, 0 failures, 0 errors, 0 skipped | `HD-13-api-green-output.txt`, `docs/tdd/HD-13-full-test-output.txt` |
 
 New in the API: `GET /api/tickets`. No new status code or error mapping was needed.
+
+# Part 7 – Deadlines and overdue (HD-12)
+
+- **Work item:** HD-12 – US-11 Deadlines and overdue
+- **Member:** Onur Fidan
+- **Date:** 2026-12-27
+
+The rules were written test-first in the domain (`docs/tdd/HD-12-working-hours.md`,
+`docs/tdd/HD-12-deadlines-overdue.md`). These tests show them over HTTP with the database. The application reads
+the time from a `Clock` bean (SR-11). This test class replaces it with a clock that the test moves (`TestClock`,
+a `@Primary` bean in a nested test configuration), so the test decides when the priority is set and when the
+ticket is read. The other test classes keep the system clock.
+
+| Test (`TicketDeadlineApiTest`) | What it shows | Requirement |
+| --- | --- | --- |
+| `settingThePriorityReturnsBothDeadlines` | Priority High set on Monday 10:00: `responseDeadline` is Monday 11:00 and `resolutionDeadline` Tuesday 10:00 (returned in UTC), `overdue` is false | SR-04, FS-2, US-11 criterion 2 |
+| `ticketIsOverdueAfterTheResponseDeadlineUntilItIsAssigned` | At 11:01 a `GET` returns the stored deadline and `overdue` true; the answer to the assignment has `overdue` false | SR-12, US-11 criterion 4 |
+| `ticketWithoutPriorityHasNoDeadlinesAndIsNotOverdue` | A ticket without priority: both deadlines are `null` and `overdue` is false, also months later | FS-2 (no priority, no deadline) |
+
+| Step | Commit | Result | Saved output |
+| --- | --- | --- | --- |
+| Integration test | 6ef6c23 | `TicketPersistenceTest.deadlinesSetWithThePriorityAreReadBack` passed on the first run (4 tests, 0 skipped); the columns of migration V3 already existed | – |
+| RED | 1ccab5c | `TicketDeadlineApiTest` alone: 3 tests, 3 failures, 0 skipped; `No value at JSON path "$.responseDeadline"` in two tests and `"$.overdue"` in one, because the response did not have these fields | `HD-12-api-red-output.txt` |
+| GREEN | 1b36b52 | Full run: 140 tests, 0 failures, 0 errors, 0 skipped | `docs/tdd/HD-12-deadlines-green-output.txt` |
+
+New in the API: every ticket in a response has `responseDeadline`, `resolutionDeadline` and `overdue`. `overdue`
+is calculated by `Ticket.isOverdue` at the time of the request and is not stored. No new endpoint, status code or
+error mapping was needed.
+
+Not covered over HTTP: overdue by the resolution deadline and the statuses after Assigned (covered by
+`TicketOverdueTest` in the domain), and the list endpoint, which uses the same response.

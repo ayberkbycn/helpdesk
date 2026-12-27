@@ -73,7 +73,7 @@ class TicketPersistenceTest {
     @Test
     void assignedTicketKeepsStatusPriorityAndAssignee() {
         Ticket ticket = newTicket();
-        ticket.setPriority(Priority.HIGH, MANAGER);
+        ticket.setPriority(Priority.HIGH, MANAGER, CLOCK);
         ticket.assign(TECHNICIAN, MANAGER);
         Long id = repository.saveAndFlush(ticket).getId();
         entityManager.clear();
@@ -85,6 +85,20 @@ class TicketPersistenceTest {
         assertEquals(TECHNICIAN, loaded.getAssignee());
     }
 
+    // HD-12: the two deadline columns of migration V3.
+    @Test
+    void deadlinesSetWithThePriorityAreReadBack() {
+        Ticket ticket = newTicket();
+        ticket.setPriority(Priority.HIGH, MANAGER, CLOCK);
+        Long id = repository.saveAndFlush(ticket).getId();
+        entityManager.clear();
+
+        Ticket loaded = repository.findById(id).orElseThrow();
+
+        assertEquals(Instant.parse("2026-12-22T10:00:00Z"), loaded.getResponseDeadline());
+        assertEquals(Instant.parse("2026-12-23T09:00:00Z"), loaded.getResolutionDeadline());
+    }
+
     // SRS scenario S3 / risk R6: two people change the same ticket at the same time.
     @Test
     @Transactional(propagation = Propagation.NOT_SUPPORTED)
@@ -93,10 +107,10 @@ class TicketPersistenceTest {
         Ticket firstCopy = repository.findById(id).orElseThrow();
         Ticket secondCopy = repository.findById(id).orElseThrow();
 
-        firstCopy.setPriority(Priority.HIGH, MANAGER);
+        firstCopy.setPriority(Priority.HIGH, MANAGER, CLOCK);
         repository.saveAndFlush(firstCopy);
 
-        secondCopy.setPriority(Priority.LOW, MANAGER);
+        secondCopy.setPriority(Priority.LOW, MANAGER, CLOCK);
         assertThrows(ObjectOptimisticLockingFailureException.class,
                 () -> repository.saveAndFlush(secondCopy));
 

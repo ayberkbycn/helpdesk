@@ -61,7 +61,7 @@ public class TicketService {
     public Ticket setPriority(String userName, Long id, String priority) {
         User actor = users.require(userName);
         Ticket ticket = find(id);
-        ticket.setPriority(parsePriority(priority), actor);
+        ticket.setPriority(parsePriority(priority), actor, clock);
         return repository.save(ticket);
     }
 

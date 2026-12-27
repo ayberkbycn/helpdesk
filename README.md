@@ -101,7 +101,12 @@ users: `manager1`, `tech1`, `tech2`, `tech3` (inactive), `requester1`, `requeste
 | `POST /api/tickets/{id}/reopen` | The owner reopens a resolved ticket, at most twice (Resolved -> Reopened). The assignee is kept and can start work again | `200` with the ticket | `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION`, `409 REOPEN_LIMIT_REACHED` |
 | `POST /api/tickets/{id}/cancel` | The owner cancels a ticket that is still New (New -> Cancelled) | `200` with the ticket | `403 FORBIDDEN`, `409 INVALID_STATUS_TRANSITION` |
 
-The six operations on an existing ticket also return `401 UNKNOWN_USER` and `404 TICKET_NOT_FOUND`.
+The seven operations on an existing ticket also return `401 UNKNOWN_USER` and `404 TICKET_NOT_FOUND`.
+
+Every ticket in a response also carries `responseDeadline`, `resolutionDeadline` and `overdue`. The deadlines are
+calculated in working hours (Monday–Friday, 08:30–17:30, Europe/Istanbul) when the manager sets the priority and
+are `null` before that; times are returned in UTC. `overdue` is `true` when the ticket is still New after its
+response deadline, or Assigned, In Progress or Reopened after its resolution deadline.
 
 Categories: `HARDWARE`, `NETWORK`, `ACCOUNT_AND_ACCESS`, `SOFTWARE`, `CLASSROOM_EQUIPMENT`.
 

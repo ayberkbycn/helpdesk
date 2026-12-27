@@ -18,7 +18,7 @@ class TicketPriorityTest {
         User technician = new User("Tech", Role.TECHNICIAN);
 
         assertThrows(UnauthorizedActionException.class,
-                () -> ticket.setPriority(Priority.HIGH, technician));
+                () -> ticket.setPriority(Priority.HIGH, technician, TicketFixtures.CLOCK));
         assertNull(ticket.getPriority());
     }
 
@@ -27,7 +27,7 @@ class TicketPriorityTest {
         Ticket ticket = validTicket();
         User manager = new User("Manager", Role.MANAGER);
 
-        ticket.setPriority(Priority.HIGH, manager);
+        ticket.setPriority(Priority.HIGH, manager, TicketFixtures.CLOCK);
 
         assertEquals(Priority.HIGH, ticket.getPriority());
     }
