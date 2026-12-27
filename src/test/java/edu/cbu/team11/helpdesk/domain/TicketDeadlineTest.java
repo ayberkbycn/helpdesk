@@ -28,4 +28,13 @@ class TicketDeadlineTest {
 
         assertEquals(at("2026-12-21T11:00"), ticket.getResponseDeadline());
     }
+
+    @Test
+    void settingThePriorityStoresTheResolutionDeadline() {
+        Ticket ticket = TicketFixtures.newTicket();
+
+        ticket.setPriority(Priority.HIGH, manager, TicketFixtures.clockAt("2026-12-21T10:00"));
+
+        assertEquals(at("2026-12-22T10:00"), ticket.getResolutionDeadline());
+    }
 }
