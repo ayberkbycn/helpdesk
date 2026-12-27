@@ -153,7 +153,11 @@ public class Ticket {
 
     /** SR-12: whether the ticket is late at the time of the given clock. */
     public boolean isOverdue(Clock clock) {
-        return false;
+        if (responseDeadline == null) {
+            return false;
+        }
+        Instant now = clock.instant();
+        return status == TicketStatus.NEW && now.isAfter(responseDeadline);
     }
 
     public User getAssignee() {
