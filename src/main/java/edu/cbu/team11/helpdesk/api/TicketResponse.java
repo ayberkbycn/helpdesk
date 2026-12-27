@@ -11,9 +11,9 @@ import java.time.Instant;
 public record TicketResponse(Long id, String title, Category category, String description, String location,
         TicketStatus status, Priority priority, String owner, String assignee, Instant createdAt,
         String resolutionNote, Instant resolvedAt, int reopenCount,
-        Instant responseDeadline, Instant resolutionDeadline, boolean overdue) {
+        Instant responseDeadline, Instant resolutionDeadline, boolean overdue, boolean escalated) {
 
-    /** The clock decides whether the ticket is overdue at the moment of the request (SR-12). */
+    /** The clock decides whether the ticket is overdue or escalated at the moment of the request (SR-12, SR-17). */
     public static TicketResponse from(Ticket ticket, Clock clock) {
         return new TicketResponse(
                 ticket.getId(),
@@ -31,6 +31,7 @@ public record TicketResponse(Long id, String title, Category category, String de
                 ticket.getReopenCount(),
                 ticket.getResponseDeadline(),
                 ticket.getResolutionDeadline(),
-                ticket.isOverdue(clock));
+                ticket.isOverdue(clock),
+                ticket.isEscalated(clock));
     }
 }

@@ -139,4 +139,28 @@ class TicketDeadlineApiTest {
                 .andExpect(jsonPath("$.responseDeadline").value(nullValue()))
                 .andExpect(jsonPath("$.resolutionDeadline").value(nullValue()));
     }
+
+    @Test
+    void overdueTicketIsEscalatedAfterTheDelayOfItsPriority() throws Exception {
+        // SR-17 (CHG-01): a High ticket is escalated one working hour after the missed deadline.
+        String ticket = createTicket();
+        clock.setTo("2026-12-21T10:00");
+        setHighPriority(ticket).andExpect(status().isOk());
+
+        clock.setTo("2026-12-21T11:01");
+        mockMvc.perform(get(ticket).header("X-User", "manager1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.overdue").value(true))
+                .andExpect(jsonPath("$.escalated").value(false));
+
+        clock.setTo("2026-12-21T12:01");
+        mockMvc.perform(get(ticket).header("X-User", "manager1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.escalated").value(true));
+
+        mockMvc.perform(post(ticket + "/assign").header("X-User", "manager1")
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"technician\": \"tech1\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.escalated").value(false));
+    }
 }

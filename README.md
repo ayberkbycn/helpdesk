@@ -103,10 +103,12 @@ users: `manager1`, `tech1`, `tech2`, `tech3` (inactive), `requester1`, `requeste
 
 The seven operations on an existing ticket also return `401 UNKNOWN_USER` and `404 TICKET_NOT_FOUND`.
 
-Every ticket in a response also carries `responseDeadline`, `resolutionDeadline` and `overdue`. The deadlines are
+Every ticket in a response also carries `responseDeadline`, `resolutionDeadline`, `overdue` and `escalated`. The deadlines are
 calculated in working hours (Monday–Friday, 08:30–17:30, Europe/Istanbul) when the manager sets the priority and
 are `null` before that; times are returned in UTC. `overdue` is `true` when the ticket is still New after its
 response deadline, or Assigned, In Progress or Reopened after its resolution deadline.
+`escalated` is `true` when the ticket has stayed overdue for longer than the escalation delay of its priority: 1 working
+hour for High, 4 working hours for Medium, 1 working day for Low (change CHG-01).
 
 Categories: `HARDWARE`, `NETWORK`, `ACCOUNT_AND_ACCESS`, `SOFTWARE`, `CLASSROOM_EQUIPMENT`.
 
