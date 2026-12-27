@@ -165,7 +165,11 @@ public class Ticket {
 
     /** SR-17 (CHG-01): overdue for longer than the escalation delay of the priority. */
     public boolean isEscalated(Clock clock) {
-        return false;
+        if (status != TicketStatus.NEW || responseDeadline == null) {
+            return false;
+        }
+        Instant escalationTime = WorkingHours.add(responseDeadline, priority.escalationDelay());
+        return clock.instant().isAfter(escalationTime);
     }
 
     private boolean isWaitingForResolution() {
