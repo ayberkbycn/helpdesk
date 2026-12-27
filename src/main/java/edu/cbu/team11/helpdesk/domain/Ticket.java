@@ -160,7 +160,12 @@ public class Ticket {
         if (status == TicketStatus.NEW) {
             return now.isAfter(responseDeadline);
         }
-        return now.isAfter(resolutionDeadline);
+        return isWaitingForResolution() && now.isAfter(resolutionDeadline);
+    }
+
+    private boolean isWaitingForResolution() {
+        return status == TicketStatus.ASSIGNED || status == TicketStatus.IN_PROGRESS
+                || status == TicketStatus.REOPENED;
     }
 
     public User getAssignee() {
