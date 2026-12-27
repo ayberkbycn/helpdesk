@@ -73,7 +73,7 @@ class TicketPersistenceTest {
     @Test
     void assignedTicketKeepsStatusPriorityAndAssignee() {
         Ticket ticket = newTicket();
-        ticket.setPriority(Priority.HIGH, MANAGER);
+        ticket.setPriority(Priority.HIGH, MANAGER, CLOCK);
         ticket.assign(TECHNICIAN, MANAGER);
         Long id = repository.saveAndFlush(ticket).getId();
         entityManager.clear();
@@ -93,10 +93,10 @@ class TicketPersistenceTest {
         Ticket firstCopy = repository.findById(id).orElseThrow();
         Ticket secondCopy = repository.findById(id).orElseThrow();
 
-        firstCopy.setPriority(Priority.HIGH, MANAGER);
+        firstCopy.setPriority(Priority.HIGH, MANAGER, CLOCK);
         repository.saveAndFlush(firstCopy);
 
-        secondCopy.setPriority(Priority.LOW, MANAGER);
+        secondCopy.setPriority(Priority.LOW, MANAGER, CLOCK);
         assertThrows(ObjectOptimisticLockingFailureException.class,
                 () -> repository.saveAndFlush(secondCopy));
 

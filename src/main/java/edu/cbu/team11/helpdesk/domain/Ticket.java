@@ -64,6 +64,8 @@ public class Ticket {
     private String resolutionNote;
     private Instant resolvedAt;
     private int reopenCount;
+    private Instant responseDeadline;
+    private Instant resolutionDeadline;
 
     public static Ticket create(User requester, String title, Category category,
             String description, String location, Clock clock) {
@@ -133,9 +135,22 @@ public class Ticket {
         return priority;
     }
 
-    public void setPriority(Priority priority, User actor) {
+    public void setPriority(Priority priority, User actor, Clock clock) {
         requireManager(actor);
         this.priority = priority;
+    }
+
+    public Instant getResponseDeadline() {
+        return responseDeadline;
+    }
+
+    public Instant getResolutionDeadline() {
+        return resolutionDeadline;
+    }
+
+    /** SR-12: whether the ticket is late at the time of the given clock. */
+    public boolean isOverdue(Clock clock) {
+        return false;
     }
 
     public User getAssignee() {
