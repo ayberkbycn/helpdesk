@@ -61,4 +61,14 @@ class TicketOverdueTest {
 
         assertTrue(overdueAt(ticket, "2026-12-22T10:01"));
     }
+
+    @Test
+    void resolvedTicketIsNotOverdueAfterTheResolutionDeadline() {
+        Ticket ticket = newTicketWithHighPriority();
+        ticket.assign(technician, manager);
+        ticket.startWork(technician);
+        ticket.resolve("Replaced the projector lamp", technician, TicketFixtures.clockAt("2026-12-21T15:00"));
+
+        assertFalse(overdueAt(ticket, "2026-12-22T10:01"));
+    }
 }
