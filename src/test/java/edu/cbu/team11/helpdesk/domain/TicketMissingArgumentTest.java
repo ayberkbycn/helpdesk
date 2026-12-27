@@ -116,4 +116,13 @@ class TicketMissingArgumentTest {
         assertEquals(Priority.LOW, ticket.getPriority());
         assertEquals(TicketFixtures.clockAt("2026-12-22T10:00").instant(), ticket.getResponseDeadline());
     }
+
+    @Test
+    void ticketCannotBeAssignedToNobody() {
+        Ticket ticket = TicketFixtures.newTicket();
+
+        assertThrows(InvalidAssigneeException.class, () -> ticket.assign(null, manager));
+        assertEquals(TicketStatus.NEW, ticket.getStatus());
+        assertNull(ticket.getAssignee());
+    }
 }
