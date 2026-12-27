@@ -102,4 +102,18 @@ class TicketMissingArgumentTest {
 
         assertThrows(UnauthorizedActionException.class, () -> ticket.requireVisibleTo(null));
     }
+
+    @Test
+    void priorityCannotBeEmpty() {
+        Ticket ticket = TicketFixtures.newTicket();
+        ticket.setPriority(Priority.LOW, manager, TicketFixtures.clockAt("2026-12-21T10:00"));
+
+        MissingFieldsException exception = assertThrows(MissingFieldsException.class,
+                () -> ticket.setPriority(null, manager, TicketFixtures.clockAt("2026-12-23T15:00")));
+
+        // Low on Monday 10:00: the response deadline stays Tuesday 10:00.
+        assertEquals(List.of("priority"), exception.getMissingFields());
+        assertEquals(Priority.LOW, ticket.getPriority());
+        assertEquals(TicketFixtures.clockAt("2026-12-22T10:00").instant(), ticket.getResponseDeadline());
+    }
 }
