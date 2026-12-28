@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class DashboardTest {
 
@@ -87,5 +88,20 @@ class DashboardTest {
         Dashboard dashboard = Dashboard.of(tickets, now);
 
         assertEquals(2, dashboard.closedInLast7Days());
+    }
+
+    // US-12 criterion 3: only the manager can open the dashboard.
+    @Test
+    void technicianAndRequesterCannotOpenTheDashboard() {
+        assertThrows(UnauthorizedActionException.class, () -> Dashboard.of(tech1, List.of(), now));
+        assertThrows(UnauthorizedActionException.class, () -> Dashboard.of(TicketFixtures.REQUESTER, List.of(), now));
+        assertThrows(UnauthorizedActionException.class, () -> Dashboard.of(null, List.of(), now));
+    }
+
+    @Test
+    void managerOpensTheDashboard() {
+        Dashboard dashboard = Dashboard.of(manager, List.of(assignedTo(tech2)), now);
+
+        assertEquals(Map.of("tech2", 1L), dashboard.openTicketsPerTechnician());
     }
 }
