@@ -2,6 +2,8 @@ package edu.cbu.team11.helpdesk.domain;
 
 import org.junit.jupiter.api.Test;
 
+import java.time.Instant;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -117,5 +119,44 @@ class TicketAssignmentTest {
                 () -> ticket.assign(technician, manager));
         assertEquals(TicketStatus.IN_PROGRESS, ticket.getStatus());
         assertEquals(technician, ticket.getAssignee());
+    }
+
+    @Test
+    void closedTicketCannotBeReassigned() {
+        Ticket ticket = validTicket();
+        ticket.assign(technician, manager);
+        ticket.startWork(technician);
+        ticket.resolve("Restarted the router", technician, TicketFixtures.CLOCK);
+        ticket.confirm(TicketFixtures.REQUESTER);
+
+        assertThrows(InvalidStatusTransitionException.class,
+                () -> ticket.assign(otherTechnician, manager));
+        assertEquals(TicketStatus.CLOSED, ticket.getStatus());
+        assertEquals(technician, ticket.getAssignee());
+    }
+
+    @Test
+    void cancelledTicketCannotBeAssigned() {
+        Ticket ticket = validTicket();
+        ticket.cancel(TicketFixtures.REQUESTER);
+
+        assertThrows(InvalidStatusTransitionException.class,
+                () -> ticket.assign(technician, manager));
+        assertEquals(TicketStatus.CANCELLED, ticket.getStatus());
+        assertNull(ticket.getAssignee());
+    }
+
+    @Test
+    void reassignmentKeepsTheDeadlines() {
+        Ticket ticket = validTicket();
+        ticket.setPriority(Priority.HIGH, manager, TicketFixtures.clockAt("2026-12-21T10:00"));
+        ticket.assign(technician, manager);
+        Instant responseDeadline = ticket.getResponseDeadline();
+        Instant resolutionDeadline = ticket.getResolutionDeadline();
+
+        ticket.assign(otherTechnician, manager);
+
+        assertEquals(responseDeadline, ticket.getResponseDeadline());
+        assertEquals(resolutionDeadline, ticket.getResolutionDeadline());
     }
 }

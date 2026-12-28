@@ -62,17 +62,21 @@ class TicketStatusTransitionTest {
         assertEquals("Cannot change status from CANCELLED to ASSIGNED", exception.getMessage());
     }
 
+    // CHG-02: an Assigned ticket can be reassigned now, so the rejected assignment uses a Resolved ticket.
     @Test
     void rejectedAssignNamesBothStatuses() {
         User manager = new User("Manager", Role.MANAGER);
         User technician = new User("Tech", Role.TECHNICIAN);
+        User otherTechnician = new User("Other Tech", Role.TECHNICIAN);
         Ticket ticket = TicketFixtures.newTicket();
         ticket.assign(technician, manager);
+        ticket.startWork(technician);
+        ticket.resolve("Replaced the cable", technician, TicketFixtures.CLOCK);
 
         InvalidStatusTransitionException exception = assertThrows(InvalidStatusTransitionException.class,
-                () -> ticket.assign(technician, manager));
+                () -> ticket.assign(otherTechnician, manager));
 
-        assertEquals("Cannot change status from ASSIGNED to ASSIGNED", exception.getMessage());
+        assertEquals("Cannot change status from RESOLVED to ASSIGNED", exception.getMessage());
     }
 
     @Test
