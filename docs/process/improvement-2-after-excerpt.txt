@@ -1,0 +1,33 @@
+Excerpt of the output of 'mvn test' on 2026-12-28 21:15 with Docker Desktop stopped, after the change of process improvement 2.
+The full output (1.6 MB, mostly repeated stack traces) was not committed. Lines below are copied unchanged, selected with:
+grep -a -E 'Tests run:|BUILD|Could not find a valid Docker' (first Docker line only)
+
+2026-12-28T21:15:20.043+03:00 ERROR 17380 --- [helpdesk] [           main] o.t.d.DockerClientProviderStrategy       : Could not find a valid Docker environment. Please check configuration. Attempted configurations were:
+[ERROR] Tests run: 3, Failures: 0, Errors: 3, Skipped: 0, Time elapsed: 3.105 s <<< FAILURE! -- in edu.cbu.team11.helpdesk.acceptance.TicketAcceptanceTest
+[ERROR] Tests run: 8, Failures: 0, Errors: 8, Skipped: 0, Time elapsed: 0.051 s <<< FAILURE! -- in edu.cbu.team11.helpdesk.api.TicketApiTest
+[ERROR] Tests run: 3, Failures: 0, Errors: 3, Skipped: 0, Time elapsed: 0.015 s <<< FAILURE! -- in edu.cbu.team11.helpdesk.api.TicketCancelApiTest
+[ERROR] Tests run: 4, Failures: 0, Errors: 4, Skipped: 0, Time elapsed: 0.016 s <<< FAILURE! -- in edu.cbu.team11.helpdesk.api.TicketConfirmApiTest
+[ERROR] Tests run: 4, Failures: 0, Errors: 4, Skipped: 0, Time elapsed: 0.380 s <<< FAILURE! -- in edu.cbu.team11.helpdesk.api.TicketDeadlineApiTest
+[ERROR] Tests run: 5, Failures: 0, Errors: 5, Skipped: 0, Time elapsed: 0.017 s <<< FAILURE! -- in edu.cbu.team11.helpdesk.api.TicketReopenApiTest
+[ERROR] Tests run: 3, Failures: 0, Errors: 3, Skipped: 0, Time elapsed: 0.013 s <<< FAILURE! -- in edu.cbu.team11.helpdesk.api.TicketVisibilityApiTest
+[ERROR] Tests run: 15, Failures: 0, Errors: 15, Skipped: 0, Time elapsed: 0.035 s <<< FAILURE! -- in edu.cbu.team11.helpdesk.api.TicketWorkflowApiTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in edu.cbu.team11.helpdesk.domain.PriorityTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in edu.cbu.team11.helpdesk.domain.TicketAssignmentTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in edu.cbu.team11.helpdesk.domain.TicketCancelTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in edu.cbu.team11.helpdesk.domain.TicketConfirmTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in edu.cbu.team11.helpdesk.domain.TicketCreationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in edu.cbu.team11.helpdesk.domain.TicketDeadlineTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.012 s -- in edu.cbu.team11.helpdesk.domain.TicketEscalationTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in edu.cbu.team11.helpdesk.domain.TicketMissingArgumentTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in edu.cbu.team11.helpdesk.domain.TicketOverdueTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in edu.cbu.team11.helpdesk.domain.TicketPriorityTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in edu.cbu.team11.helpdesk.domain.TicketReopenTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in edu.cbu.team11.helpdesk.domain.TicketResolveTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in edu.cbu.team11.helpdesk.domain.TicketStartWorkTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in edu.cbu.team11.helpdesk.domain.TicketStatusTransitionTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in edu.cbu.team11.helpdesk.domain.TicketVisibilityTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in edu.cbu.team11.helpdesk.domain.WorkingHoursTest
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.013 s <<< FAILURE! -- in edu.cbu.team11.helpdesk.HealthEndpointSmokeTest
+[ERROR] Tests run: 4, Failures: 0, Errors: 4, Skipped: 0, Time elapsed: 0.177 s <<< FAILURE! -- in edu.cbu.team11.helpdesk.persistence.TicketPersistenceTest
+[ERROR] Tests run: 175, Failures: 0, Errors: 50, Skipped: 0
+[INFO] BUILD FAILURE

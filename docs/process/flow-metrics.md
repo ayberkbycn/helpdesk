@@ -14,7 +14,7 @@ Recorded weekly from Jira. Cycle time = enters In Progress → enters Done (see 
 | 2026-12-21 | Review is not acting as a stage: pull requests are merged a few minutes after they open, and review fixes arrive after the merge | Median 23 minutes from first commit to merge (14 pull requests); HD-19 and HD-20 merged 5 minutes after the first commit; D-01, D-02 and D-03 (commits pushed 15 minutes, 45 seconds and 17 seconds after the merge) | Decided at the 22 Dec meeting: "Require conversation resolution before merging" on `main`, a `git status` item in the PR template, only the author merges | Before (week 1, pull requests #1–#14): 3 commits pushed after the merge of their pull request (D-01, D-02, D-03). After (pull requests #29–#40, merged after the rule and the template change of 23 Dec): 0. Time from the last commit to the merge: median 8 minutes before, 7 minutes after, so review is still short; the defect type disappeared, the review stage did not get longer. See "Week 2" below |
 | 2026-12-28 | The only Must story that has not started, HD-14 (dashboard), has been in Backlog without an owner for 13 days, while 20 other cards were finished in week 2 | Jira board at 2026-12-28 21:10: HD-14 unassigned in Backlog, created 2026-12-15; open items HD-14, HD-15, HD-17 | To be decided by the team (owner of HD-14 and the defer decision for HD-15 and HD-17, see the devir note of 2026-12-27) | – |
 | 2026-12-28 | Pull requests opened at night wait for review until the next day | #32 and #33 opened at 01:40 and 02:12 on 27 Dec, merged at 13:42 and 14:12: about 12 hours between the last commit and the merge, against a median of 7 minutes for the other week-2 pull requests | None; recorded as an observation (no more night work planned before the release) | – |
-| 2026-12-28 | A full test run without Docker reports success although the database tests did not run | 25 Dec (HD-34): `Tests run: 99, Skipped: 41` and `BUILD SUCCESS`; the integration tests use `@Testcontainers(disabledWithoutDocker = true)` and are skipped silently. Found only because the output was read | Process improvement 2: proposed on 2026-12-28, see below | Before: a run without Docker ends with BUILD SUCCESS. After: to be measured when the change is merged |
+| 2026-12-28 | A full test run without Docker reports success although the database tests did not run | 25 Dec (HD-34): `Tests run: 99, Skipped: 41` and `BUILD SUCCESS`; the integration tests use `@Testcontainers(disabledWithoutDocker = true)` and are skipped silently. Found only because the output was read | Process improvement 2 (2026-12-28, see below): the database tests no longer skip without Docker | Before: without Docker 175 tests, 50 skipped, BUILD SUCCESS. After: without Docker 175 tests, 50 errors, 0 skipped, BUILD FAILURE |
 
 ## How the week-1 numbers were measured
 
@@ -103,3 +103,28 @@ Median last commit → merge: 6 minutes for all 26; 7 minutes for #29–#40; 8 m
 
 Throughput rose and pull requests became shorter. The improvement of 22 Dec removed the defect type it targeted.
 The main risk at the end of week 2 is not flow speed but the unstarted Must story HD-14.
+
+## Process improvement 2: no silent skip of the database tests (2026-12-28)
+
+- **Work item:** HD-38
+- **Problem:** the ten test classes that need PostgreSQL were marked `@Testcontainers(disabledWithoutDocker = true)`.
+  Without Docker they were skipped and Maven still reported `BUILD SUCCESS`. On 2026-12-25 (HD-34) a full run
+  showed `Skipped: 41` and was only discarded because the output was read. The pull request template asks for
+  `mvn verify` to pass, which such a run did, so the check did not protect us.
+- **Proposed by:** Kaan Durusoy. **Agreed by:** Onur Fidan and Ayberk Bayçın in the team's WhatsApp group on
+  2026-12-28. The review of the pull request that contains this section is the formal approval.
+- **Change:** the ten classes use `@Testcontainers`. Without Docker their tests now end with an error
+  ("Could not find a valid Docker environment") and the build fails. CI is not affected: it runs on
+  `ubuntu-latest`, which has Docker. README and `docs/quality/integration-tests.md` were updated.
+- **Measure:** result of `mvn test` on the same commit content with Docker Desktop stopped, before and after the
+  change.
+
+| | Command and condition | Result | Saved output |
+| --- | --- | --- | --- |
+| Before | `mvn test`, Docker stopped, 2026-12-28 21:14, branch `HD-38-flow-metrics-week2` before the change | `Tests run: 175, Failures: 0, Errors: 0, Skipped: 50`, `BUILD SUCCESS` | `improvement-2-before-output.txt` |
+| After | `mvn test`, Docker stopped, 2026-12-28 21:15, after the change | `Tests run: 175, Failures: 0, Errors: 50, Skipped: 0`, `BUILD FAILURE` | `improvement-2-after-excerpt.txt` (the full output of 1.6 MB was not committed) |
+| After, with Docker | `mvn verify`, Docker running, 2026-12-28 21:17 | `Tests run: 175, Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS` | `improvement-2-docker-output.txt` |
+
+- **Effect:** a local run can no longer pass while 50 of 175 tests did not run. The cost is that a member without
+  Docker cannot get a green full local build; single domain test classes still run with
+  `mvn test -Dtest=<Class>`, as in the TDD cycles, and CI runs everything.
