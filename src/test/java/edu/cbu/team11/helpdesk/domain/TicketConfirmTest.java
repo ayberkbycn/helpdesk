@@ -82,4 +82,15 @@ class TicketConfirmTest {
         assertThrows(InvalidStatusTransitionException.class, () -> ticket.confirm(manager, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.CLOSED, ticket.getStatus());
     }
+
+    // HD-14 / SR-15: the dashboard counts tickets closed in the last 7 days, so the closing time is stored.
+    @Test
+    void confirmRecordsTheClosingTime() {
+        Ticket ticket = resolvedTicket();
+        Clock confirmClock = TicketFixtures.clockAt("2026-12-21T10:00");
+
+        ticket.confirm(TicketFixtures.REQUESTER, confirmClock);
+
+        assertEquals(confirmClock.instant(), ticket.getClosedAt());
+    }
 }
