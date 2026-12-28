@@ -10,6 +10,7 @@ class TicketAssignmentTest {
 
     private final User manager = new User("Manager", Role.MANAGER);
     private final User technician = new User("Tech", Role.TECHNICIAN);
+    private final User otherTechnician = new User("Other Tech", Role.TECHNICIAN);
 
     private Ticket validTicket() {
         return TicketFixtures.newTicket();
@@ -68,15 +69,41 @@ class TicketAssignmentTest {
         assertNull(ticket.getAssignee());
     }
 
+    // CHG-02 replaces ticketThatIsNotNewCannotBeAssignedAgain: an open ticket can now be reassigned.
     @Test
-    void ticketThatIsNotNewCannotBeAssignedAgain() {
+    void managerReassignsAssignedTicketToAnotherTechnician() {
         Ticket ticket = validTicket();
         ticket.assign(technician, manager);
-        User otherTechnician = new User("Other Tech", Role.TECHNICIAN);
 
-        assertThrows(InvalidStatusTransitionException.class,
-                () -> ticket.assign(otherTechnician, manager));
+        ticket.assign(otherTechnician, manager);
+
         assertEquals(TicketStatus.ASSIGNED, ticket.getStatus());
-        assertEquals(technician, ticket.getAssignee());
+        assertEquals(otherTechnician, ticket.getAssignee());
+    }
+
+    @Test
+    void managerReassignsInProgressTicketAndItBecomesAssigned() {
+        Ticket ticket = validTicket();
+        ticket.assign(technician, manager);
+        ticket.startWork(technician);
+
+        ticket.assign(otherTechnician, manager);
+
+        assertEquals(TicketStatus.ASSIGNED, ticket.getStatus());
+        assertEquals(otherTechnician, ticket.getAssignee());
+    }
+
+    @Test
+    void managerReassignsReopenedTicketAndItBecomesAssigned() {
+        Ticket ticket = validTicket();
+        ticket.assign(technician, manager);
+        ticket.startWork(technician);
+        ticket.resolve("Restarted the router", technician, TicketFixtures.CLOCK);
+        ticket.reopen(TicketFixtures.REQUESTER);
+
+        ticket.assign(otherTechnician, manager);
+
+        assertEquals(TicketStatus.ASSIGNED, ticket.getStatus());
+        assertEquals(otherTechnician, ticket.getAssignee());
     }
 }
