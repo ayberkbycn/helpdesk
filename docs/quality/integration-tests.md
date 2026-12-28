@@ -20,6 +20,10 @@ application uses.
 `HealthEndpointSmokeTest` now also starts the application with its database, so a broken mapping or migration
 fails the build.
 
+| Test (`AutoCloseJobTest`, added in HD-15) | What it shows | Requirement |
+| --- | --- | --- |
+| `jobClosesTicketsResolvedSevenDaysAgoAndKeepsYoungerOnes` | Two tickets resolved through the API on 21 and 22 Dec; the auto-close job run on 28 Dec 10:00 (test clock) stores the first as `CLOSED` and leaves the second `RESOLVED` | SR-13, US-10 criteria 1 and 2 |
+
 ## How to run
 
 1. Start Docker Desktop (Windows/Mac) or the Docker service (Linux).

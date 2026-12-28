@@ -14,6 +14,7 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +22,9 @@ import java.util.List;
 @Entity
 @Table(name = "ticket")
 public class Ticket {
+
+    // SR-13: 7 calendar days of 24 hours (Europe/Istanbul has no daylight saving time).
+    private static final Duration AUTO_CLOSE_AFTER = Duration.ofDays(7);
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -249,6 +253,23 @@ public class Ticket {
         }
         this.status = TicketStatus.CLOSED;
         this.closedAt = clock.instant();
+    }
+
+    /**
+     * HD-15 / SR-13 (US-10): closes a Resolved ticket when 7 calendar days have passed since its resolution
+     * without requester action. Returns whether the ticket was closed; any other ticket is left unchanged.
+     */
+    public boolean autoClose(Clock clock) {
+        if (status != TicketStatus.RESOLVED || resolvedAt == null) {
+            return false;
+        }
+        Instant now = clock.instant();
+        if (now.isBefore(resolvedAt.plus(AUTO_CLOSE_AFTER))) {
+            return false;
+        }
+        this.status = TicketStatus.CLOSED;
+        this.closedAt = now;
+        return true;
     }
 
     public void reopen(User actor) {
