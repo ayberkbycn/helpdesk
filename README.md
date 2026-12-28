@@ -111,6 +111,9 @@ response deadline, or Assigned, In Progress or Reopened after its resolution dea
 `escalated` is `true` when the ticket has stayed overdue for longer than the escalation delay of its priority: 1 working
 hour for High, 4 working hours for Medium, 1 working day for Low (change CHG-01).
 
+A Resolved ticket is closed automatically 7 calendar days after its resolution if the requester neither confirms
+nor reopens it; the job runs at the start of every hour (US-10, SR-13).
+
 Categories: `HARDWARE`, `NETWORK`, `ACCOUNT_AND_ACCESS`, `SOFTWARE`, `CLASSROOM_EQUIPMENT`.
 
 Example with the application running on port 8080:
