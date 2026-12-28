@@ -5,7 +5,7 @@
   document analysis (`elicitation/02-document-analysis-plan.md`, findings F1–F10), project proposal
 - **Status:** first baseline candidate. Becomes the input for the SRS (week 2).
 - **Drafted with AI assistance (Claude); reviewed by the team on:** _to fill_
-- **Changes after the baseline:** recorded in `change-log.md` and marked here with the change ID (CHG-01).
+- **Changes after the baseline:** recorded in `change-log.md` and marked here with the change ID (CHG-01, CHG-02).
 
 Priority uses MoSCoW: **Must** (MVP cannot work without it), **Should** (planned for MVP, can slip),
 **Could** (only if time remains), **Won't** (deferred). The order of the table is the order of the
@@ -62,6 +62,9 @@ Kanban Backlog. Each story becomes one Jira work item (`HD-n`).
 1. Given a New ticket and an active technician, when the manager assigns it, then the ticket becomes **Assigned** with that technician as assignee.
 2. Given an inactive technician, when the manager assigns the ticket, then the assignment is rejected and the ticket stays New.
 3. Given a requester or technician, when they try to assign, then the request is rejected.
+4. *(CHG-02)* Given an Assigned, In Progress or Reopened ticket, when the manager assigns it to another active technician, then that technician becomes the assignee and the ticket becomes **Assigned**; the deadlines do not change.
+5. *(CHG-02)* Given an assigned ticket, when the manager assigns it to its current technician, then the request is rejected and the ticket is unchanged.
+6. *(CHG-02)* Given a Resolved, Closed or Cancelled ticket, when the manager assigns it, then the request is rejected and the ticket is unchanged.
 
 ### US-06 Start work
 1. Given an Assigned ticket, when its assigned technician starts work, then it becomes **In Progress**.
