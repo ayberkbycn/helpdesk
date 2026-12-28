@@ -75,7 +75,7 @@ class TicketMissingArgumentTest {
     void resolutionCannotBeConfirmedWithoutAnActingUser() {
         Ticket ticket = resolvedTicket();
 
-        assertThrows(UnauthorizedActionException.class, () -> ticket.confirm(null));
+        assertThrows(UnauthorizedActionException.class, () -> ticket.confirm(null, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.RESOLVED, ticket.getStatus());
     }
 

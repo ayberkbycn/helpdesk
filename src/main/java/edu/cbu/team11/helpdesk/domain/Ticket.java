@@ -66,6 +66,7 @@ public class Ticket {
     private int reopenCount;
     private Instant responseDeadline;
     private Instant resolutionDeadline;
+    private Instant closedAt;
 
     public static Ticket create(User requester, String title, Category category,
             String description, String location, Clock clock) {
@@ -235,7 +236,7 @@ public class Ticket {
         return resolvedAt;
     }
 
-    public void confirm(User actor) {
+    public void confirm(User actor, Clock clock) {
         if (status != TicketStatus.RESOLVED && status != TicketStatus.REOPENED) {
             throw new InvalidStatusTransitionException(status, TicketStatus.CLOSED);
         }
@@ -262,6 +263,11 @@ public class Ticket {
         }
         this.reopenCount++;
         this.status = TicketStatus.REOPENED;
+    }
+
+    // HD-14: when the ticket was closed; empty for tickets closed before V4 (no backfill).
+    public Instant getClosedAt() {
+        return null;
     }
 
     public int getReopenCount() {

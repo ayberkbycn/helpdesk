@@ -104,7 +104,7 @@ public class TicketService {
     public Ticket confirm(String userName, Long id) {
         User actor = users.require(userName);
         Ticket ticket = find(id);
-        ticket.confirm(actor);
+        ticket.confirm(actor, clock);
         return repository.save(ticket);
     }
 

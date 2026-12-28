@@ -113,7 +113,7 @@ class TicketStatusTransitionTest {
         ticket.resolve("Replaced the lamp", technician, TicketFixtures.CLOCK);
         ticket.reopen(TicketFixtures.REQUESTER);
 
-        ticket.confirm(manager);
+        ticket.confirm(manager, TicketFixtures.CLOCK);
 
         assertEquals(TicketStatus.CLOSED, ticket.getStatus());
     }
@@ -128,7 +128,7 @@ class TicketStatusTransitionTest {
         ticket.resolve("Replaced the lamp", technician, TicketFixtures.CLOCK);
         ticket.reopen(TicketFixtures.REQUESTER);
 
-        assertThrows(UnauthorizedActionException.class, () -> ticket.confirm(TicketFixtures.REQUESTER));
+        assertThrows(UnauthorizedActionException.class, () -> ticket.confirm(TicketFixtures.REQUESTER, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.REOPENED, ticket.getStatus());
     }
 }

@@ -106,7 +106,7 @@ class TicketOverdueTest {
         ticket.assign(technician, manager);
         ticket.startWork(technician);
         ticket.resolve("Replaced the projector lamp", technician, TicketFixtures.clockAt("2026-12-21T15:00"));
-        ticket.confirm(TicketFixtures.REQUESTER);
+        ticket.confirm(TicketFixtures.REQUESTER, TicketFixtures.CLOCK);
 
         assertFalse(overdueAt(ticket, "2026-12-22T10:01"));
     }

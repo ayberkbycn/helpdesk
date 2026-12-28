@@ -127,7 +127,7 @@ class TicketAssignmentTest {
         ticket.assign(technician, manager);
         ticket.startWork(technician);
         ticket.resolve("Restarted the router", technician, TicketFixtures.CLOCK);
-        ticket.confirm(TicketFixtures.REQUESTER);
+        ticket.confirm(TicketFixtures.REQUESTER, TicketFixtures.CLOCK);
 
         assertThrows(InvalidStatusTransitionException.class,
                 () -> ticket.assign(otherTechnician, manager));
