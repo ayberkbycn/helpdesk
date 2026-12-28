@@ -190,7 +190,8 @@ public class Ticket {
         if (!canBeAssigned(status)) {
             throw new InvalidStatusTransitionException(status, TicketStatus.ASSIGNED);
         }
-        if (technician == null || technician.role() != Role.TECHNICIAN || !technician.active()) {
+        if (technician == null || technician.role() != Role.TECHNICIAN || !technician.active()
+                || technician.equals(assignee)) {
             throw new InvalidAssigneeException();
         }
         this.assignee = technician;
