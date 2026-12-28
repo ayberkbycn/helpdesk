@@ -106,4 +106,16 @@ class TicketAssignmentTest {
         assertEquals(TicketStatus.ASSIGNED, ticket.getStatus());
         assertEquals(otherTechnician, ticket.getAssignee());
     }
+
+    @Test
+    void ticketCannotBeReassignedToItsCurrentTechnician() {
+        Ticket ticket = validTicket();
+        ticket.assign(technician, manager);
+        ticket.startWork(technician);
+
+        assertThrows(InvalidAssigneeException.class,
+                () -> ticket.assign(technician, manager));
+        assertEquals(TicketStatus.IN_PROGRESS, ticket.getStatus());
+        assertEquals(technician, ticket.getAssignee());
+    }
 }
