@@ -1,6 +1,6 @@
 # Software Requirements Specification (SRS) – IT Help Desk and Service Request Workflow
 
-- **Version:** 0.1 (first baseline candidate), 2026-12-16
+- **Version:** 0.5, 2026-12-28 (first baseline candidate 0.1 of 2026-12-16; see section 13)
 - **Team:** Team 11 – Onur Fidan, Ayberk Bayçın, Kaan Durusoy
 - **Work item:** HD-19
 - **Status:** Draft. Written with AI assistance (Claude), see `docs/process/ai-usage-log.md`.
@@ -78,7 +78,7 @@ Priority uses MoSCoW. Status values: Draft (not yet reviewed), Reviewed, Approve
 | SR-02 | The system shall treat Closed and Cancelled as final states and reject every status change of a ticket in these states. | System, functional | US-13 (criterion 3), F5 | Closed and cancelled work cannot be revived silently. | Must | SR-01 | Draft | Unit tests (TDD) |
 | SR-03 | The system shall create a ticket only when title, category, description and location are present and the category is one of Hardware, Network, Account and Access, Software, Classroom Equipment. A created ticket shall have status New, the requester as owner, a creation time and no priority. Missing fields shall be reported. | System, functional | US-01, I1, I2 | Complete, classified requests. | Must | UR-01 | Draft | Unit tests, acceptance test |
 | SR-04 | The system shall allow only the manager to set the priority (High, Medium, Low) and shall calculate the response and resolution deadlines when priority is set (FS-2). Requests by other roles shall be rejected and the priority unchanged. | System, functional | US-04, I3, I8 | Requesters mark everything urgent; client wants sole control (B3). | Must | SR-11 | Draft | Unit tests, acceptance test |
-| SR-05 | The system shall allow only the manager to assign a New ticket to an active technician, which sets status Assigned and stores the assignee. Assignment to an inactive technician, assignment by another role, and assignment of a ticket that is not New shall be rejected and the ticket unchanged. | System, functional | US-05, I3 | A clear owner for each ticket. | Must | SR-01 | Draft | Unit tests, acceptance test |
+| SR-05 | The system shall allow only the manager to assign a New ticket, or reassign an Assigned, In Progress or Reopened ticket (CHG-02), to an active technician, which sets status Assigned and stores the assignee. Assignment to an inactive technician or to the current assignee, assignment by another role, and assignment of a Resolved, Closed or Cancelled ticket shall be rejected and the ticket unchanged. Deadlines are not recalculated (A12). | System, functional | US-05, I3 | A clear owner for each ticket. | Must | SR-01 | Draft | Unit tests, acceptance test |
 | SR-06 | The system shall allow only the assigned technician to move an Assigned ticket to In Progress. | System, functional | US-06 | Others see that work has started. | Must | SR-05 | Draft | Unit tests |
 | SR-07 | The system shall allow only the assigned technician to move an In Progress ticket to Resolved, shall require a non-empty resolution note and shall record the resolution time. | System, functional | US-07, I5, F7 | The requester can judge the fix from the note. | Must | SR-06 | Draft | Unit tests |
 | SR-08 | The system shall move a Resolved ticket to Closed when its owner or the manager confirms. Confirmation by another requester shall be rejected. | System, functional | US-08, I5, C2 | Resolved and Closed are different states (F1). | Must | SR-07 | Draft | Unit tests, acceptance test |
@@ -173,7 +173,7 @@ These are not product features.
 ### S3 Two managers assign the same ticket at the same time
 - **Initial state:** One New ticket; two active technicians; two manager sessions open.
 - **Normal flow:** Both managers assign the ticket at almost the same moment, to different technicians.
-- **Exceptions (concurrent activity):** The first assignment succeeds (Assigned). The second finds a ticket that is no longer New and is rejected (SR-05, SR-01); no second assignee is stored.
+- **Exceptions (concurrent activity):** Since CHG-02 both requests are valid (an Assigned ticket can be reassigned). The database keeps only one of the two simultaneous updates; the API does not yet turn the rejected update into a status code (known gap). One after the other, the second request is a reassignment.
 - **Final state:** Assigned to exactly one technician, with one history record for the assignment.
 - **Note:** The concurrency behaviour follows from SR-05; it is to be confirmed with the client.
 
@@ -195,10 +195,11 @@ These are not product features.
 | A5 | Is a ticket overdue exactly at the deadline? | No; overdue only after the deadline | Client |
 | A6 | What happens to tickets of a technician who is deactivated? | Open tickets return to New and must be reassigned | Client |
 | A7 | Can the manager also act as a technician? | No; roles are separate in the MVP | Client |
-| A8 | When two managers assign the same New ticket at the same time, is the first one kept (scenario S3)? | First assignment wins; the second is rejected | Client (raised in PR review) |
+| A8 | When two managers assign the same New ticket at the same time, is the first one kept (scenario S3)? | First assignment wins; the second is rejected. Superseded by CHG-02: a later assignment is a reassignment | Client (raised in PR review) |
 | A9 | Is a Reopened ticket overdue when its resolution deadline has passed? SR-12 says "has not reached Resolved" and does not name Reopened | Yes; it is open work again and is checked against its unchanged resolution deadline. Resolved, Closed and Cancelled tickets are never overdue | Client (raised in HD-12) |
 | A10 | From which moment are the deadlines counted when the manager changes the priority of a ticket? | Both deadlines are calculated again from the moment of the change | Client (raised in HD-12) |
 | A11 | After which delay is an overdue ticket escalated (CHG-01)? | High 1 working hour, Medium 4 working hours, Low 1 working day after the missed deadline | Client (the delays are a choice of the team) |
+| A12 | Are the deadlines recalculated when a ticket is reassigned (CHG-02)? | No; they stay as set by the priority | Client (choice of the team) |
 
 ## 11 Models
 
@@ -219,6 +220,7 @@ They must stay consistent with DT-1 and with the requirements above.
 | (all) | SR-01, SR-02 | US-13 | HD-5, HD-18 |
 | UR-06 | SR-11 | US-11 | HD-12 |
 | UR-06 | SR-17 | US-11 (criteria 6–8, CHG-01) | HD-36 |
+| UR-03 | SR-05 (reassignment, CHG-02) | US-05 (criteria 4–6) | HD-37 |
 | UR-05 | SR-13 | US-10 | HD-15 |
 | (all) | SR-16 | US-14 | HD-17 |
 
@@ -232,3 +234,4 @@ The full traceability matrix (requirement → story → test) is a separate docu
 | 0.2 | 2026-12-16 | Review feedback: lunch-break question added to A2; S3 concurrency added as open question A8 | Kaan Durusoy |
 | 0.3 | 2026-12-27 | Open questions A9 (overdue of a Reopened ticket) and A10 (deadlines after a priority change) added from HD-12 | Onur Fidan |
 | 0.4 | 2026-12-27 | Change CHG-01 (priority-based escalation): SR-17 added, SR-15 changed, glossary, FS-2, A11 and traceability updated; details in `change-log.md` | Onur Fidan |
+| 0.5 | 2026-12-28 | Change CHG-02 (reassignment of an open ticket): SR-05, S3 and A8 changed, A12 added, traceability updated; details in `change-log.md` | Kaan Durusoy |

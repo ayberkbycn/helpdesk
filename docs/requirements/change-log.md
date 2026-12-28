@@ -10,6 +10,7 @@ client, the entry says so.
 | ID | Date | Requester | Reason | Affected requirements | Impact | Decision | Implementation status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | CHG-01 | 2026-12-27 | Course instructor (change challenge of Topic 4 in the project guide) | The manager sees that a ticket is late (SR-12) but not how late; long-overdue tickets should stand out, urgent ones first | New SR-17; changed SR-15 and US-12 criterion 2; new US-11 criteria 6 to 8; glossary, FS-2, assumption A11 | Small: two domain classes and the ticket response; no database change; no implemented rule changes; HD-14 (not started) shows one more number | Approved (see below) | Implemented on 2026-12-27 (HD-36, pull request of branch `HD-36-escalation`) |
+| CHG-02 | 2026-12-28 | Team (Kaan Durusoy), from the use of CHG-01 | The manager sees that an assigned ticket is overdue or escalated but cannot hand it to another technician; a ticket stays with an absent or overloaded technician | Changed SR-05 and US-05; scenario S3 and assumption A8; new A12 | Medium: changes an implemented rule; three existing tests are replaced on purpose; no database change | Proposed (see below) | Not implemented (HD-37) |
 
 ## CHG-01 Priority-based escalation
 
@@ -95,3 +96,66 @@ Implemented on 2026-12-27 in the pull request of branch `HD-36-escalation` (work
 | Tests intentionally replaced | None. `git diff main --numstat -- src/test` on the branch shows three test files with 177 added and 0 deleted lines |
 | Regression result | Full run with the database: 157 tests, 0 failures, 0 errors, 0 skipped (`docs/tdd/HD-36-green-output.txt`): the 140 tests that existed before the change and 17 new ones |
 | Still open | The number of escalated tickets on the dashboard (changed SR-15) belongs to HD-14 |
+
+## CHG-02 Manager can reassign an open ticket
+
+- **Request:** The manager must be able to give an open ticket to another technician, for example when the
+  assigned technician is absent or the ticket is escalated (CHG-01).
+- **Requester:** the team (Kaan Durusoy), from the use of CHG-01. The client is simulated and has not confirmed
+  the change.
+- **Work item:** HD-37
+- **Entered by:** Kaan Durusoy, 2026-12-28
+
+### Before the change
+
+SR-05 and US-05: only the manager assigns, and only a **New** ticket. Assigning a ticket that is not New is
+rejected with `INVALID_STATUS_TRANSITION` (409) and the ticket is unchanged. Once assigned, a ticket stays with
+its technician until it is resolved or cancelled. Since CHG-01 the manager can see that such a ticket is
+escalated, but cannot act on it.
+
+### The change
+
+The manager can **reassign** a ticket that is Assigned, In Progress or Reopened to another active technician.
+
+- The new technician becomes the assignee and the status becomes **Assigned**, so the new technician starts
+  work again (SR-06).
+- The deadlines, the priority, the reopen count and the resolution data do not change. An overdue or escalated
+  ticket stays overdue or escalated after the reassignment.
+- Reassigning to the technician who is already assigned is rejected as an invalid assignee (400) and the ticket
+  is unchanged.
+- A ticket that is Resolved, Closed or Cancelled still cannot be assigned (409). The other rules of SR-05 stay:
+  only the manager, only an active technician.
+- Assigning a New ticket works as before.
+
+### Requirements after the change
+
+| Requirement | Before | After |
+| --- | --- | --- |
+| SR-05 | Only the manager assigns a New ticket to an active technician; assignment of a ticket that is not New is rejected | Only the manager assigns a New ticket or reassigns an Assigned, In Progress or Reopened ticket to another active technician; the status becomes Assigned; a Resolved, Closed or Cancelled ticket and the current assignee are rejected |
+| US-05 | Criteria 1 to 3 | Criteria 4 to 6 added (reassign; same technician; Resolved, Closed or Cancelled ticket) |
+| Scenario S3 | The second of two simultaneous assignments is rejected because the ticket is no longer New | Both are valid requests now; the database keeps only one of two simultaneous updates (known gap: the API does not yet turn this into a status code) |
+| Assumption A8 | First assignment wins; the second is rejected | Superseded by CHG-02 for sequential assignments; concurrent ones as in S3 |
+| Assumption A12 | – | New: deadlines are not recalculated on reassignment (choice of the team) |
+
+### Impact analysis
+
+| Area | Impact |
+| --- | --- |
+| Implemented rules | SR-05 is changed: the status check in `Ticket.assign` allows Assigned, In Progress and Reopened |
+| Tests intentionally replaced | Three tests check the old rule and become invalid: `TicketAssignmentTest.ticketThatIsNotNewCannotBeAssignedAgain`, `TicketWorkflowApiTest.assignedTicketCannotBeAssignedAgain` (both expect the second assignment to be rejected) and `TicketStatusTransitionTest.rejectedAssignNamesBothStatuses` (uses an Assigned ticket). They are replaced, not deleted silently; every other test must pass unchanged |
+| Code | `Ticket.assign` only. No new endpoint: `POST /api/tickets/{id}/assign` is used for reassignment. No new error code |
+| Database | No change and no migration, so a rollback to the previous release is not affected |
+| New tests | Domain: reassignment from Assigned, In Progress and Reopened; same technician rejected; Resolved, Closed and Cancelled rejected; deadlines unchanged. API: reassignment returns 200 with the new assignee |
+| Other work items | HD-14 (dashboard): open tickets per technician move with the reassignment. No rework |
+| Documents | SRS (SR-05, S3, A8, A12, traceability), backlog (US-05), README (assign row), TDD and API test records |
+| Effort | One pull request after this one |
+
+### Open points
+
+- Not confirmed by a client (assumption A12 and the reason above).
+- No history of former assignees is kept; the change history belongs to US-14 (HD-17).
+
+### Decision
+
+Proposed by Kaan Durusoy on 2026-12-28. Approved when another team member reviews and approves the pull request
+that adds this entry.
