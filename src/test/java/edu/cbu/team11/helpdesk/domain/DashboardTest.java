@@ -47,4 +47,45 @@ class DashboardTest {
 
         assertEquals(Map.of("tech1", 3L, "tech2", 1L), dashboard.openTicketsPerTechnician());
     }
+
+    private Ticket withHighPriorityAt(String localTime) {
+        Ticket ticket = TicketFixtures.newTicket();
+        ticket.setPriority(Priority.HIGH, manager, TicketFixtures.clockAt(localTime));
+        return ticket;
+    }
+
+    private Ticket closedAt(String localTime) {
+        Ticket ticket = resolvedBy(tech1);
+        ticket.confirm(TicketFixtures.REQUESTER, TicketFixtures.clockAt(localTime));
+        return ticket;
+    }
+
+    // US-12 criterion 2 and CHG-01: overdue and escalated tickets are counted at the time of the request.
+    @Test
+    void countsOverdueAndEscalatedTickets() {
+        List<Ticket> tickets = List.of(
+                withHighPriorityAt("2026-12-21T10:00"),   // response deadline 11:00, escalated after 12:00
+                withHighPriorityAt("2026-12-21T10:30"),   // response deadline 11:30, escalated after 12:30
+                withHighPriorityAt("2026-12-21T11:30"),   // response deadline 12:30, not overdue yet
+                TicketFixtures.newTicket());              // no priority, never overdue
+
+        Dashboard dashboard = Dashboard.of(tickets, now);
+
+        assertEquals(2, dashboard.overdueTickets());
+        assertEquals(1, dashboard.escalatedTickets());
+    }
+
+    // US-12 criterion 2: closed in the last 7 days; a ticket closed exactly 7 days ago is no longer counted.
+    @Test
+    void countsTicketsClosedInTheLast7Days() {
+        List<Ticket> tickets = List.of(
+                closedAt("2026-12-21T09:00"),
+                closedAt("2026-12-14T12:02"),
+                closedAt("2026-12-14T12:01"),
+                resolvedBy(tech1));
+
+        Dashboard dashboard = Dashboard.of(tickets, now);
+
+        assertEquals(2, dashboard.closedInLast7Days());
+    }
 }
