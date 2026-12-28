@@ -251,6 +251,14 @@ public class Ticket {
         this.closedAt = clock.instant();
     }
 
+    /**
+     * HD-15 / SR-13 (US-10): closes a Resolved ticket when 7 calendar days have passed since its resolution
+     * without requester action. Returns whether the ticket was closed; any other ticket is left unchanged.
+     */
+    public boolean autoClose(Clock clock) {
+        return false;
+    }
+
     public void reopen(User actor) {
         if (status != TicketStatus.RESOLVED) {
             throw new InvalidStatusTransitionException(status, TicketStatus.REOPENED);
