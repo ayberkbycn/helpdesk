@@ -1,6 +1,8 @@
 package edu.cbu.team11.helpdesk.domain;
 
 import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -23,7 +25,15 @@ public record Dashboard(Map<String, Long> openTicketsPerTechnician, long overdue
                 .filter(Dashboard::isOpen)
                 .collect(Collectors.groupingBy(ticket -> ticket.getAssignee().name(), TreeMap::new,
                         Collectors.counting()));
-        return new Dashboard(openPerTechnician, 0, 0, 0);
+        long overdue = tickets.stream().filter(ticket -> ticket.isOverdue(clock)).count();
+        long escalated = tickets.stream().filter(ticket -> ticket.isEscalated(clock)).count();
+        Instant now = clock.instant();
+        Instant weekAgo = now.minus(Duration.ofDays(7));
+        long closedInLast7Days = tickets.stream()
+                .map(Ticket::getClosedAt)
+                .filter(closedAt -> closedAt != null && closedAt.isAfter(weekAgo) && !closedAt.isAfter(now))
+                .count();
+        return new Dashboard(openPerTechnician, overdue, escalated, closedInLast7Days);
     }
 
     private static boolean isOpen(Ticket ticket) {
