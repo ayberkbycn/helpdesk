@@ -10,7 +10,7 @@ client, the entry says so.
 | ID | Date | Requester | Reason | Affected requirements | Impact | Decision | Implementation status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | CHG-01 | 2026-12-27 | Course instructor (change challenge of Topic 4 in the project guide) | The manager sees that a ticket is late (SR-12) but not how late; long-overdue tickets should stand out, urgent ones first | New SR-17; changed SR-15 and US-12 criterion 2; new US-11 criteria 6 to 8; glossary, FS-2, assumption A11 | Small: two domain classes and the ticket response; no database change; no implemented rule changes; HD-14 (not started) shows one more number | Approved (see below) | Implemented on 2026-12-27 (HD-36, pull request of branch `HD-36-escalation`) |
-| CHG-02 | 2026-12-28 | Team (Kaan Durusoy), from the use of CHG-01 | The manager sees that an assigned ticket is overdue or escalated but cannot hand it to another technician; a ticket stays with an absent or overloaded technician | Changed SR-05 and US-05; scenario S3 and assumption A8; new A12 | Medium: changes an implemented rule; three existing tests are replaced on purpose; no database change | Proposed (see below) | Not implemented (HD-37) |
+| CHG-02 | 2026-12-28 | Team (Kaan Durusoy), from the use of CHG-01 | The manager sees that an assigned ticket is overdue or escalated but cannot hand it to another technician; a ticket stays with an absent or overloaded technician | Changed SR-05 and US-05; scenario S3 and assumption A8; new A12 | Medium: changes an implemented rule; three existing tests are replaced on purpose; no database change | Approved (see below) | Implemented on 2026-12-28 (HD-37, pull request of branch `HD-37-reassign`) |
 
 ## CHG-01 Priority-based escalation
 
@@ -157,5 +157,21 @@ The manager can **reassign** a ticket that is Assigned, In Progress or Reopened 
 
 ### Decision
 
-Proposed by Kaan Durusoy on 2026-12-28. Approved when another team member reviews and approves the pull request
-that adds this entry.
+Proposed by Kaan Durusoy on 2026-12-28. Approved by Onur Fidan and Ayberk Bayçın in the review of pull request #39,
+merged to `main` as db1a02c.
+
+### Implementation
+
+Implemented on 2026-12-28 in the pull request of branch `HD-37-reassign` (work item HD-37).
+
+| Item | Evidence |
+| --- | --- |
+| Original criterion | SR-05: only a New ticket can be assigned; US-05 criteria 1 to 3 |
+| Approved change | This entry, reviewed and merged to `main` as db1a02c before the implementation started |
+| Changed tests | `TicketAssignmentTest.ticketThatIsNotNewCannotBeAssignedAgain` removed and replaced by three reassignment tests; `TicketStatusTransitionTest.rejectedAssignNamesBothStatuses` uses a Resolved instead of an Assigned ticket; `TicketWorkflowApiTest.assignedTicketCannotBeAssignedAgain` replaced by `managerReassignsAssignedTicketToAnotherTechnician` |
+| New tests | `TicketAssignmentTest`: same technician rejected, Closed and Cancelled rejected, deadlines kept; `TicketWorkflowApiTest.ticketCannotBeReassignedToItsCurrentTechnician` |
+| Test-first evidence | Two RED-GREEN cycles: `docs/tdd/HD-37-reassignment.md`, tag `tdd/HD-37-red`; API in `docs/quality/api-tests.md` Part 9 |
+| Implementation | `Ticket.assign` with `canBeAssigned(status)` and the current-assignee check (commits bdd329a, 50b6432) |
+| Tests intentionally replaced | `git diff main --numstat -- src/test` on the branch: three test files, 104 added and 8 deleted lines |
+| Regression result | Full run with the database: 175 tests, 0 failures, 0 errors, 0 skipped (`docs/tdd/HD-37-full-output.txt`): the 168 tests before the change minus the two removed ones, plus nine new ones |
+| Still open | The known gap of simultaneous updates (S3) is unchanged |
