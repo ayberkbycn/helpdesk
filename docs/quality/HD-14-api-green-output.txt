@@ -1,0 +1,144 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< edu.cbu.team11:helpdesk >-----------------------
+[INFO] Building helpdesk 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.13:prepare-agent (prepare-agent) @ helpdesk ---
+[INFO] argLine set to -javaagent:C:\\Users\\KAAN\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.13\\org.jacoco.agent-0.8.13-runtime.jar=destfile=C:\\Users\\KAAN\\helpdesk\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ helpdesk ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 4 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ helpdesk ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 32 source files with javac [debug parameters release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ helpdesk ---
+[INFO] skip non existing resourceDirectory C:\Users\KAAN\helpdesk\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ helpdesk ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 30 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ helpdesk ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running edu.cbu.team11.helpdesk.api.TicketDashboardApiTest
+21:46:40.059 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.cbu.team11.helpdesk.api.TicketDashboardApiTest]: TicketDashboardApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:46:40.497 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.cbu.team11.helpdesk.HelpdeskApplication for test class edu.cbu.team11.helpdesk.api.TicketDashboardApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-12-28T21:46:41.589+03:00  INFO 4052 --- [helpdesk] [           main] e.c.t.h.api.TicketDashboardApiTest       : Starting TicketDashboardApiTest using Java 21.0.13.1 with PID 4052 (started by KAAN in C:\Users\KAAN\helpdesk)
+2026-12-28T21:46:41.592+03:00  INFO 4052 --- [helpdesk] [           main] e.c.t.h.api.TicketDashboardApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-28T21:46:43.567+03:00  INFO 4052 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-28T21:46:43.738+03:00  INFO 4052 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 142 ms. Found 1 JPA repository interface.
+2026-12-28T21:46:44.654+03:00  INFO 4052 --- [helpdesk] [           main] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
+2026-12-28T21:46:44.662+03:00  INFO 4052 --- [helpdesk] [           main] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-12-28T21:46:44.751+03:00  INFO 4052 --- [helpdesk] [           main] org.testcontainers.DockerClientFactory   : Testcontainers version: 1.21.4
+2026-12-28T21:46:45.179+03:00  INFO 4052 --- [helpdesk] [           main] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+2026-12-28T21:46:45.728+03:00  INFO 4052 --- [helpdesk] [           main] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+2026-12-28T21:46:45.730+03:00  INFO 4052 --- [helpdesk] [           main] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-12-28T21:46:45.756+03:00  INFO 4052 --- [helpdesk] [           main] org.testcontainers.DockerClientFactory   : Connected to docker: 
+  Server Version: 29.10.2
+  API Version: 1.57
+  Operating System: Docker Desktop
+  Total Memory: 15857 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+2026-12-28T21:46:45.854+03:00  INFO 4052 --- [helpdesk] [           main] tc.testcontainers/ryuk:0.12.0            : Creating container for image: testcontainers/ryuk:0.12.0
+2026-12-28T21:46:46.220+03:00  INFO 4052 --- [helpdesk] [           main] tc.testcontainers/ryuk:0.12.0            : Container testcontainers/ryuk:0.12.0 is starting: fd1124db361e399caf9ff83003a3624753494f50c964d7e29502f9476a7e8220
+2026-12-28T21:46:46.601+03:00  INFO 4052 --- [helpdesk] [           main] tc.testcontainers/ryuk:0.12.0            : Container testcontainers/ryuk:0.12.0 started in PT0.7464527S
+2026-12-28T21:46:46.610+03:00  INFO 4052 --- [helpdesk] [           main] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-28T21:46:46.610+03:00  INFO 4052 --- [helpdesk] [           main] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-12-28T21:46:46.611+03:00  INFO 4052 --- [helpdesk] [           main] org.testcontainers.DockerClientFactory   : ?? Docker server version should be at least 1.6.0
+2026-12-28T21:46:46.612+03:00  INFO 4052 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Creating container for image: postgres:16-alpine
+2026-12-28T21:46:46.686+03:00  INFO 4052 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Container postgres:16-alpine is starting: 753bde44cbd2bef0f7255f7a18e9c2e0f44846160ee9a9be81c8ec3578202e71
+2026-12-28T21:46:47.907+03:00  INFO 4052 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Container postgres:16-alpine started in PT1.2945773S
+2026-12-28T21:46:47.908+03:00  INFO 4052 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:50099/test?loggerLevel=OFF)
+2026-12-28T21:46:48.612+03:00  INFO 4052 --- [helpdesk] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:50099/test?loggerLevel=OFF (PostgreSQL 16.16)
+2026-12-28T21:46:48.677+03:00  INFO 4052 --- [helpdesk] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-28T21:46:48.685+03:00  INFO 4052 --- [helpdesk] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.035s)
+2026-12-28T21:46:48.708+03:00  INFO 4052 --- [helpdesk] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-28T21:46:48.782+03:00  INFO 4052 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-28T21:46:48.798+03:00  INFO 4052 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create ticket"
+2026-12-28T21:46:48.837+03:00  INFO 4052 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - add reopen count"
+2026-12-28T21:46:48.853+03:00  INFO 4052 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - add deadlines"
+2026-12-28T21:46:48.873+03:00  INFO 4052 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - add closed at"
+2026-12-28T21:46:48.889+03:00  INFO 4052 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 4 migrations to schema "public", now at version v4 (execution time 00:00.026s)
+2026-12-28T21:46:49.050+03:00  INFO 4052 --- [helpdesk] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-28T21:46:49.180+03:00  INFO 4052 --- [helpdesk] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.15.Final
+2026-12-28T21:46:49.243+03:00  INFO 4052 --- [helpdesk] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-28T21:46:49.984+03:00  INFO 4052 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-28T21:46:50.063+03:00  INFO 4052 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-28T21:46:50.118+03:00  INFO 4052 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@4119a22c
+2026-12-28T21:46:50.124+03:00  INFO 4052 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-28T21:46:50.278+03:00  INFO 4052 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.16
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-28T21:46:51.598+03:00  INFO 4052 --- [helpdesk] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-28T21:46:51.603+03:00  INFO 4052 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-28T21:46:52.940+03:00  INFO 4052 --- [helpdesk] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-28T21:46:52.941+03:00  INFO 4052 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-28T21:46:52.947+03:00  INFO 4052 --- [helpdesk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-28T21:46:52.963+03:00  INFO 4052 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 22 ms
+2026-12-28T21:46:53.062+03:00  INFO 4052 --- [helpdesk] [           main] e.c.t.h.api.TicketDashboardApiTest       : Started TicketDashboardApiTest in 12.15 seconds (process running for 14.372)
+mvn : Mockito is currently self-attaching to enable the
+ inline-mock-maker. This will no longer work in future 
+releases of the JDK. Please add Mockito as an agent to 
+your build as described in Mockito's documentation: htt
+ps://javadoc.io/doc/org.mockito/mockito-core/latest/org
+.mockito/org/mockito/Mockito.html#0.3
+At line:1 char:1
++ mvn test -Dtest=TicketDashboardApiTest 2>&1 | Out-Fil
+e -Encoding utf8 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Mockito i 
+   s curr...ockito.html#0.3:String) [], RemoteExcepti  
+  on
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: A Java agent has been loaded dynamically (C:\U
+sers\KAAN\.m2\repository\net\bytebuddy\byte-buddy-agent
+\1.17.5\byte-buddy-agent-1.17.5.jar)
+WARNING: If a serviceability tool is in use, please run
+ with -XX:+EnableDynamicAgentLoading to hide this warni
+ng
+WARNING: If a serviceability tool is not in use, please
+ run with -Djdk.instrument.traceUsage for more informat
+ion
+WARNING: Dynamic loading of agents will be disallowed b
+y default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only suppo
+rted for boot loader classes because bootstrap classpat
+h has been appended
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.39 s -- in edu.cbu.team11.helpdesk.api.TicketDashboardApiTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  21.430 s
+[INFO] Finished at: 2026-12-28T21:46:55+03:00
+[INFO] ------------------------------------------------------------------------

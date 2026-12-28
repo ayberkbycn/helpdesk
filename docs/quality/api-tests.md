@@ -292,3 +292,28 @@ HTTP with the database. One of them replaces a test that asserted the old rule.
 | Full run | see `docs/tdd/HD-37-reassignment.md` | 175 tests, 0 failures, 0 errors, 0 skipped | `docs/tdd/HD-37-full-output.txt` |
 
 No new endpoint, status code or error mapping was needed.
+
+# Part 10 – Dashboard (HD-14)
+
+- **Work item:** HD-14 – US-12 Dashboard
+- **Member:** Kaan Durusoy
+- **Date:** 2026-12-28
+
+The counting rules and the manager check were written test-first in the domain (`docs/tdd/HD-14-dashboard.md`).
+Other test classes share the database, so the first test compares the count before and after its own
+assignment.
+
+| Test (`TicketDashboardApiTest`) | What it shows | Requirement |
+| --- | --- | --- |
+| `managerSeesAnAssignmentInTheOpenTicketsOfTheTechnician` | After the manager assigns a new ticket to `tech2`, `openTicketsPerTechnician.tech2` is one higher | SR-15, US-12 criterion 1 |
+| `dashboardHasTheOverdueEscalatedAndClosedCounts` | The answer has `overdueTickets`, `escalatedTickets` and `closedInLast7Days` | SR-15, US-12 criterion 2, CHG-01 |
+| `technicianAndRequesterCannotOpenTheDashboard` | `tech1` and `requester1` get `403 FORBIDDEN` | US-12 criterion 3 |
+
+| Step | Commit | Result | Saved output |
+| --- | --- | --- | --- |
+| RED | 2fca2a8 | `TicketDashboardApiTest` alone: 3 tests, 3 failures, 0 skipped; `Status expected:<200> but was:<400>` and `expected:<403> but was:<400>`, because `dashboard` was read as a ticket ID | `HD-14-api-red-output.txt` |
+| GREEN | b175da4 | 3 tests, 0 failures, 0 skipped | `HD-14-api-green-output.txt` |
+| Full run | see `docs/tdd/HD-14-dashboard.md` | 184 tests, 0 failures, 0 errors, 0 skipped | `docs/tdd/HD-14-full-output.txt` |
+
+New in the API: `GET /api/tickets/dashboard`. No new status code or error mapping was needed; the manager check
+uses the existing `403 FORBIDDEN`.

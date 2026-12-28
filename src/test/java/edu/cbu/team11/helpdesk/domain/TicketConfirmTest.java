@@ -32,7 +32,7 @@ class TicketConfirmTest {
     void ownerConfirmsResolvedTicket() {
         Ticket ticket = resolvedTicket();
 
-        ticket.confirm(TicketFixtures.REQUESTER);
+        ticket.confirm(TicketFixtures.REQUESTER, TicketFixtures.CLOCK);
 
         assertEquals(TicketStatus.CLOSED, ticket.getStatus());
     }
@@ -41,7 +41,7 @@ class TicketConfirmTest {
     void managerClosesResolvedTicket() {
         Ticket ticket = resolvedTicket();
 
-        ticket.confirm(manager);
+        ticket.confirm(manager, TicketFixtures.CLOCK);
 
         assertEquals(TicketStatus.CLOSED, ticket.getStatus());
     }
@@ -51,7 +51,7 @@ class TicketConfirmTest {
         Ticket ticket = resolvedTicket();
         User otherRequester = new User("Other Requester", Role.REQUESTER);
 
-        assertThrows(UnauthorizedActionException.class, () -> ticket.confirm(otherRequester));
+        assertThrows(UnauthorizedActionException.class, () -> ticket.confirm(otherRequester, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.RESOLVED, ticket.getStatus());
     }
 
@@ -59,7 +59,7 @@ class TicketConfirmTest {
     void assignedTechnicianCannotConfirm() {
         Ticket ticket = resolvedTicket();
 
-        assertThrows(UnauthorizedActionException.class, () -> ticket.confirm(technician));
+        assertThrows(UnauthorizedActionException.class, () -> ticket.confirm(technician, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.RESOLVED, ticket.getStatus());
     }
 
@@ -68,7 +68,7 @@ class TicketConfirmTest {
         Ticket ticket = ticketInProgress();
 
         InvalidStatusTransitionException exception = assertThrows(InvalidStatusTransitionException.class,
-                () -> ticket.confirm(TicketFixtures.REQUESTER));
+                () -> ticket.confirm(TicketFixtures.REQUESTER, TicketFixtures.CLOCK));
 
         assertEquals("Cannot change status from IN_PROGRESS to CLOSED", exception.getMessage());
         assertEquals(TicketStatus.IN_PROGRESS, ticket.getStatus());
@@ -77,9 +77,20 @@ class TicketConfirmTest {
     @Test
     void closedTicketCannotBeConfirmedAgain() {
         Ticket ticket = resolvedTicket();
-        ticket.confirm(TicketFixtures.REQUESTER);
+        ticket.confirm(TicketFixtures.REQUESTER, TicketFixtures.CLOCK);
 
-        assertThrows(InvalidStatusTransitionException.class, () -> ticket.confirm(manager));
+        assertThrows(InvalidStatusTransitionException.class, () -> ticket.confirm(manager, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.CLOSED, ticket.getStatus());
+    }
+
+    // HD-14 / SR-15: the dashboard counts tickets closed in the last 7 days, so the closing time is stored.
+    @Test
+    void confirmRecordsTheClosingTime() {
+        Ticket ticket = resolvedTicket();
+        Clock confirmClock = TicketFixtures.clockAt("2026-12-21T10:00");
+
+        ticket.confirm(TicketFixtures.REQUESTER, confirmClock);
+
+        assertEquals(confirmClock.instant(), ticket.getClosedAt());
     }
 }

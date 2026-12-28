@@ -1,0 +1,306 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< edu.cbu.team11:helpdesk >-----------------------
+[INFO] Building helpdesk 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.13:prepare-agent (prepare-agent) @ helpdesk ---
+[INFO] argLine set to -javaagent:C:\\Users\\KAAN\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.13\\org.jacoco.agent-0.8.13-runtime.jar=destfile=C:\\Users\\KAAN\\helpdesk\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ helpdesk ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 4 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ helpdesk ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ helpdesk ---
+[INFO] skip non existing resourceDirectory C:\Users\KAAN\helpdesk\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ helpdesk ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ helpdesk ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running edu.cbu.team11.helpdesk.api.TicketDashboardApiTest
+21:45:31.674 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [edu.cbu.team11.helpdesk.api.TicketDashboardApiTest]: TicketDashboardApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+21:45:32.110 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration edu.cbu.team11.helpdesk.HelpdeskApplication for test class edu.cbu.team11.helpdesk.api.TicketDashboardApiTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-12-28T21:45:32.893+03:00  INFO 4876 --- [helpdesk] [           main] e.c.t.h.api.TicketDashboardApiTest       : Starting TicketDashboardApiTest using Java 21.0.13.1 with PID 4876 (started by KAAN in C:\Users\KAAN\helpdesk)
+2026-12-28T21:45:32.895+03:00  INFO 4876 --- [helpdesk] [           main] e.c.t.h.api.TicketDashboardApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-28T21:45:34.430+03:00  INFO 4876 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-28T21:45:34.555+03:00  INFO 4876 --- [helpdesk] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 108 ms. Found 1 JPA repository interface.
+2026-12-28T21:45:35.309+03:00  INFO 4876 --- [helpdesk] [           main] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
+2026-12-28T21:45:35.318+03:00  INFO 4876 --- [helpdesk] [           main] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-12-28T21:45:35.391+03:00  INFO 4876 --- [helpdesk] [           main] org.testcontainers.DockerClientFactory   : Testcontainers version: 1.21.4
+2026-12-28T21:45:35.833+03:00  INFO 4876 --- [helpdesk] [           main] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+2026-12-28T21:45:36.263+03:00  INFO 4876 --- [helpdesk] [           main] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+2026-12-28T21:45:36.265+03:00  INFO 4876 --- [helpdesk] [           main] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-12-28T21:45:36.285+03:00  INFO 4876 --- [helpdesk] [           main] org.testcontainers.DockerClientFactory   : Connected to docker: 
+  Server Version: 29.10.2
+  API Version: 1.57
+  Operating System: Docker Desktop
+  Total Memory: 15857 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+2026-12-28T21:45:36.367+03:00  INFO 4876 --- [helpdesk] [           main] tc.testcontainers/ryuk:0.12.0            : Creating container for image: testcontainers/ryuk:0.12.0
+2026-12-28T21:45:36.619+03:00  INFO 4876 --- [helpdesk] [           main] tc.testcontainers/ryuk:0.12.0            : Container testcontainers/ryuk:0.12.0 is starting: 84335c583b1fe336beda0e49e8ef3d35319db31f0b97e810518cdbe7fdced3f5
+2026-12-28T21:45:36.927+03:00  INFO 4876 --- [helpdesk] [           main] tc.testcontainers/ryuk:0.12.0            : Container testcontainers/ryuk:0.12.0 started in PT0.5600972S
+2026-12-28T21:45:36.935+03:00  INFO 4876 --- [helpdesk] [           main] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-12-28T21:45:36.935+03:00  INFO 4876 --- [helpdesk] [           main] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-12-28T21:45:36.937+03:00  INFO 4876 --- [helpdesk] [           main] org.testcontainers.DockerClientFactory   : ?? Docker server version should be at least 1.6.0
+2026-12-28T21:45:36.938+03:00  INFO 4876 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Creating container for image: postgres:16-alpine
+2026-12-28T21:45:37.013+03:00  INFO 4876 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Container postgres:16-alpine is starting: 988461e3deef538ffb2cf581da907b3edd87842a97996267f330a718301e1f6a
+2026-12-28T21:45:38.213+03:00  INFO 4876 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Container postgres:16-alpine started in PT1.2752876S
+2026-12-28T21:45:38.214+03:00  INFO 4876 --- [helpdesk] [           main] tc.postgres:16-alpine                    : Container is started (JDBC URL: jdbc:postgresql://localhost:51604/test?loggerLevel=OFF)
+2026-12-28T21:45:38.895+03:00  INFO 4876 --- [helpdesk] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:51604/test?loggerLevel=OFF (PostgreSQL 16.16)
+2026-12-28T21:45:38.968+03:00  INFO 4876 --- [helpdesk] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-12-28T21:45:38.974+03:00  INFO 4876 --- [helpdesk] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 4 migrations (execution time 00:00.037s)
+2026-12-28T21:45:38.999+03:00  INFO 4876 --- [helpdesk] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-12-28T21:45:39.089+03:00  INFO 4876 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-12-28T21:45:39.106+03:00  INFO 4876 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create ticket"
+2026-12-28T21:45:39.150+03:00  INFO 4876 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - add reopen count"
+2026-12-28T21:45:39.179+03:00  INFO 4876 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - add deadlines"
+2026-12-28T21:45:39.208+03:00  INFO 4876 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "4 - add closed at"
+2026-12-28T21:45:39.232+03:00  INFO 4876 --- [helpdesk] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 4 migrations to schema "public", now at version v4 (execution time 00:00.039s)
+2026-12-28T21:45:39.380+03:00  INFO 4876 --- [helpdesk] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-28T21:45:39.475+03:00  INFO 4876 --- [helpdesk] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.15.Final
+2026-12-28T21:45:39.524+03:00  INFO 4876 --- [helpdesk] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-28T21:45:40.055+03:00  INFO 4876 --- [helpdesk] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-28T21:45:40.102+03:00  INFO 4876 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-28T21:45:40.133+03:00  INFO 4876 --- [helpdesk] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3de13efc
+2026-12-28T21:45:40.137+03:00  INFO 4876 --- [helpdesk] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-28T21:45:40.246+03:00  INFO 4876 --- [helpdesk] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 16.16
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-28T21:45:42.076+03:00  INFO 4876 --- [helpdesk] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-28T21:45:42.079+03:00  INFO 4876 --- [helpdesk] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-28T21:45:43.837+03:00  INFO 4876 --- [helpdesk] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-28T21:45:43.838+03:00  INFO 4876 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-28T21:45:43.848+03:00  INFO 4876 --- [helpdesk] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-28T21:45:43.868+03:00  INFO 4876 --- [helpdesk] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 30 ms
+2026-12-28T21:45:43.983+03:00  INFO 4876 --- [helpdesk] [           main] e.c.t.h.api.TicketDashboardApiTest       : Started TicketDashboardApiTest in 11.591 seconds (process running for 13.873)
+mvn : Mockito is currently self-attaching to enable the
+ inline-mock-maker. This will no longer work in future 
+releases of the JDK. Please add Mockito as an agent to 
+your build as described in Mockito's documentation: htt
+ps://javadoc.io/doc/org.mockito/mockito-core/latest/org
+.mockito/org/mockito/Mockito.html#0.3
+At line:1 char:1
++ mvn test -Dtest=TicketDashboardApiTest 2>&1 | Out-Fil
+e -Encoding utf8 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Mockito i 
+   s curr...ockito.html#0.3:String) [], RemoteExcepti  
+  on
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+OpenJDK 64-Bit Server VM warning: Sharing is only suppo
+rted for boot loader classes because bootstrap classpat
+h has been appended
+WARNING: A Java agent has been loaded dynamically (C:\U
+sers\KAAN\.m2\repository\net\bytebuddy\byte-buddy-agent
+\1.17.5\byte-buddy-agent-1.17.5.jar)
+WARNING: If a serviceability tool is in use, please run
+ with -XX:+EnableDynamicAgentLoading to hide this warni
+ng
+WARNING: If a serviceability tool is not in use, please
+ run with -Djdk.instrument.traceUsage for more informat
+ion
+WARNING: Dynamic loading of agents will be disallowed b
+y default in a future release
+2026-12-28T21:45:44.675+03:00  WARN 4876 --- [helpdesk] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: "dashboard"]
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/tickets/dashboard
+       Parameters = {}
+          Headers = [X-User:"manager1"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = edu.cbu.team11.helpdesk.api.TicketController
+           Method = edu.cbu.team11.helpdesk.api.TicketController#get(String, Long)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.method.annotation.MethodArgumentTypeMismatchException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 400
+    Error message = null
+          Headers = []
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+2026-12-28T21:45:44.734+03:00  WARN 4876 --- [helpdesk] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: "dashboard"]
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/tickets/dashboard
+       Parameters = {}
+          Headers = [X-User:"manager1"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = edu.cbu.team11.helpdesk.api.TicketController
+           Method = edu.cbu.team11.helpdesk.api.TicketController#get(String, Long)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.method.annotation.MethodArgumentTypeMismatchException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 400
+    Error message = null
+          Headers = []
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+2026-12-28T21:45:44.749+03:00  WARN 4876 --- [helpdesk] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'java.lang.Long'; For input string: "dashboard"]
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /api/tickets/dashboard
+       Parameters = {}
+          Headers = [X-User:"tech1"]
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = edu.cbu.team11.helpdesk.api.TicketController
+           Method = edu.cbu.team11.helpdesk.api.TicketController#get(String, Long)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.method.annotation.MethodArgumentTypeMismatchException
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 400
+    Error message = null
+          Headers = []
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 3, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 13.49 s <<< FAILURE! -- in edu.cbu.team11.helpdesk.api.TicketDashboardApiTest
+[ERROR] edu.cbu.team11.helpdesk.api.TicketDashboardApiTest.dashboardHasTheOverdueEscalatedAndClosedCounts -- Time elapsed: 0.641 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<400>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:640)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at edu.cbu.team11.helpdesk.api.TicketDashboardApiTest.dashboardHasTheOverdueEscalatedAndClosedCounts(TicketDashboardApiTest.java:72)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] edu.cbu.team11.helpdesk.api.TicketDashboardApiTest.managerSeesAnAssignmentInTheOpenTicketsOfTheTechnician -- Time elapsed: 0.015 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<200> but was:<400>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:640)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at edu.cbu.team11.helpdesk.api.TicketDashboardApiTest.openTicketsOf(TicketDashboardApiTest.java:50)
+	at edu.cbu.team11.helpdesk.api.TicketDashboardApiTest.managerSeesAnAssignmentInTheOpenTicketsOfTheTechnician(TicketDashboardApiTest.java:59)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] edu.cbu.team11.helpdesk.api.TicketDashboardApiTest.technicianAndRequesterCannotOpenTheDashboard -- Time elapsed: 0.009 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<400>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:61)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:128)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:640)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at edu.cbu.team11.helpdesk.api.TicketDashboardApiTest.technicianAndRequesterCannotOpenTheDashboard(TicketDashboardApiTest.java:82)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   TicketDashboardApiTest.dashboardHasTheOverdueEscalatedAndClosedCounts:72 Status expected:<200> but was:<400>
+[ERROR]   TicketDashboardApiTest.managerSeesAnAssignmentInTheOpenTicketsOfTheTechnician:59->openTicketsOf:50 Status expected:<200> but was:<400>
+[ERROR]   TicketDashboardApiTest.technicianAndRequesterCannotOpenTheDashboard:82 Status expected:<403> but was:<400>
+[INFO] 
+[ERROR] Tests run: 3, Failures: 3, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  18.310 s
+[INFO] Finished at: 2026-12-28T21:45:45+03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.3:test (default-test) on project helpdesk: There are test failures.
+[ERROR] 
+[ERROR] See C:\Users\KAAN\helpdesk\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

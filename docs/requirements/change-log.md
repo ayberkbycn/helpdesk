@@ -95,7 +95,7 @@ Implemented on 2026-12-27 in the pull request of branch `HD-36-escalation` (work
 | Implementation | `Priority.escalationDelay()`, `Ticket.isEscalated(clock)` and the field `escalated` in `TicketResponse` (commits 56f68d3, 6597f01, a0da0ec, 19b0c6a) |
 | Tests intentionally replaced | None. `git diff main --numstat -- src/test` on the branch shows three test files with 177 added and 0 deleted lines |
 | Regression result | Full run with the database: 157 tests, 0 failures, 0 errors, 0 skipped (`docs/tdd/HD-36-green-output.txt`): the 140 tests that existed before the change and 17 new ones |
-| Still open | The number of escalated tickets on the dashboard (changed SR-15) belongs to HD-14 |
+| Still open | None. The number of escalated tickets on the dashboard (changed SR-15) was added with HD-14 on 2026-12-28 (`Dashboard.escalatedTickets`, `docs/tdd/HD-14-dashboard.md`) |
 
 ## CHG-02 Manager can reassign an open ticket
 
