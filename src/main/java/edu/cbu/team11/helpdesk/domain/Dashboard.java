@@ -22,6 +22,9 @@ public record Dashboard(Map<String, Long> openTicketsPerTechnician, long overdue
 
     /** US-12 criterion 3: only the manager can open the dashboard. */
     public static Dashboard of(User viewer, List<Ticket> tickets, Clock clock) {
+        if (viewer == null || viewer.role() != Role.MANAGER) {
+            throw new UnauthorizedActionException();
+        }
         return of(tickets, clock);
     }
 
