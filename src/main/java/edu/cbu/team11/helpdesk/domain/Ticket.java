@@ -248,6 +248,7 @@ public class Ticket {
             throw new UnauthorizedActionException();
         }
         this.status = TicketStatus.CLOSED;
+        this.closedAt = clock.instant();
     }
 
     public void reopen(User actor) {
@@ -267,7 +268,7 @@ public class Ticket {
 
     // HD-14: when the ticket was closed; empty for tickets closed before V4 (no backfill).
     public Instant getClosedAt() {
-        return null;
+        return closedAt;
     }
 
     public int getReopenCount() {
