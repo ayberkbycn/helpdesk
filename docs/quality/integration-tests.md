@@ -25,8 +25,10 @@ fails the build.
 1. Start Docker Desktop (Windows/Mac) or the Docker service (Linux).
 2. Run `mvn test` (or `mvn verify` for the coverage report).
 
-Without Docker the two Spring tests are **skipped** (`@Testcontainers(disabledWithoutDocker = true)`); the domain
-tests still run. CI (GitHub Actions, `ubuntu-latest`) has Docker, so all tests always run there.
+Until 2026-12-28 the database tests were **skipped** without Docker (`@Testcontainers(disabledWithoutDocker = true)`)
+and the build still reported success. Since process improvement 2 (HD-38, `docs/process/flow-metrics.md`) they use
+`@Testcontainers`: without Docker they fail with an error and the build fails, so a local run cannot pass by
+skipping them. CI (GitHub Actions, `ubuntu-latest`) has Docker, so all tests always run there.
 
 Testcontainers is pinned to 1.21.4 in `pom.xml`, because Docker Engine 29 rejects the older client API that
 earlier 1.x versions use.

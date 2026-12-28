@@ -19,7 +19,7 @@ All data is synthetic.
 
 - Java 21 (Temurin recommended)
 - Maven 3.9+
-- Docker Desktop or Docker Engine (integration tests start PostgreSQL in Docker; without Docker they are skipped locally, CI always runs them)
+- Docker Desktop or Docker Engine (integration tests start PostgreSQL in Docker; since process improvement 2 of 2026-12-28 a test run without Docker fails instead of skipping them)
 - On Windows, Docker Desktop normally runs on WSL 2. If the installer or Docker Desktop reports that WSL or the "Virtual Machine Platform" feature is missing, run `wsl --install` in an administrator PowerShell and restart the computer.
 
 ## Build and test
