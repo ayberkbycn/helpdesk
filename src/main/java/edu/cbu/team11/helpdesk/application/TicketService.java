@@ -33,6 +33,12 @@ public class TicketService {
         this.clock = clock;
     }
 
+    // US-10 / SR-13 (HD-15): called by AutoCloseJob; the rule is in Ticket.autoClose. Returns how many were closed.
+    @Transactional
+    public int autoCloseResolvedTickets() {
+        return 0;
+    }
+
     // US-12 / SR-15 (HD-14): the counts are calculated by Dashboard; only the manager may see them.
     @Transactional(readOnly = true)
     public Dashboard dashboard(String userName) {
