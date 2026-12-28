@@ -271,3 +271,24 @@ application (Part 7).
 
 New in the API: every ticket in a response has `escalated`, calculated by `Ticket.isEscalated` at the time of the
 request and not stored. No new endpoint, status code or error mapping was needed.
+
+# Part 9 – Reassignment (HD-37, change CHG-02)
+
+- **Work item:** HD-37 – CHG-02 Manager can reassign an open ticket
+- **Member:** Kaan Durusoy
+- **Date:** 2026-12-28
+
+The rule was written test-first in the domain (`docs/tdd/HD-37-reassignment.md`). The tests below show it over
+HTTP with the database. One of them replaces a test that asserted the old rule.
+
+| Test (`TicketWorkflowApiTest`) | What it shows | Requirement |
+| --- | --- | --- |
+| `managerReassignsAssignedTicketToAnotherTechnician` (replaces `assignedTicketCannotBeAssignedAgain`, which expected `409 INVALID_STATUS_TRANSITION`) | Ticket assigned to `tech1`, then to `tech2`: `200`, status `ASSIGNED`, assignee `tech2` | SR-05, US-05 criterion 4 |
+| `ticketCannotBeReassignedToItsCurrentTechnician` | Ticket assigned to `tech1`, then to `tech1` again: `400 INVALID_ASSIGNEE` | SR-05, US-05 criterion 5 |
+
+| Step | Commit | Result | Saved output |
+| --- | --- | --- | --- |
+| API tests | 6c4cf9c | `TicketWorkflowApiTest` alone: 15 tests, 0 failures, 0 skipped. No RED: the endpoint already calls `Ticket.assign`, which was changed test-first in the domain | `HD-37-api-output.txt` |
+| Full run | see `docs/tdd/HD-37-reassignment.md` | 175 tests, 0 failures, 0 errors, 0 skipped | `docs/tdd/HD-37-full-output.txt` |
+
+No new endpoint, status code or error mapping was needed.

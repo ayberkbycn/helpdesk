@@ -129,14 +129,26 @@ class TicketWorkflowApiTest {
                 .andExpect(jsonPath("$.error").value("INVALID_ASSIGNEE"));
     }
 
+    // CHG-02 replaces assignedTicketCannotBeAssignedAgain: the manager can reassign an open ticket.
     @Test
-    void assignedTicketCannotBeAssignedAgain() throws Exception {
+    void managerReassignsAssignedTicketToAnotherTechnician() throws Exception {
         String ticket = createTicket();
         assign(ticket, "manager1", "tech1");
 
         assign(ticket, "manager1", "tech2")
-                .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.error").value("INVALID_STATUS_TRANSITION"));
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("ASSIGNED"))
+                .andExpect(jsonPath("$.assignee").value("tech2"));
+    }
+
+    @Test
+    void ticketCannotBeReassignedToItsCurrentTechnician() throws Exception {
+        String ticket = createTicket();
+        assign(ticket, "manager1", "tech1");
+
+        assign(ticket, "manager1", "tech1")
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").value("INVALID_ASSIGNEE"));
     }
 
     @Test

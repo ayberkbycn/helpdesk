@@ -187,14 +187,23 @@ public class Ticket {
 
     public void assign(User technician, User actor) {
         requireManager(actor);
-        if (status != TicketStatus.NEW) {
+        if (!canBeAssigned(status)) {
             throw new InvalidStatusTransitionException(status, TicketStatus.ASSIGNED);
         }
-        if (technician == null || technician.role() != Role.TECHNICIAN || !technician.active()) {
+        if (technician == null || technician.role() != Role.TECHNICIAN || !technician.active()
+                || technician.equals(assignee)) {
             throw new InvalidAssigneeException();
         }
         this.assignee = technician;
         this.status = TicketStatus.ASSIGNED;
+    }
+
+    // CHG-02: a New ticket is assigned; an Assigned, In Progress or Reopened ticket can be reassigned.
+    private static boolean canBeAssigned(TicketStatus status) {
+        return status == TicketStatus.NEW
+                || status == TicketStatus.ASSIGNED
+                || status == TicketStatus.IN_PROGRESS
+                || status == TicketStatus.REOPENED;
     }
 
     public void startWork(User actor) {
