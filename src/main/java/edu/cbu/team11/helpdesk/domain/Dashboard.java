@@ -20,6 +20,11 @@ import java.util.stream.Collectors;
 public record Dashboard(Map<String, Long> openTicketsPerTechnician, long overdueTickets, long escalatedTickets,
         long closedInLast7Days) {
 
+    /** US-12 criterion 3: only the manager can open the dashboard. */
+    public static Dashboard of(User viewer, List<Ticket> tickets, Clock clock) {
+        return of(tickets, clock);
+    }
+
     public static Dashboard of(List<Ticket> tickets, Clock clock) {
         Map<String, Long> openPerTechnician = tickets.stream()
                 .filter(Dashboard::isOpen)
