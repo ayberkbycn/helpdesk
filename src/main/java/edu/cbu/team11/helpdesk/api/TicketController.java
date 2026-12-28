@@ -46,6 +46,13 @@ public class TicketController {
         return service.list(userName).stream().map(ticket -> TicketResponse.from(ticket, clock)).toList();
     }
 
+    // Declared before /{id}; Spring prefers the literal path, so "dashboard" is never read as an ID.
+    @GetMapping("/dashboard")
+    public DashboardResponse dashboard(
+            @RequestHeader(value = USER_HEADER, required = false) String userName) {
+        return DashboardResponse.from(service.dashboard(userName));
+    }
+
     @GetMapping("/{id}")
     public TicketResponse get(
             @RequestHeader(value = USER_HEADER, required = false) String userName,

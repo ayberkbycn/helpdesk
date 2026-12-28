@@ -1,6 +1,7 @@
 package edu.cbu.team11.helpdesk.application;
 
 import edu.cbu.team11.helpdesk.domain.Category;
+import edu.cbu.team11.helpdesk.domain.Dashboard;
 import edu.cbu.team11.helpdesk.domain.InvalidAssigneeException;
 import edu.cbu.team11.helpdesk.domain.MissingFieldsException;
 import edu.cbu.team11.helpdesk.domain.Priority;
@@ -30,6 +31,13 @@ public class TicketService {
         this.repository = repository;
         this.users = users;
         this.clock = clock;
+    }
+
+    // US-12 / SR-15 (HD-14): the counts are calculated by Dashboard; only the manager may see them.
+    @Transactional(readOnly = true)
+    public Dashboard dashboard(String userName) {
+        User viewer = users.require(userName);
+        return Dashboard.of(viewer, repository.findAllByOrderByIdAsc(), clock);
     }
 
     @Transactional
