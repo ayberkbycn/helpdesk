@@ -6,7 +6,8 @@
 - **Work item:** HD-39
 - **Member:** Onur Fidan
 - **Date:** 2026-12-29; the measurement started at 14:09:06 (+03:00), directly after the data was created
-- **Result:** met. The highest 95th percentile was 0.084 s
+- **Result:** met. The highest 95th percentile was 0.084 s on 29 December and 0.087 s in the repetition on the
+  release candidate (30 December, see below)
 
 ## Environment
 
@@ -59,7 +60,33 @@ the 95th percentile.
 - Overdue and escalated are calculated for every ticket on each dashboard request, but with the real clock no
   seeded ticket was overdue during the run; the counts themselves are not what is measured here.
 - The list has no paging. With many more than 1,000 tickets the response would grow in proportion.
-- The measurement was taken before HD-17 (history). It has to be repeated on the release revision.
+- The first measurement was taken before HD-17 (history). It was repeated on the code with the history; see the
+  next section.
+
+## Repetition on the release candidate (2026-12-30)
+
+HD-17 added the status history: a table of its own and one more row for every status change. The measurement was
+therefore repeated on `main` at 6c7e333, the revision with all 14 stories (201 tests pass,
+`docs/quality/HD-39-verify-output.txt`). It was taken on branch `HD-39-requirements-closure` before anything was
+changed there. Same laptop, same Docker settings (8 CPUs, 7.65 GiB), same script and same method. The database
+was emptied and filled again: 1,000 tickets in 66 seconds, in the same mix of statuses. The measurement started
+at 00:09:12 (+03:00).
+
+Saved output: `docs/quality/HD-39-nfr01-release-output.txt`.
+
+| Scenario | Samples | Not 200 | Median | 95th percentile | Maximum | 95th percentile on 29 December |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ticket list, all 10 users | 300 | 0 | 0.040 s | 0.076 s | 0.417 s | 0.078 s |
+| – manager and technicians (all 1,000 tickets) | 150 | 0 | 0.049 s | 0.087 s | 0.417 s | 0.084 s |
+| – requesters (own tickets) | 150 | 0 | 0.032 s | 0.064 s | 0.082 s | 0.066 s |
+| Dashboard, 10 manager sessions | 300 | 0 | 0.026 s | 0.051 s | 0.094 s | 0.045 s |
+
+NFR-01 is met on this revision as well: the highest 95th percentile is 0.087 s against a limit of 2 s. The
+differences from the first run are a few milliseconds in both directions; one run per revision cannot separate
+them from noise. One list request took 0.417 s, the maximum of the run; the output does not show the cause.
+
+The list and the dashboard do not return the history. It is read only by `GET /api/tickets/{id}/history`, which
+is not part of NFR-01 and was not measured.
 
 ## How to repeat
 

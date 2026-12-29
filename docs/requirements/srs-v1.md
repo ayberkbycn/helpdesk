@@ -1,6 +1,6 @@
 # Software Requirements Specification (SRS) – IT Help Desk and Service Request Workflow
 
-- **Version:** 0.5, 2026-12-28 (first baseline candidate 0.1 of 2026-12-16; see section 13)
+- **Version:** 0.6, 2026-12-30 (first baseline candidate 0.1 of 2026-12-16; see section 13)
 - **Team:** Team 11 – Onur Fidan, Ayberk Bayçın, Kaan Durusoy
 - **Work item:** HD-19
 - **Status:** Draft. Written with AI assistance (Claude), see `docs/process/ai-usage-log.md`.
@@ -154,6 +154,7 @@ These are not product features.
 | 6 | Resolved | Reopened | Owner | Reopen count < 2 | Rejected, stays Resolved |
 | 7 | Reopened | In Progress | Assigned technician (assumption A4) | – | Rejected |
 | 8 | Reopened | Closed | Manager | – | Rejected, stays Reopened |
+| 9 | Assigned, In Progress or Reopened | Assigned | Manager | Assignee is an active technician other than the current assignee (reassignment, CHG-02) | Rejected, ticket unchanged |
 | – | Any other pair, or any change from Closed or Cancelled | – | – | – | Rejected, ticket unchanged |
 
 ## 8 Scenarios
@@ -167,7 +168,7 @@ These are not product features.
 ### S2 Reopen limit reached
 - **Initial state:** A Resolved ticket that has already been reopened twice.
 - **Normal flow:** The owner tries to reopen it again.
-- **Exceptions:** The request is rejected with an error naming the current and requested status; the status stays Resolved and the reopen count stays 2. The requester is told to open a new ticket (C3). A requester other than the owner who tries to reopen is also rejected.
+- **Exceptions:** The request is rejected with the error REOPEN_LIMIT_REACHED; the status stays Resolved and the reopen count stays 2. The requester is told to open a new ticket (C3). A requester other than the owner who tries to reopen is also rejected.
 - **Final state:** Resolved, reopen count 2, unchanged. After 7 days without action it closes automatically (SR-13).
 
 ### S3 Two managers assign the same ticket at the same time
@@ -207,24 +208,43 @@ The models are kept in `docs/models/` (PlantUML) and are produced under work ite
 class diagram of the core domain, two sequence diagrams (one with a failure path), and the Ticket state diagram.
 They must stay consistent with DT-1 and with the requirements above.
 
-## 12 Traceability (summary)
+## 12 Traceability
 
-| User requirement | System requirements | Backlog story | Jira |
-| --- | --- | --- | --- |
-| UR-01 | SR-03 | US-01 | HD-4, HD-21, HD-30 |
-| UR-02 | SR-14 | US-02 | HD-13 |
-| UR-03 | SR-04, SR-05 | US-04, US-05 | HD-6, HD-7, HD-31 |
-| UR-04 | SR-06, SR-07 | US-06, US-07 | HD-8, HD-9, HD-31 |
-| UR-05 | SR-08, SR-09, SR-10 | US-08, US-09, US-03 | HD-10, HD-11, HD-16 |
-| UR-06 | SR-12, SR-15 | US-11, US-12 | HD-12, HD-14 |
-| (all) | SR-01, SR-02 | US-13 | HD-5, HD-18 |
-| UR-06 | SR-11 | US-11 | HD-12 |
-| UR-06 | SR-17 | US-11 (criteria 6–8, CHG-01) | HD-36 |
-| UR-03 | SR-05 (reassignment, CHG-02) | US-05 (criteria 4–6) | HD-37 |
-| UR-05 | SR-13 | US-10 | HD-15 |
-| (all) | SR-16 | US-14 | HD-17 |
+One row per requirement: the user requirement and the story it comes from, the work items that built it and the
+automated tests that check it. The test classes are under `src/test/java/edu/cbu/team11/helpdesk/`: package
+`domain` holds the unit tests of the rules (no database); `api`, `application`, `persistence` and `acceptance`
+run with PostgreSQL in Testcontainers. All 32 test classes of the run of 2026-12-30 (201 tests,
+`docs/quality/HD-39-verify-output.txt`) appear in at least one row.
 
-The full traceability matrix (requirement → story → test) is a separate document (T24).
+| Requirement | User requirement | Backlog story | Jira | Automated tests |
+| --- | --- | --- | --- | --- |
+| SR-01, SR-02 | (all) | US-13 | HD-5, HD-18 | `TicketStatusTransitionTest`; `TicketAcceptanceTest.onlyTheManagerClosesAReopenedTicket` |
+| SR-03 | UR-01 | US-01 | HD-4, HD-21, HD-30 | `TicketCreationTest`; `TicketApiTest`; `TicketAcceptanceTest.ticketGoesFromReportToClosed` |
+| SR-04 | UR-03 | US-04 | HD-6, HD-12, HD-31 | `TicketPriorityTest`, `TicketDeadlineTest`, `PriorityTest`; `TicketWorkflowApiTest`, `TicketDeadlineApiTest` |
+| SR-05 | UR-03 | US-05 (criteria 4–6: CHG-02) | HD-7, HD-31, HD-37 | `TicketAssignmentTest`; `TicketWorkflowApiTest` |
+| SR-06 | UR-04 | US-06 | HD-8, HD-31 | `TicketStartWorkTest`; `TicketWorkflowApiTest` |
+| SR-07 | UR-04 | US-07 | HD-9, HD-31 | `TicketResolveTest`; `TicketWorkflowApiTest` |
+| SR-08 | UR-05 | US-08 | HD-10 | `TicketConfirmTest`; `TicketConfirmApiTest` |
+| SR-09 | UR-05 | US-09 | HD-11 | `TicketReopenTest`; `TicketReopenApiTest`; `TicketAcceptanceTest.reopenLimitIsReachedAndTheManagerClosesTheTicket` |
+| SR-10 | UR-05 | US-03 | HD-16 | `TicketCancelTest`; `TicketCancelApiTest` |
+| SR-11 | UR-06 | US-11 | HD-12 | `WorkingHoursTest`, `PriorityTest`; the controlled clock of `TicketDeadlineApiTest` |
+| SR-12 | UR-06 | US-11 | HD-12 | `TicketOverdueTest`; `TicketDeadlineApiTest` |
+| SR-13 | UR-05 | US-10 | HD-15 | `TicketAutoCloseTest`; `AutoCloseJobTest` |
+| SR-14 | UR-02 | US-02 (dashboard access: US-12) | HD-13, HD-14 | `TicketVisibilityTest`, `DashboardTest`; `TicketVisibilityApiTest`, `TicketDashboardApiTest`, `TicketHistoryApiTest` |
+| SR-15 | UR-06 | US-12 | HD-14 | `DashboardTest`; `TicketDashboardApiTest` |
+| SR-16 | (all) | US-14 | HD-17 | `TicketHistoryTest`; `TicketHistoryApiTest`; `TicketPersistenceTest.statusHistoryIsReadBackInOrder` |
+| SR-17 | UR-06 | US-11 (criteria 6–8: CHG-01) | HD-36 | `TicketEscalationTest`, `PriorityTest`; `TicketDeadlineApiTest` |
+| SR-04 to SR-10 and SR-14, when no acting user is given | (all) | – | HD-22 | `TicketMissingArgumentTest` |
+| Storage of tickets (SR-03, SR-04, SR-05, SR-16) and scenario S3 | (all) | – | HD-27 | `TicketPersistenceTest` |
+| NFR-01 | – | – | HD-39 | Not a test in the build: `scripts/nfr01-load-test.sh`, record `docs/quality/nfr-01-response-time.md` |
+| NFR-02 | UR-02 | US-02 | HD-13 | `TicketVisibilityTest`, `TicketVisibilityApiTest`, `TicketHistoryApiTest`, and the "other requester" tests of `TicketCancelTest`, `TicketConfirmTest` and `TicketReopenTest` |
+| NFR-03 | – | – | – | **Not verified.** No usability test was held; the product has no user interface (API only) |
+| NFR-04 | – | – | – | `HealthEndpointSmokeTest` |
+| DR-01 | – | – | – | Pull request history and the branch protection of `main` |
+| DR-02 | – | – | HD-34, HD-39 | TDD records in `docs/tdd/`; coverage in `docs/quality/coverage-and-fault-injection.md` |
+
+Requirement changes after the first baseline are traced in `change-log.md`, with the tests that each change
+replaced: CHG-01 (SR-17, SR-15) and CHG-02 (SR-05).
 
 ## 13 Change history
 
@@ -235,3 +255,4 @@ The full traceability matrix (requirement → story → test) is a separate docu
 | 0.3 | 2026-12-27 | Open questions A9 (overdue of a Reopened ticket) and A10 (deadlines after a priority change) added from HD-12 | Onur Fidan |
 | 0.4 | 2026-12-27 | Change CHG-01 (priority-based escalation): SR-17 added, SR-15 changed, glossary, FS-2, A11 and traceability updated; details in `change-log.md` | Onur Fidan |
 | 0.5 | 2026-12-28 | Change CHG-02 (reassignment of an open ticket): SR-05, S3 and A8 changed, A12 added, traceability updated; details in `change-log.md` | Kaan Durusoy |
+| 0.6 | 2026-12-30 | Brought in line with the code before the release (HD-39); no requirement changed. DT-1 row 9 added for the reassignment that SR-05 allows since CHG-02 (missed in 0.5); S2 names the reopen-limit error; section 12 rewritten as one matrix from requirement to story, work item and test, with rows for the NFR and DR requirements | Onur Fidan |

@@ -1,35 +1,43 @@
 @startuml sequence-assign
-' HD-20 – Sequence 1: manager sets priority and assigns a ticket (normal path)
-' Requirements: SR-04, SR-05, SR-11, SR-16
+' Sequence 1: the manager sets the priority and assigns a ticket (normal path)
+' Requirements: SR-04, SR-05, SR-11, SR-16. HD-20; brought in line with the code in HD-39.
 actor Manager
 participant "TicketController" as C
 participant "TicketService" as S
+participant "UserDirectory" as U
 participant "TicketRepository" as R
 participant "Ticket" as T
-participant "DeadlineCalculator" as D
+participant "WorkingHours" as W
 participant "Clock" as K
 
-Manager -> C : PUT /tickets/{id}/priority (HIGH)
-C -> S : setPriority(id, HIGH, manager)
+Manager -> C : PUT /api/tickets/{id}/priority\nX-User: manager1, priority HIGH
+C -> S : setPriority("manager1", id, "HIGH")
+S -> U : require("manager1")
+U --> S : manager
 S -> R : findById(id)
 R --> S : ticket (NEW)
-S -> T : setPriority(HIGH, manager)
-T -> K : now()
+S -> T : setPriority(HIGH, manager, clock)
+T -> T : actor is the manager
+T -> K : instant()
 K --> T : Fri 17:00
-T -> D : responseDeadline(Fri 17:00, HIGH)
-D --> T : Mon 09:00
-T -> D : resolutionDeadline(Fri 17:00, HIGH)
-D --> T : Mon 17:00
+T -> W : add(Fri 17:00, 1 working hour)
+W --> T : Mon 09:00 (response deadline)
+T -> W : add(Fri 17:00, 9 working hours)
+W --> T : Mon 17:00 (resolution deadline)
 S -> R : save(ticket)
-C --> Manager : 200 OK (deadlines)
+S --> C : ticket
+C --> Manager : 200 OK (priority and both deadlines)
 
-Manager -> C : POST /tickets/{id}/assign (technician)
-C -> S : assign(id, technicianId, manager)
-S -> R : findById(id), findUser(technicianId)
-R --> S : ticket (NEW), technician (active)
-S -> T : assign(technician, manager)
-T -> T : check DT-1 row 1\n(manager, NEW -> ASSIGNED, active)
-T -> T : status = ASSIGNED\nadd StatusChange
+Manager -> C : POST /api/tickets/{id}/assign\nX-User: manager1, technician tech1
+C -> S : assign("manager1", id, "tech1")
+S -> U : require("manager1"), find("tech1")
+U --> S : manager, technician (active)
+S -> R : findById(id)
+R --> S : ticket (NEW)
+S -> T : assign(technician, manager, clock)
+T -> T : actor is the manager\nNEW may be assigned (DT-1 row 1)\ntechnician is active
+T -> T : assignee = technician\nstatus = ASSIGNED\nadd StatusChange(NEW, ASSIGNED, manager1, now)
 S -> R : save(ticket)
-C --> Manager : 200 OK (ASSIGNED)
+S --> C : ticket
+C --> Manager : 200 OK (ASSIGNED, assignee tech1)
 @enduml

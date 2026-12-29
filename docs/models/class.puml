@@ -1,5 +1,5 @@
 @startuml class
-' HD-20 – Core domain class diagram (SRS v0.2)
+' Core domain class diagram (package domain). HD-20; brought in line with the code in HD-39 (SRS 0.6).
 hide empty members
 
 enum Role {
@@ -22,6 +22,10 @@ enum Priority {
   HIGH
   MEDIUM
   LOW
+  --
+  responseTime() : Duration
+  resolutionTime() : Duration
+  escalationDelay() : Duration
 }
 
 enum Category {
@@ -32,15 +36,15 @@ enum Category {
   CLASSROOM_EQUIPMENT
 }
 
-class User {
-  id
-  name
+class User <<record>> {
+  name : String
   role : Role
   active : boolean
 }
 
 class Ticket {
   id
+  version
   title
   description
   location
@@ -48,49 +52,84 @@ class Ticket {
   status : TicketStatus
   priority : Priority [0..1]
   createdAt
-  prioritySetAt [0..1]
-  resolvedAt [0..1]
+  responseDeadline [0..1]
+  resolutionDeadline [0..1]
   resolutionNote [0..1]
+  resolvedAt [0..1]
+  closedAt [0..1]
   reopenCount : int
   --
-  changeStatus(target, actor)
-  setPriority(priority, actor)
-  assign(technician, actor)
-  isOverdue(now) : boolean
+  {static} create(requester, title, category, description, location, clock) : Ticket
+  setPriority(priority, actor, clock)
+  assign(technician, actor, clock)
+  startWork(actor, clock)
+  resolve(note, actor, clock)
+  confirm(actor, clock)
+  reopen(actor, clock)
+  cancel(actor, clock)
+  autoClose(clock) : boolean
+  changeStatus(target, clock)
+  isOverdue(clock) : boolean
+  isEscalated(clock) : boolean
+  requireVisibleTo(viewer)
+  getHistory() : List<StatusChange>
 }
 
-class StatusChange {
-  oldStatus : TicketStatus
-  newStatus : TicketStatus
+class StatusChange <<record>> {
+  fromStatus : TicketStatus [0..1]
+  toStatus : TicketStatus
+  changedBy : String
   changedAt
 }
 
-class DeadlineCalculator {
-  responseDeadline(prioritySetAt, priority)
-  resolutionDeadline(prioritySetAt, priority)
-}
-
-class WorkingCalendar {
+class WorkingHours <<utility>> {
   Mon–Fri 08:30–17:30
   Europe/Istanbul
-  addWorkingTime(start, duration)
+  --
+  {static} add(from, workingTime) : Instant
 }
 
-class InvalidStatusTransitionException
+class Dashboard <<record>> {
+  openTicketsPerTechnician : Map<String, Long>
+  overdueTickets : long
+  escalatedTickets : long
+  closedInLast7Days : long
+  --
+  {static} of(viewer, tickets, clock) : Dashboard
+}
+
 class "java.time.Clock" as Clock
+
+class InvalidStatusTransitionException
+class UnauthorizedActionException
+class InvalidAssigneeException
+class MissingFieldsException
+class ReopenLimitReachedException
 
 Ticket "0..*" --> "1" User : owner (requester) >
 Ticket "0..*" --> "0..1" User : assignee (technician) >
-Ticket "1" *-- "0..*" StatusChange : history >
-StatusChange "0..*" --> "1" User : changedBy >
-Ticket ..> DeadlineCalculator : uses
-DeadlineCalculator --> WorkingCalendar
-DeadlineCalculator ..> Clock : reads time
+Ticket "1" *-- "0..*" StatusChange : history (in time order) >
+Ticket ..> Priority : allowed times
+Ticket ..> WorkingHours : adds working time
+Ticket ..> Clock : reads the time
+Dashboard ..> Ticket : counts
+Dashboard ..> Clock : reads the time
 Ticket ..> InvalidStatusTransitionException : throws
+Ticket ..> UnauthorizedActionException : throws
+Ticket ..> InvalidAssigneeException : throws
+Ticket ..> MissingFieldsException : throws
+Ticket ..> ReopenLimitReachedException : throws
 
 note bottom of Ticket
   Allowed transitions and actors: SRS DT-1.
   Closed and Cancelled are final (SR-02).
   reopenCount <= 2 (SR-09).
+  The clock is passed in by the caller (SR-11).
+end note
+
+note bottom of StatusChange
+  changedBy is the name of the user,
+  or "system" for the automatic close (SR-13).
+  fromStatus is empty for the creation.
 end note
 @enduml
