@@ -107,6 +107,7 @@ public class Ticket {
         ticket.location = location;
         ticket.owner = requester;
         ticket.createdAt = clock.instant();
+        ticket.history.add(new StatusChange(null, TicketStatus.NEW, nameOf(requester), ticket.createdAt));
         return ticket;
     }
 
@@ -210,7 +211,7 @@ public class Ticket {
             throw new InvalidAssigneeException();
         }
         this.assignee = technician;
-        this.status = TicketStatus.ASSIGNED;
+        changeTo(TicketStatus.ASSIGNED, actor.name(), clock);
     }
 
     // CHG-02: a New ticket is assigned; an Assigned, In Progress or Reopened ticket can be reassigned.
@@ -304,7 +305,17 @@ public class Ticket {
 
     /** HD-17 / SR-16: the status changes of this ticket, oldest first. */
     public List<StatusChange> getHistory() {
-        return List.of();
+        return List.copyOf(history);
+    }
+
+    /** Sets the new status and records the change (SR-16). */
+    private void changeTo(TicketStatus target, String changedBy, Clock clock) {
+        history.add(new StatusChange(status, target, changedBy, clock.instant()));
+        this.status = target;
+    }
+
+    private static String nameOf(User user) {
+        return user == null ? "unknown" : user.name();
     }
 
     public int getReopenCount() {
