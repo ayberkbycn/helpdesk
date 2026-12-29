@@ -30,6 +30,9 @@ public class Ticket {
     // SR-13: 7 calendar days of 24 hours (Europe/Istanbul has no daylight saving time).
     private static final Duration AUTO_CLOSE_AFTER = Duration.ofDays(7);
 
+    // HD-17: user recorded for changes that no person made (automatic close, generic status change).
+    private static final String SYSTEM = "system";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -227,7 +230,7 @@ public class Ticket {
             throw new InvalidStatusTransitionException(status, TicketStatus.IN_PROGRESS);
         }
         requireAssignee(actor);
-        this.status = TicketStatus.IN_PROGRESS;
+        changeTo(TicketStatus.IN_PROGRESS, actor.name(), clock);
     }
 
     public void resolve(String note, User actor, Clock clock) {
@@ -240,7 +243,7 @@ public class Ticket {
         }
         this.resolutionNote = note;
         this.resolvedAt = clock.instant();
-        this.status = TicketStatus.RESOLVED;
+        changeTo(TicketStatus.RESOLVED, actor.name(), clock);
     }
 
     public String getResolutionNote() {
@@ -262,7 +265,7 @@ public class Ticket {
         if (!actor.equals(owner) && actor.role() != Role.MANAGER) {
             throw new UnauthorizedActionException();
         }
-        this.status = TicketStatus.CLOSED;
+        changeTo(TicketStatus.CLOSED, actor.name(), clock);
         this.closedAt = clock.instant();
     }
 
@@ -278,7 +281,7 @@ public class Ticket {
         if (now.isBefore(resolvedAt.plus(AUTO_CLOSE_AFTER))) {
             return false;
         }
-        this.status = TicketStatus.CLOSED;
+        changeTo(TicketStatus.CLOSED, SYSTEM, clock);
         this.closedAt = now;
         return true;
     }
@@ -295,7 +298,7 @@ public class Ticket {
             throw new ReopenLimitReachedException();
         }
         this.reopenCount++;
-        this.status = TicketStatus.REOPENED;
+        changeTo(TicketStatus.REOPENED, actor.name(), clock);
     }
 
     // HD-14: when the ticket was closed; empty for tickets closed before V4 (no backfill).
@@ -330,7 +333,7 @@ public class Ticket {
         if (!actor.equals(owner)) {
             throw new UnauthorizedActionException();
         }
-        this.status = TicketStatus.CANCELLED;
+        changeTo(TicketStatus.CANCELLED, actor.name(), clock);
     }
 
     /** A requester may see only their own tickets (US-02, SR-14, NFR-02). */
@@ -370,7 +373,7 @@ public class Ticket {
         if (isFinal(status) || (status == TicketStatus.NEW && target == TicketStatus.CLOSED)) {
             throw new InvalidStatusTransitionException(status, target);
         }
-        status = target;
+        changeTo(target, SYSTEM, clock);
     }
 
     private static boolean isFinal(TicketStatus status) {

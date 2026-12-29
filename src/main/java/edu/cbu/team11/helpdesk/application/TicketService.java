@@ -119,6 +119,8 @@ public class TicketService {
         return repository.save(ticket);
     }
 
+    // HD-17: confirm now adds to the lazily loaded history, so it must run in a transaction like the others.
+    @Transactional
     public Ticket confirm(String userName, Long id) {
         User actor = users.require(userName);
         Ticket ticket = find(id);
