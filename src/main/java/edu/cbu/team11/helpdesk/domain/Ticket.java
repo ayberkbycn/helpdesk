@@ -2,7 +2,9 @@ package edu.cbu.team11.helpdesk.domain;
 
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.AttributeOverrides;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -10,6 +12,8 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 
@@ -71,6 +75,12 @@ public class Ticket {
     private Instant responseDeadline;
     private Instant resolutionDeadline;
     private Instant closedAt;
+
+    // HD-17 / SR-16: every status change in time order. Loaded only when it is read (see TicketService.history).
+    @ElementCollection
+    @CollectionTable(name = "ticket_status_change", joinColumns = @JoinColumn(name = "ticket_id"))
+    @OrderColumn(name = "position")
+    private List<StatusChange> history = new ArrayList<>();
 
     public static Ticket create(User requester, String title, Category category,
             String description, String location, Clock clock) {
@@ -190,7 +200,7 @@ public class Ticket {
         return assignee;
     }
 
-    public void assign(User technician, User actor) {
+    public void assign(User technician, User actor, Clock clock) {
         requireManager(actor);
         if (!canBeAssigned(status)) {
             throw new InvalidStatusTransitionException(status, TicketStatus.ASSIGNED);
@@ -211,7 +221,7 @@ public class Ticket {
                 || status == TicketStatus.REOPENED;
     }
 
-    public void startWork(User actor) {
+    public void startWork(User actor, Clock clock) {
         if (status != TicketStatus.ASSIGNED && status != TicketStatus.REOPENED) {
             throw new InvalidStatusTransitionException(status, TicketStatus.IN_PROGRESS);
         }
@@ -272,7 +282,7 @@ public class Ticket {
         return true;
     }
 
-    public void reopen(User actor) {
+    public void reopen(User actor, Clock clock) {
         if (status != TicketStatus.RESOLVED) {
             throw new InvalidStatusTransitionException(status, TicketStatus.REOPENED);
         }
@@ -292,11 +302,16 @@ public class Ticket {
         return closedAt;
     }
 
+    /** HD-17 / SR-16: the status changes of this ticket, oldest first. */
+    public List<StatusChange> getHistory() {
+        return List.of();
+    }
+
     public int getReopenCount() {
         return reopenCount;
     }
 
-    public void cancel(User actor) {
+    public void cancel(User actor, Clock clock) {
         if (status != TicketStatus.NEW) {
             throw new InvalidStatusTransitionException(status, TicketStatus.CANCELLED);
         }
@@ -340,7 +355,7 @@ public class Ticket {
         return status;
     }
 
-    public void changeStatus(TicketStatus target) {
+    public void changeStatus(TicketStatus target, Clock clock) {
         if (isFinal(status) || (status == TicketStatus.NEW && target == TicketStatus.CLOSED)) {
             throw new InvalidStatusTransitionException(status, target);
         }

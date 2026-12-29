@@ -28,7 +28,7 @@ class TicketEscalationTest {
 
     private Ticket assignedHighTicket() {
         Ticket ticket = newHighTicket();
-        ticket.assign(technician, manager);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
         return ticket;
     }
 
@@ -101,7 +101,7 @@ class TicketEscalationTest {
     @Test
     void ticketInProgressIsEscalated() {
         Ticket ticket = assignedHighTicket();
-        ticket.startWork(technician);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
 
         assertTrue(escalatedAt(ticket, "2026-12-22T11:01"));
     }
@@ -109,9 +109,9 @@ class TicketEscalationTest {
     @Test
     void reopenedTicketIsEscalated() {
         Ticket ticket = assignedHighTicket();
-        ticket.startWork(technician);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
         ticket.resolve("Replaced the projector lamp", technician, TicketFixtures.clockAt("2026-12-21T15:00"));
-        ticket.reopen(TicketFixtures.REQUESTER);
+        ticket.reopen(TicketFixtures.REQUESTER, TicketFixtures.CLOCK);
 
         assertTrue(escalatedAt(ticket, "2026-12-22T11:01"));
     }
@@ -119,7 +119,7 @@ class TicketEscalationTest {
     @Test
     void resolvedTicketIsNotEscalated() {
         Ticket ticket = assignedHighTicket();
-        ticket.startWork(technician);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
         ticket.resolve("Replaced the projector lamp", technician, TicketFixtures.clockAt("2026-12-21T15:00"));
 
         assertFalse(escalatedAt(ticket, "2026-12-22T11:01"));
@@ -128,7 +128,7 @@ class TicketEscalationTest {
     @Test
     void closedTicketIsNotEscalated() {
         Ticket ticket = assignedHighTicket();
-        ticket.startWork(technician);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
         ticket.resolve("Replaced the projector lamp", technician, TicketFixtures.clockAt("2026-12-21T15:00"));
         ticket.confirm(TicketFixtures.REQUESTER, TicketFixtures.CLOCK);
 
@@ -138,7 +138,7 @@ class TicketEscalationTest {
     @Test
     void cancelledTicketIsNotEscalated() {
         Ticket ticket = newHighTicket();
-        ticket.cancel(TicketFixtures.REQUESTER);
+        ticket.cancel(TicketFixtures.REQUESTER, TicketFixtures.CLOCK);
 
         assertFalse(escalatedAt(ticket, "2026-12-22T11:01"));
     }

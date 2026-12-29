@@ -12,7 +12,7 @@ class TicketStartWorkTest {
 
     private Ticket assignedTicket() {
         Ticket ticket = TicketFixtures.newTicket();
-        ticket.assign(technician, manager);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
         return ticket;
     }
 
@@ -20,7 +20,7 @@ class TicketStartWorkTest {
     void assignedTechnicianStartsWork() {
         Ticket ticket = assignedTicket();
 
-        ticket.startWork(technician);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
 
         assertEquals(TicketStatus.IN_PROGRESS, ticket.getStatus());
     }
@@ -31,7 +31,7 @@ class TicketStartWorkTest {
         User otherTechnician = new User("Other Tech", Role.TECHNICIAN);
 
         assertThrows(UnauthorizedActionException.class,
-                () -> ticket.startWork(otherTechnician));
+                () -> ticket.startWork(otherTechnician, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.ASSIGNED, ticket.getStatus());
     }
 
@@ -40,7 +40,7 @@ class TicketStartWorkTest {
         Ticket ticket = assignedTicket();
 
         assertThrows(UnauthorizedActionException.class,
-                () -> ticket.startWork(manager));
+                () -> ticket.startWork(manager, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.ASSIGNED, ticket.getStatus());
     }
 
@@ -49,17 +49,17 @@ class TicketStartWorkTest {
         Ticket ticket = TicketFixtures.newTicket();
 
         assertThrows(InvalidStatusTransitionException.class,
-                () -> ticket.startWork(technician));
+                () -> ticket.startWork(technician, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.NEW, ticket.getStatus());
     }
 
     @Test
     void workCannotBeStartedTwice() {
         Ticket ticket = assignedTicket();
-        ticket.startWork(technician);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
 
         assertThrows(InvalidStatusTransitionException.class,
-                () -> ticket.startWork(technician));
+                () -> ticket.startWork(technician, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.IN_PROGRESS, ticket.getStatus());
     }
 }

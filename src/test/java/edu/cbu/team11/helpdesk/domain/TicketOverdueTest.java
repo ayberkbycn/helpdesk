@@ -49,7 +49,7 @@ class TicketOverdueTest {
     @Test
     void ticketThatLeftNewIsNotOverdueAfterTheResponseDeadline() {
         Ticket ticket = newTicketWithHighPriority();
-        ticket.assign(technician, manager);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
 
         assertFalse(overdueAt(ticket, "2026-12-21T11:01"));
     }
@@ -57,7 +57,7 @@ class TicketOverdueTest {
     @Test
     void assignedTicketIsOverdueOneMinuteAfterTheResolutionDeadline() {
         Ticket ticket = newTicketWithHighPriority();
-        ticket.assign(technician, manager);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
 
         assertTrue(overdueAt(ticket, "2026-12-22T10:01"));
     }
@@ -65,8 +65,8 @@ class TicketOverdueTest {
     @Test
     void resolvedTicketIsNotOverdueAfterTheResolutionDeadline() {
         Ticket ticket = newTicketWithHighPriority();
-        ticket.assign(technician, manager);
-        ticket.startWork(technician);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
         ticket.resolve("Replaced the projector lamp", technician, TicketFixtures.clockAt("2026-12-21T15:00"));
 
         assertFalse(overdueAt(ticket, "2026-12-22T10:01"));
@@ -75,7 +75,7 @@ class TicketOverdueTest {
     @Test
     void assignedTicketIsNotOverdueAtTheResolutionDeadline() {
         Ticket ticket = newTicketWithHighPriority();
-        ticket.assign(technician, manager);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
 
         assertFalse(overdueAt(ticket, "2026-12-22T10:00"));
     }
@@ -83,8 +83,8 @@ class TicketOverdueTest {
     @Test
     void ticketInProgressIsOverdueAfterTheResolutionDeadline() {
         Ticket ticket = newTicketWithHighPriority();
-        ticket.assign(technician, manager);
-        ticket.startWork(technician);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
 
         assertTrue(overdueAt(ticket, "2026-12-22T10:01"));
     }
@@ -92,10 +92,10 @@ class TicketOverdueTest {
     @Test
     void reopenedTicketIsOverdueAfterTheResolutionDeadline() {
         Ticket ticket = newTicketWithHighPriority();
-        ticket.assign(technician, manager);
-        ticket.startWork(technician);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
         ticket.resolve("Replaced the projector lamp", technician, TicketFixtures.clockAt("2026-12-21T15:00"));
-        ticket.reopen(TicketFixtures.REQUESTER);
+        ticket.reopen(TicketFixtures.REQUESTER, TicketFixtures.CLOCK);
 
         assertTrue(overdueAt(ticket, "2026-12-22T10:01"));
     }
@@ -103,8 +103,8 @@ class TicketOverdueTest {
     @Test
     void closedTicketIsNotOverdue() {
         Ticket ticket = newTicketWithHighPriority();
-        ticket.assign(technician, manager);
-        ticket.startWork(technician);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
         ticket.resolve("Replaced the projector lamp", technician, TicketFixtures.clockAt("2026-12-21T15:00"));
         ticket.confirm(TicketFixtures.REQUESTER, TicketFixtures.CLOCK);
 
@@ -114,7 +114,7 @@ class TicketOverdueTest {
     @Test
     void cancelledTicketIsNotOverdue() {
         Ticket ticket = newTicketWithHighPriority();
-        ticket.cancel(TicketFixtures.REQUESTER);
+        ticket.cancel(TicketFixtures.REQUESTER, TicketFixtures.CLOCK);
 
         assertFalse(overdueAt(ticket, "2026-12-22T10:01"));
     }

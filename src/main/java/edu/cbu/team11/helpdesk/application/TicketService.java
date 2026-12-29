@@ -91,7 +91,7 @@ public class TicketService {
             throw new MissingFieldsException(List.of("technician"));
         }
         User technician = users.find(technicianName).orElseThrow(InvalidAssigneeException::new);
-        ticket.assign(technician, actor);
+        ticket.assign(technician, actor, clock);
         return repository.save(ticket);
     }
 
@@ -99,7 +99,7 @@ public class TicketService {
     public Ticket startWork(String userName, Long id) {
         User actor = users.require(userName);
         Ticket ticket = find(id);
-        ticket.startWork(actor);
+        ticket.startWork(actor, clock);
         return repository.save(ticket);
     }
 
@@ -115,7 +115,7 @@ public class TicketService {
     public Ticket cancel(String userName, Long id) {
         User actor = users.require(userName);
         Ticket ticket = find(id);
-        ticket.cancel(actor);
+        ticket.cancel(actor, clock);
         return repository.save(ticket);
     }
 
@@ -130,7 +130,7 @@ public class TicketService {
     public Ticket reopen(String userName, Long id) {
         User actor = users.require(userName);
         Ticket ticket = find(id);
-        ticket.reopen(actor);
+        ticket.reopen(actor, clock);
         return repository.save(ticket);
     }
 

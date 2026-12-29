@@ -17,8 +17,8 @@ class TicketConfirmTest {
 
     private Ticket ticketInProgress() {
         Ticket ticket = TicketFixtures.newTicket();
-        ticket.assign(technician, manager);
-        ticket.startWork(technician);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
         return ticket;
     }
 

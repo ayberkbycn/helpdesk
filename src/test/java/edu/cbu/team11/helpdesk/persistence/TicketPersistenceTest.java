@@ -74,7 +74,7 @@ class TicketPersistenceTest {
     void assignedTicketKeepsStatusPriorityAndAssignee() {
         Ticket ticket = newTicket();
         ticket.setPriority(Priority.HIGH, MANAGER, CLOCK);
-        ticket.assign(TECHNICIAN, MANAGER);
+        ticket.assign(TECHNICIAN, MANAGER, CLOCK);
         Long id = repository.saveAndFlush(ticket).getId();
         entityManager.clear();
 

@@ -19,13 +19,13 @@ class TicketMissingArgumentTest {
 
     private Ticket assignedTicket() {
         Ticket ticket = TicketFixtures.newTicket();
-        ticket.assign(technician, manager);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
         return ticket;
     }
 
     private Ticket ticketInProgress() {
         Ticket ticket = assignedTicket();
-        ticket.startWork(technician);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
         return ticket;
     }
 
@@ -48,7 +48,7 @@ class TicketMissingArgumentTest {
     void ticketCannotBeAssignedWithoutAnActingUser() {
         Ticket ticket = TicketFixtures.newTicket();
 
-        assertThrows(UnauthorizedActionException.class, () -> ticket.assign(technician, null));
+        assertThrows(UnauthorizedActionException.class, () -> ticket.assign(technician, null, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.NEW, ticket.getStatus());
         assertNull(ticket.getAssignee());
     }
@@ -57,7 +57,7 @@ class TicketMissingArgumentTest {
     void workCannotBeStartedWithoutAnActingUser() {
         Ticket ticket = assignedTicket();
 
-        assertThrows(UnauthorizedActionException.class, () -> ticket.startWork(null));
+        assertThrows(UnauthorizedActionException.class, () -> ticket.startWork(null, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.ASSIGNED, ticket.getStatus());
     }
 
@@ -83,7 +83,7 @@ class TicketMissingArgumentTest {
     void ticketCannotBeReopenedWithoutAnActingUser() {
         Ticket ticket = resolvedTicket();
 
-        assertThrows(UnauthorizedActionException.class, () -> ticket.reopen(null));
+        assertThrows(UnauthorizedActionException.class, () -> ticket.reopen(null, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.RESOLVED, ticket.getStatus());
         assertEquals(0, ticket.getReopenCount());
     }
@@ -92,7 +92,7 @@ class TicketMissingArgumentTest {
     void ticketCannotBeCancelledWithoutAnActingUser() {
         Ticket ticket = TicketFixtures.newTicket();
 
-        assertThrows(UnauthorizedActionException.class, () -> ticket.cancel(null));
+        assertThrows(UnauthorizedActionException.class, () -> ticket.cancel(null, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.NEW, ticket.getStatus());
     }
 
@@ -121,7 +121,7 @@ class TicketMissingArgumentTest {
     void ticketCannotBeAssignedToNobody() {
         Ticket ticket = TicketFixtures.newTicket();
 
-        assertThrows(InvalidAssigneeException.class, () -> ticket.assign(null, manager));
+        assertThrows(InvalidAssigneeException.class, () -> ticket.assign(null, manager, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.NEW, ticket.getStatus());
         assertNull(ticket.getAssignee());
     }
