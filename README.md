@@ -144,6 +144,9 @@ curl -X POST http://localhost:8080/api/tickets/1/confirm -H "X-User: requester1"
 | Risk register | [docs/process/risk-register.md](docs/process/risk-register.md) |
 | AI usage log | [docs/process/ai-usage-log.md](docs/process/ai-usage-log.md) |
 | Elicitation records | [docs/requirements/elicitation/](docs/requirements/elicitation/) |
+| Backlog and acceptance criteria | [docs/requirements/backlog-v1.md](docs/requirements/backlog-v1.md) |
+| Requirements (SRS) with the traceability matrix | [docs/requirements/srs-v1.md](docs/requirements/srs-v1.md) |
+| UML models | [docs/models/](docs/models/) |
 | Requirement change log | [docs/requirements/change-log.md](docs/requirements/change-log.md) |
 | Integration tests | [docs/quality/integration-tests.md](docs/quality/integration-tests.md) |
 | API tests | [docs/quality/api-tests.md](docs/quality/api-tests.md) |

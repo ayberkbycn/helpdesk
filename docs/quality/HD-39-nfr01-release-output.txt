@@ -1,0 +1,15 @@
+NFR-01 measurement
+Date:        2026-12-30 00:09:12 +0300
+Revision:    6c7e333 (HD-39-requirements-closure)
+Target:      http://127.0.0.1:8080
+Docker:      29.10.2, 8 CPUs, 8214188032 bytes of memory
+Tickets:     1000 in the database
+Load:        10 concurrent users, 30 requests each per scenario
+Limit:       95th percentile <= 2.0 s
+
+Ticket list, all 10 users                    samples  300  not-200 0  median 0.040 s  p95 0.076 s  max 0.417 s  PASS
+  manager and technicians (all tickets)      samples  150  not-200 0  median 0.049 s  p95 0.087 s  max 0.417 s  PASS
+  requesters (own tickets)                   samples  150  not-200 0  median 0.032 s  p95 0.064 s  max 0.082 s  PASS
+Dashboard, 10 manager sessions               samples  300  not-200 0  median 0.026 s  p95 0.051 s  max 0.094 s  PASS
+
+RESULT: PASS (NFR-01 met)
