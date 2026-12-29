@@ -60,6 +60,13 @@ public class TicketController {
         return TicketResponse.from(service.get(userName, id), clock);
     }
 
+    @GetMapping("/{id}/history")
+    public List<StatusChangeResponse> history(
+            @RequestHeader(value = USER_HEADER, required = false) String userName,
+            @PathVariable("id") Long id) {
+        return service.history(userName, id).stream().map(StatusChangeResponse::from).toList();
+    }
+
     @PutMapping("/{id}/priority")
     public TicketResponse setPriority(
             @RequestHeader(value = USER_HEADER, required = false) String userName,

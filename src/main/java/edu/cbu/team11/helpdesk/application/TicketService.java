@@ -6,6 +6,7 @@ import edu.cbu.team11.helpdesk.domain.InvalidAssigneeException;
 import edu.cbu.team11.helpdesk.domain.MissingFieldsException;
 import edu.cbu.team11.helpdesk.domain.Priority;
 import edu.cbu.team11.helpdesk.domain.Role;
+import edu.cbu.team11.helpdesk.domain.StatusChange;
 import edu.cbu.team11.helpdesk.domain.Ticket;
 import edu.cbu.team11.helpdesk.domain.User;
 import edu.cbu.team11.helpdesk.persistence.TicketRepository;
@@ -66,6 +67,16 @@ public class TicketService {
     }
 
     // US-02 / SR-14: a requester gets only their own tickets; technicians and the manager get all of them.
+    // US-14 / SR-16 (HD-17): visible to the same users as the ticket. The history is read inside the transaction,
+    // because it is loaded lazily and spring.jpa.open-in-view is off.
+    @Transactional(readOnly = true)
+    public List<StatusChange> history(String userName, Long id) {
+        User viewer = users.require(userName);
+        Ticket ticket = find(id);
+        ticket.requireVisibleTo(viewer);
+        return ticket.getHistory();
+    }
+
     @Transactional(readOnly = true)
     public List<Ticket> list(String userName) {
         User viewer = users.require(userName);
