@@ -146,5 +146,6 @@ curl -X POST http://localhost:8080/api/tickets/1/confirm -H "X-User: requester1"
 | API tests | [docs/quality/api-tests.md](docs/quality/api-tests.md) |
 | Acceptance tests | [docs/quality/acceptance-tests.md](docs/quality/acceptance-tests.md) |
 | Coverage and fault injection | [docs/quality/coverage-and-fault-injection.md](docs/quality/coverage-and-fault-injection.md) |
+| NFR-01 response time measurement | [docs/quality/nfr-01-response-time.md](docs/quality/nfr-01-response-time.md), script `scripts/nfr01-load-test.sh` |
 | Independent setup check | [docs/delivery/independent-setup.md](docs/delivery/independent-setup.md) |
 | Deployment from a registry image and rollback | [docs/delivery/deployment-and-rollback.md](docs/delivery/deployment-and-rollback.md) |
