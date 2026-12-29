@@ -6,6 +6,7 @@ import edu.cbu.team11.helpdesk.domain.InvalidAssigneeException;
 import edu.cbu.team11.helpdesk.domain.MissingFieldsException;
 import edu.cbu.team11.helpdesk.domain.Priority;
 import edu.cbu.team11.helpdesk.domain.Role;
+import edu.cbu.team11.helpdesk.domain.StatusChange;
 import edu.cbu.team11.helpdesk.domain.Ticket;
 import edu.cbu.team11.helpdesk.domain.User;
 import edu.cbu.team11.helpdesk.persistence.TicketRepository;
@@ -66,6 +67,16 @@ public class TicketService {
     }
 
     // US-02 / SR-14: a requester gets only their own tickets; technicians and the manager get all of them.
+    // US-14 / SR-16 (HD-17): visible to the same users as the ticket. The history is read inside the transaction,
+    // because it is loaded lazily and spring.jpa.open-in-view is off.
+    @Transactional(readOnly = true)
+    public List<StatusChange> history(String userName, Long id) {
+        User viewer = users.require(userName);
+        Ticket ticket = find(id);
+        ticket.requireVisibleTo(viewer);
+        return ticket.getHistory();
+    }
+
     @Transactional(readOnly = true)
     public List<Ticket> list(String userName) {
         User viewer = users.require(userName);
@@ -91,7 +102,7 @@ public class TicketService {
             throw new MissingFieldsException(List.of("technician"));
         }
         User technician = users.find(technicianName).orElseThrow(InvalidAssigneeException::new);
-        ticket.assign(technician, actor);
+        ticket.assign(technician, actor, clock);
         return repository.save(ticket);
     }
 
@@ -99,7 +110,7 @@ public class TicketService {
     public Ticket startWork(String userName, Long id) {
         User actor = users.require(userName);
         Ticket ticket = find(id);
-        ticket.startWork(actor);
+        ticket.startWork(actor, clock);
         return repository.save(ticket);
     }
 
@@ -115,10 +126,12 @@ public class TicketService {
     public Ticket cancel(String userName, Long id) {
         User actor = users.require(userName);
         Ticket ticket = find(id);
-        ticket.cancel(actor);
+        ticket.cancel(actor, clock);
         return repository.save(ticket);
     }
 
+    // HD-17: confirm now adds to the lazily loaded history, so it must run in a transaction like the others.
+    @Transactional
     public Ticket confirm(String userName, Long id) {
         User actor = users.require(userName);
         Ticket ticket = find(id);
@@ -130,7 +143,7 @@ public class TicketService {
     public Ticket reopen(String userName, Long id) {
         User actor = users.require(userName);
         Ticket ticket = find(id);
-        ticket.reopen(actor);
+        ticket.reopen(actor, clock);
         return repository.save(ticket);
     }
 

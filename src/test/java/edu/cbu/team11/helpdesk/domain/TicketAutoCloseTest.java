@@ -17,8 +17,8 @@ class TicketAutoCloseTest {
     /** A ticket resolved on Monday 2026-12-14 at 10:00 (Istanbul time). */
     private Ticket resolvedTicket() {
         Ticket ticket = TicketFixtures.newTicket();
-        ticket.assign(technician, manager);
-        ticket.startWork(technician);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
         ticket.resolve("Replaced the cable", technician, TicketFixtures.clockAt("2026-12-14T10:00"));
         return ticket;
     }
@@ -51,7 +51,7 @@ class TicketAutoCloseTest {
     @Test
     void reopenedTicketIsNotClosedAutomatically() {
         Ticket ticket = resolvedTicket();
-        ticket.reopen(TicketFixtures.REQUESTER);
+        ticket.reopen(TicketFixtures.REQUESTER, TicketFixtures.CLOCK);
 
         boolean closed = ticket.autoClose(TicketFixtures.clockAt("2026-12-22T10:00"));
 

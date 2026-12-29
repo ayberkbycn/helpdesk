@@ -18,13 +18,13 @@ class DashboardTest {
 
     private Ticket assignedTo(User technician) {
         Ticket ticket = TicketFixtures.newTicket();
-        ticket.assign(technician, manager);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
         return ticket;
     }
 
     private Ticket inProgressWith(User technician) {
         Ticket ticket = assignedTo(technician);
-        ticket.startWork(technician);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
         return ticket;
     }
 
@@ -38,7 +38,7 @@ class DashboardTest {
     @Test
     void countsOpenTicketsPerTechnician() {
         Ticket reopened = resolvedBy(tech1);
-        reopened.reopen(TicketFixtures.REQUESTER);
+        reopened.reopen(TicketFixtures.REQUESTER, TicketFixtures.CLOCK);
         List<Ticket> tickets = List.of(
                 assignedTo(tech1), inProgressWith(tech1), reopened,
                 assignedTo(tech2),

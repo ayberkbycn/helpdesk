@@ -4,6 +4,7 @@ import edu.cbu.team11.helpdesk.TestcontainersConfiguration;
 import edu.cbu.team11.helpdesk.domain.Category;
 import edu.cbu.team11.helpdesk.domain.Priority;
 import edu.cbu.team11.helpdesk.domain.Role;
+import edu.cbu.team11.helpdesk.domain.StatusChange;
 import edu.cbu.team11.helpdesk.domain.Ticket;
 import edu.cbu.team11.helpdesk.domain.TicketStatus;
 import edu.cbu.team11.helpdesk.domain.User;
@@ -21,6 +22,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -74,7 +76,7 @@ class TicketPersistenceTest {
     void assignedTicketKeepsStatusPriorityAndAssignee() {
         Ticket ticket = newTicket();
         ticket.setPriority(Priority.HIGH, MANAGER, CLOCK);
-        ticket.assign(TECHNICIAN, MANAGER);
+        ticket.assign(TECHNICIAN, MANAGER, CLOCK);
         Long id = repository.saveAndFlush(ticket).getId();
         entityManager.clear();
 
@@ -115,5 +117,23 @@ class TicketPersistenceTest {
                 () -> repository.saveAndFlush(secondCopy));
 
         assertEquals(Priority.HIGH, repository.findById(id).orElseThrow().getPriority());
+    }
+
+    // HD-17: the status history (migration V5) is stored and read back in order.
+    @Test
+    void statusHistoryIsReadBackInOrder() {
+        Ticket ticket = newTicket();
+        ticket.assign(TECHNICIAN, MANAGER, CLOCK);
+        ticket.startWork(TECHNICIAN, CLOCK);
+        Long id = repository.saveAndFlush(ticket).getId();
+        entityManager.clear();
+
+        Ticket loaded = repository.findById(id).orElseThrow();
+
+        assertEquals(List.of(
+                new StatusChange(null, TicketStatus.NEW, "Requester", CLOCK.instant()),
+                new StatusChange(TicketStatus.NEW, TicketStatus.ASSIGNED, "Manager", CLOCK.instant()),
+                new StatusChange(TicketStatus.ASSIGNED, TicketStatus.IN_PROGRESS, "Tech", CLOCK.instant())),
+                loaded.getHistory());
     }
 }

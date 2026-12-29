@@ -317,3 +317,24 @@ assignment.
 
 New in the API: `GET /api/tickets/dashboard`. No new status code or error mapping was needed; the manager check
 uses the existing `403 FORBIDDEN`.
+
+# Part 11 – Status history (HD-17)
+
+- **Work item:** HD-17 – US-14 History
+- **Member:** Kaan Durusoy
+- **Date:** 2026-12-29
+
+The recording of the changes was written test-first in the domain (`docs/tdd/HD-17-history.md`).
+
+| Test (`TicketHistoryApiTest`) | What it shows | Requirement |
+| --- | --- | --- |
+| `ownerSeesTheStatusHistoryInTimeOrder` | After create (`requester1`), assign (`manager1`) and start (`tech1`), the owner gets three entries in this order with `fromStatus`, `toStatus`, `changedBy` and `changedAt`; the first has no `fromStatus` | SR-16, US-14 criteria 1 and 2 |
+| `otherRequesterCannotSeeTheHistory` | `requester2` gets `403 FORBIDDEN` for the ticket of `requester1` | SR-14, NFR-02 |
+
+| Step | Commit | Result | Saved output |
+| --- | --- | --- | --- |
+| RED | 2d532dd | `TicketHistoryApiTest` alone: 2 tests, 2 failures, 0 skipped; `Status expected:<200> but was:<404>` and `expected:<403> but was:<404>`, because the endpoint did not exist | `HD-17-api-red-output.txt` |
+| GREEN | 8e5764d | 2 tests, 0 failures, 0 skipped | `HD-17-api-green-output.txt` |
+| Full run | see `docs/tdd/HD-17-history.md` | 201 tests, 0 failures, 0 errors, 0 skipped | `docs/tdd/HD-17-full-output.txt` |
+
+New in the API: `GET /api/tickets/{id}/history`. No new status code or error mapping was needed.

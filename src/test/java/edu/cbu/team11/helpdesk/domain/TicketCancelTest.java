@@ -12,7 +12,7 @@ class TicketCancelTest {
     void ownerCancelsNewTicket() {
         Ticket ticket = TicketFixtures.newTicket();
 
-        ticket.cancel(TicketFixtures.REQUESTER);
+        ticket.cancel(TicketFixtures.REQUESTER, TicketFixtures.CLOCK);
 
         assertEquals(TicketStatus.CANCELLED, ticket.getStatus());
     }
@@ -22,10 +22,10 @@ class TicketCancelTest {
         User manager = new User("Manager", Role.MANAGER);
         User technician = new User("Tech", Role.TECHNICIAN);
         Ticket ticket = TicketFixtures.newTicket();
-        ticket.assign(technician, manager);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
 
         InvalidStatusTransitionException exception = assertThrows(InvalidStatusTransitionException.class,
-                () -> ticket.cancel(TicketFixtures.REQUESTER));
+                () -> ticket.cancel(TicketFixtures.REQUESTER, TicketFixtures.CLOCK));
 
         assertEquals("Cannot change status from ASSIGNED to CANCELLED", exception.getMessage());
         assertEquals(TicketStatus.ASSIGNED, ticket.getStatus());
@@ -36,7 +36,7 @@ class TicketCancelTest {
         Ticket ticket = TicketFixtures.newTicket();
         User otherRequester = new User("Other requester", Role.REQUESTER);
 
-        assertThrows(UnauthorizedActionException.class, () -> ticket.cancel(otherRequester));
+        assertThrows(UnauthorizedActionException.class, () -> ticket.cancel(otherRequester, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.NEW, ticket.getStatus());
     }
 }

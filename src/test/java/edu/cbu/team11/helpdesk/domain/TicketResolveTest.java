@@ -19,8 +19,8 @@ class TicketResolveTest {
 
     private Ticket ticketInProgress() {
         Ticket ticket = TicketFixtures.newTicket();
-        ticket.assign(technician, manager);
-        ticket.startWork(technician);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
         return ticket;
     }
 
@@ -89,7 +89,7 @@ class TicketResolveTest {
     @Test
     void assignedTicketCannotBeResolvedBeforeWorkStarts() {
         Ticket ticket = TicketFixtures.newTicket();
-        ticket.assign(technician, manager);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
 
         assertThrows(InvalidStatusTransitionException.class,
                 () -> ticket.resolve("Replaced the projector lamp", technician, resolveClock));

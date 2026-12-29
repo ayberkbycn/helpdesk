@@ -12,17 +12,17 @@ class TicketStatusTransitionTest {
         Ticket ticket = new Ticket();
 
         assertThrows(InvalidStatusTransitionException.class,
-                () -> ticket.changeStatus(TicketStatus.CLOSED));
+                () -> ticket.changeStatus(TicketStatus.CLOSED, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.NEW, ticket.getStatus());
     }
 
     @Test
     void cancelledTicketCannotChangeStatus() {
         Ticket ticket = new Ticket();
-        ticket.changeStatus(TicketStatus.CANCELLED);
+        ticket.changeStatus(TicketStatus.CANCELLED, TicketFixtures.CLOCK);
 
         assertThrows(InvalidStatusTransitionException.class,
-                () -> ticket.changeStatus(TicketStatus.ASSIGNED));
+                () -> ticket.changeStatus(TicketStatus.ASSIGNED, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.CANCELLED, ticket.getStatus());
     }
 
@@ -31,13 +31,13 @@ class TicketStatusTransitionTest {
         User manager = new User("Manager", Role.MANAGER);
         User technician = new User("Tech", Role.TECHNICIAN);
         Ticket ticket = TicketFixtures.newTicket();
-        ticket.assign(technician, manager);
-        ticket.startWork(technician);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
         ticket.resolve("Replaced the projector lamp", technician, TicketFixtures.CLOCK);
-        ticket.changeStatus(TicketStatus.CLOSED);
+        ticket.changeStatus(TicketStatus.CLOSED, TicketFixtures.CLOCK);
 
         assertThrows(InvalidStatusTransitionException.class,
-                () -> ticket.changeStatus(TicketStatus.REOPENED));
+                () -> ticket.changeStatus(TicketStatus.REOPENED, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.CLOSED, ticket.getStatus());
     }
 
@@ -46,7 +46,7 @@ class TicketStatusTransitionTest {
         Ticket ticket = TicketFixtures.newTicket();
 
         InvalidStatusTransitionException exception = assertThrows(InvalidStatusTransitionException.class,
-                () -> ticket.changeStatus(TicketStatus.CLOSED));
+                () -> ticket.changeStatus(TicketStatus.CLOSED, TicketFixtures.CLOCK));
 
         assertEquals("Cannot change status from NEW to CLOSED", exception.getMessage());
     }
@@ -54,10 +54,10 @@ class TicketStatusTransitionTest {
     @Test
     void rejectedChangeOfFinalTicketNamesBothStatuses() {
         Ticket ticket = TicketFixtures.newTicket();
-        ticket.changeStatus(TicketStatus.CANCELLED);
+        ticket.changeStatus(TicketStatus.CANCELLED, TicketFixtures.CLOCK);
 
         InvalidStatusTransitionException exception = assertThrows(InvalidStatusTransitionException.class,
-                () -> ticket.changeStatus(TicketStatus.ASSIGNED));
+                () -> ticket.changeStatus(TicketStatus.ASSIGNED, TicketFixtures.CLOCK));
 
         assertEquals("Cannot change status from CANCELLED to ASSIGNED", exception.getMessage());
     }
@@ -69,12 +69,12 @@ class TicketStatusTransitionTest {
         User technician = new User("Tech", Role.TECHNICIAN);
         User otherTechnician = new User("Other Tech", Role.TECHNICIAN);
         Ticket ticket = TicketFixtures.newTicket();
-        ticket.assign(technician, manager);
-        ticket.startWork(technician);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
         ticket.resolve("Replaced the cable", technician, TicketFixtures.CLOCK);
 
         InvalidStatusTransitionException exception = assertThrows(InvalidStatusTransitionException.class,
-                () -> ticket.assign(otherTechnician, manager));
+                () -> ticket.assign(otherTechnician, manager, TicketFixtures.CLOCK));
 
         assertEquals("Cannot change status from RESOLVED to ASSIGNED", exception.getMessage());
     }
@@ -85,7 +85,7 @@ class TicketStatusTransitionTest {
         Ticket ticket = TicketFixtures.newTicket();
 
         InvalidStatusTransitionException exception = assertThrows(InvalidStatusTransitionException.class,
-                () -> ticket.startWork(technician));
+                () -> ticket.startWork(technician, TicketFixtures.CLOCK));
 
         assertEquals("Cannot change status from NEW to IN_PROGRESS", exception.getMessage());
     }
@@ -95,7 +95,7 @@ class TicketStatusTransitionTest {
         User manager = new User("Manager", Role.MANAGER);
         User technician = new User("Tech", Role.TECHNICIAN);
         Ticket ticket = TicketFixtures.newTicket();
-        ticket.assign(technician, manager);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
 
         InvalidStatusTransitionException exception = assertThrows(InvalidStatusTransitionException.class,
                 () -> ticket.resolve("Fixed", technician, TicketFixtures.CLOCK));
@@ -108,10 +108,10 @@ class TicketStatusTransitionTest {
         User manager = new User("Manager", Role.MANAGER);
         User technician = new User("Tech", Role.TECHNICIAN);
         Ticket ticket = TicketFixtures.newTicket();
-        ticket.assign(technician, manager);
-        ticket.startWork(technician);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
         ticket.resolve("Replaced the lamp", technician, TicketFixtures.CLOCK);
-        ticket.reopen(TicketFixtures.REQUESTER);
+        ticket.reopen(TicketFixtures.REQUESTER, TicketFixtures.CLOCK);
 
         ticket.confirm(manager, TicketFixtures.CLOCK);
 
@@ -123,10 +123,10 @@ class TicketStatusTransitionTest {
         User manager = new User("Manager", Role.MANAGER);
         User technician = new User("Tech", Role.TECHNICIAN);
         Ticket ticket = TicketFixtures.newTicket();
-        ticket.assign(technician, manager);
-        ticket.startWork(technician);
+        ticket.assign(technician, manager, TicketFixtures.CLOCK);
+        ticket.startWork(technician, TicketFixtures.CLOCK);
         ticket.resolve("Replaced the lamp", technician, TicketFixtures.CLOCK);
-        ticket.reopen(TicketFixtures.REQUESTER);
+        ticket.reopen(TicketFixtures.REQUESTER, TicketFixtures.CLOCK);
 
         assertThrows(UnauthorizedActionException.class, () -> ticket.confirm(TicketFixtures.REQUESTER, TicketFixtures.CLOCK));
         assertEquals(TicketStatus.REOPENED, ticket.getStatus());

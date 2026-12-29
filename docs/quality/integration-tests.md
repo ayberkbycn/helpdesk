@@ -16,6 +16,7 @@ application uses.
 | `assignedTicketKeepsStatusPriorityAndAssignee` | After the manager sets priority and assigns a technician, the stored ticket keeps status Assigned, priority High and the assignee | SR-04, SR-05 |
 | `saveBasedOnAnOutdatedCopyIsRejected` | Two copies of the same ticket are loaded; the first save wins, the save based on the outdated copy fails with `ObjectOptimisticLockingFailureException` and the stored priority stays High | SRS scenario S3, risk R6 |
 | `deadlinesSetWithThePriorityAreReadBack` (added in HD-12) | After the manager sets priority High, the response and the resolution deadline are stored in the two columns added by `V3__add_deadlines.sql` and read back unchanged | SR-04, FS-2 |
+| `statusHistoryIsReadBackInOrder` (added in HD-17) | A ticket created, assigned and started is stored; its three status changes are read back from the table of `V5__create_ticket_status_change.sql` in the same order with status, user and time | SR-16, US-14 |
 
 `HealthEndpointSmokeTest` now also starts the application with its database, so a broken mapping or migration
 fails the build.

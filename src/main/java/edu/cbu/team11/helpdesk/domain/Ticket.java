@@ -2,7 +2,9 @@ package edu.cbu.team11.helpdesk.domain;
 
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.AttributeOverrides;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -10,6 +12,8 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
 import jakarta.persistence.Version;
 
@@ -25,6 +29,9 @@ public class Ticket {
 
     // SR-13: 7 calendar days of 24 hours (Europe/Istanbul has no daylight saving time).
     private static final Duration AUTO_CLOSE_AFTER = Duration.ofDays(7);
+
+    // HD-17: user recorded for changes that no person made (automatic close, generic status change).
+    private static final String SYSTEM = "system";
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -72,6 +79,12 @@ public class Ticket {
     private Instant resolutionDeadline;
     private Instant closedAt;
 
+    // HD-17 / SR-16: every status change in time order. Loaded only when it is read (see TicketService.history).
+    @ElementCollection
+    @CollectionTable(name = "ticket_status_change", joinColumns = @JoinColumn(name = "ticket_id"))
+    @OrderColumn(name = "position")
+    private List<StatusChange> history = new ArrayList<>();
+
     public static Ticket create(User requester, String title, Category category,
             String description, String location, Clock clock) {
         List<String> missing = new ArrayList<>();
@@ -97,6 +110,7 @@ public class Ticket {
         ticket.location = location;
         ticket.owner = requester;
         ticket.createdAt = clock.instant();
+        ticket.history.add(new StatusChange(null, TicketStatus.NEW, nameOf(requester), ticket.createdAt));
         return ticket;
     }
 
@@ -190,7 +204,7 @@ public class Ticket {
         return assignee;
     }
 
-    public void assign(User technician, User actor) {
+    public void assign(User technician, User actor, Clock clock) {
         requireManager(actor);
         if (!canBeAssigned(status)) {
             throw new InvalidStatusTransitionException(status, TicketStatus.ASSIGNED);
@@ -200,7 +214,7 @@ public class Ticket {
             throw new InvalidAssigneeException();
         }
         this.assignee = technician;
-        this.status = TicketStatus.ASSIGNED;
+        changeTo(TicketStatus.ASSIGNED, actor.name(), clock);
     }
 
     // CHG-02: a New ticket is assigned; an Assigned, In Progress or Reopened ticket can be reassigned.
@@ -211,12 +225,12 @@ public class Ticket {
                 || status == TicketStatus.REOPENED;
     }
 
-    public void startWork(User actor) {
+    public void startWork(User actor, Clock clock) {
         if (status != TicketStatus.ASSIGNED && status != TicketStatus.REOPENED) {
             throw new InvalidStatusTransitionException(status, TicketStatus.IN_PROGRESS);
         }
         requireAssignee(actor);
-        this.status = TicketStatus.IN_PROGRESS;
+        changeTo(TicketStatus.IN_PROGRESS, actor.name(), clock);
     }
 
     public void resolve(String note, User actor, Clock clock) {
@@ -229,7 +243,7 @@ public class Ticket {
         }
         this.resolutionNote = note;
         this.resolvedAt = clock.instant();
-        this.status = TicketStatus.RESOLVED;
+        changeTo(TicketStatus.RESOLVED, actor.name(), clock);
     }
 
     public String getResolutionNote() {
@@ -251,7 +265,7 @@ public class Ticket {
         if (!actor.equals(owner) && actor.role() != Role.MANAGER) {
             throw new UnauthorizedActionException();
         }
-        this.status = TicketStatus.CLOSED;
+        changeTo(TicketStatus.CLOSED, actor.name(), clock);
         this.closedAt = clock.instant();
     }
 
@@ -267,12 +281,12 @@ public class Ticket {
         if (now.isBefore(resolvedAt.plus(AUTO_CLOSE_AFTER))) {
             return false;
         }
-        this.status = TicketStatus.CLOSED;
+        changeTo(TicketStatus.CLOSED, SYSTEM, clock);
         this.closedAt = now;
         return true;
     }
 
-    public void reopen(User actor) {
+    public void reopen(User actor, Clock clock) {
         if (status != TicketStatus.RESOLVED) {
             throw new InvalidStatusTransitionException(status, TicketStatus.REOPENED);
         }
@@ -284,7 +298,7 @@ public class Ticket {
             throw new ReopenLimitReachedException();
         }
         this.reopenCount++;
-        this.status = TicketStatus.REOPENED;
+        changeTo(TicketStatus.REOPENED, actor.name(), clock);
     }
 
     // HD-14: when the ticket was closed; empty for tickets closed before V4 (no backfill).
@@ -292,11 +306,26 @@ public class Ticket {
         return closedAt;
     }
 
+    /** HD-17 / SR-16: the status changes of this ticket, oldest first. */
+    public List<StatusChange> getHistory() {
+        return List.copyOf(history);
+    }
+
+    /** Sets the new status and records the change (SR-16). */
+    private void changeTo(TicketStatus target, String changedBy, Clock clock) {
+        history.add(new StatusChange(status, target, changedBy, clock.instant()));
+        this.status = target;
+    }
+
+    private static String nameOf(User user) {
+        return user == null ? "unknown" : user.name();
+    }
+
     public int getReopenCount() {
         return reopenCount;
     }
 
-    public void cancel(User actor) {
+    public void cancel(User actor, Clock clock) {
         if (status != TicketStatus.NEW) {
             throw new InvalidStatusTransitionException(status, TicketStatus.CANCELLED);
         }
@@ -304,7 +333,7 @@ public class Ticket {
         if (!actor.equals(owner)) {
             throw new UnauthorizedActionException();
         }
-        this.status = TicketStatus.CANCELLED;
+        changeTo(TicketStatus.CANCELLED, actor.name(), clock);
     }
 
     /** A requester may see only their own tickets (US-02, SR-14, NFR-02). */
@@ -340,11 +369,11 @@ public class Ticket {
         return status;
     }
 
-    public void changeStatus(TicketStatus target) {
+    public void changeStatus(TicketStatus target, Clock clock) {
         if (isFinal(status) || (status == TicketStatus.NEW && target == TicketStatus.CLOSED)) {
             throw new InvalidStatusTransitionException(status, target);
         }
-        status = target;
+        changeTo(target, SYSTEM, clock);
     }
 
     private static boolean isFinal(TicketStatus status) {
