@@ -140,6 +140,8 @@ curl -X POST http://localhost:8080/api/tickets/1/confirm -H "X-User: requester1"
 | Kanban workflow and policies | [docs/process/kanban-policies.md](docs/process/kanban-policies.md) |
 | Definition of Done | [docs/process/definition-of-done.md](docs/process/definition-of-done.md) |
 | Meeting records | [docs/process/meetings/](docs/process/meetings/) |
+| Project proposal | [docs/proposal/project-proposal.md](docs/proposal/project-proposal.md) |
+| Risk register | [docs/process/risk-register.md](docs/process/risk-register.md) |
 | AI usage log | [docs/process/ai-usage-log.md](docs/process/ai-usage-log.md) |
 | Elicitation records | [docs/requirements/elicitation/](docs/requirements/elicitation/) |
 | Requirement change log | [docs/requirements/change-log.md](docs/requirements/change-log.md) |
