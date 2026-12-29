@@ -6,6 +6,7 @@ import java.time.Clock;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 /** HD-17 / SR-16 (US-14): every status change is recorded with old status, new status, user and time. */
 class TicketHistoryTest {
@@ -81,6 +82,41 @@ class TicketHistoryTest {
         ticket.changeStatus(TicketStatus.CANCELLED, TicketFixtures.clockAt("2026-12-21T10:00"));
 
         assertEquals(change(TicketStatus.NEW, TicketStatus.CANCELLED, "system", "2026-12-21T10:00"), last(ticket));
+    }
+
+    // A rejected request changes nothing, so it adds no history (common rule of the project).
+    @Test
+    void rejectedRequestAddsNoHistory() {
+        Ticket ticket = TicketFixtures.newTicket();
+        List<StatusChange> before = ticket.getHistory();
+
+        assertThrows(UnauthorizedActionException.class,
+                () -> ticket.assign(technician, TicketFixtures.REQUESTER, TicketFixtures.clockAt("2026-12-21T10:00")));
+        assertThrows(InvalidStatusTransitionException.class,
+                () -> ticket.startWork(technician, TicketFixtures.clockAt("2026-12-21T10:00")));
+
+        assertEquals(before, ticket.getHistory());
+    }
+
+    // CHG-02: a reassignment is a status change from the current status to Assigned
+    @Test
+    void reassignmentIsRecorded() {
+        Ticket ticket = TicketFixtures.newTicket();
+        ticket.assign(technician, manager, TicketFixtures.clockAt("2026-12-21T10:00"));
+        ticket.startWork(technician, TicketFixtures.clockAt("2026-12-21T10:10"));
+
+        ticket.assign(new User("Other Tech", Role.TECHNICIAN), manager, TicketFixtures.clockAt("2026-12-21T11:00"));
+
+        assertEquals(change(TicketStatus.IN_PROGRESS, TicketStatus.ASSIGNED, "Manager", "2026-12-21T11:00"),
+                last(ticket));
+    }
+
+    @Test
+    void historyCannotBeChangedFromOutside() {
+        Ticket ticket = TicketFixtures.newTicket();
+
+        assertThrows(UnsupportedOperationException.class, () -> ticket.getHistory().clear());
+        assertEquals(1, ticket.getHistory().size());
     }
 
     private static StatusChange change(TicketStatus from, TicketStatus to, String user, String localTime) {
