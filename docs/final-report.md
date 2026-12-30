@@ -111,6 +111,7 @@ Both changes are described with request, impact analysis, decision and implement
 | Coverage of the whole project | 98.7 % of lines, 93.2 % of branches | same |
 | Fault injection | The reopen-limit check was weakened (`>= 2` to `> 2`); `TicketReopenTest` failed as expected; restored | same, section 2 |
 | Acceptance tests | 3 end-to-end scenarios through the API | `docs/quality/acceptance-tests.md` |
+| Client acceptance (simulated client) | All 14 stories accepted for the course scope; requests: user interface, unassigned tickets on the dashboard, login | `docs/quality/client-acceptance.md` |
 | NFR-01 response time (1000 tickets, 10 concurrent users) | 95th percentile at most 0.087 s against a limit of 2 s | `docs/quality/nfr-01-response-time.md` |
 | NFR-02 requesters see only their own tickets | Covered by domain and API tests | SRS section 12 |
 | Real CI failure and fix | Image push denied, fixed by the registry package setting (D-04) | `docs/quality/defect-log.md` |
