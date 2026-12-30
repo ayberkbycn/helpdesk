@@ -19,7 +19,7 @@ R7 to R9 were not foreseen in the proposal. They are added here from the records
 | R6 | Concurrent updates to the same ticket overwrite each other | Low | Medium | Optimistic locking with a version field and an integration test | Ayberk Bayçın | **Mitigated in the database.** One limitation remains in the API |
 | R7 | Work pushed to a branch after its pull request was merged never reaches `main` | High | Medium | Conversations must be resolved before merging; only the author merges; `git status` check in the pull request template | Kaan Durusoy (ran the improvement) | **Occurred three times, closed.** None in week 2 |
 | R8 | A full test run reports success although the database tests did not run | Medium | High | The build fails when Docker is not running | Kaan Durusoy (ran the improvement) | **Occurred twice, closed** on 28 December |
-| R9 | The final delivery date and the form of the demonstration are not confirmed by the instructor | Medium | Medium | Plan for the earlier date, 1 January; ask the instructor in writing | Not assigned | **Open.** No answer is recorded |
+| R9 | The final delivery date and the form of the demonstration are not confirmed by the instructor | Medium | Medium | Plan for the earlier date, 1 January; ask the instructor in writing | Not assigned | **Partly closed.** The instructor told the team that there is no demonstration (reported by Kaan Durusoy, 2026-12-30). The date was not confirmed in writing; the team delivered by 1 January |
 
 ## What happened
 
@@ -71,7 +71,8 @@ without Docker; before and after are in `flow-metrics.md`.
 
 **R9 Final date and demonstration.** The questions for the instructor were listed at the meeting of 22 December
 (final date 1 or 3 January, form of the demonstration and defence, written confirmation of the AI-simulated
-client). No answer is recorded in the repository. The team plans for 1 January.
+client). On 30 December the instructor told the team that there is no demonstration (reported by Kaan
+Durusoy). The final date was not confirmed in writing; the team delivered by 1 January.
 
 ## Review history
 
@@ -83,6 +84,7 @@ client). No answer is recorded in the repository. The team plans for 1 January.
 | 2026-12-30 | Every risk checked against the records; R7 to R9 added; register moved into the repository | This file |
 | 2026-12-30 | R2 and R6 checked by their owner, Ayberk Bayçın: R2 completed with the Testcontainers problem; R6 confirmed | This file |
 | 2026-12-30 | R5 mitigated by the independent review of the SRS | `docs/requirements/independent-review.md` |
+| 2026-12-30 | R9 partly closed: no demonstration, as the instructor told the team | This file |
 
 The guide asks for a review of the highest risks at each checkpoint. Between 15 and 30 December the register
 itself was not reviewed as a document; the entries above show where single risks were handled. The final report

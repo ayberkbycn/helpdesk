@@ -1,8 +1,12 @@
 # Demo Plan (about 15 minutes)
 
+> **No demonstration is held.** On 30 December the instructor told the team that there is no presentation for
+> this project. The plan is kept because its commands show the main flow and the error cases of `v1.0.0` step
+> by step, and anyone can run them against the released image.
+
 - **Work item:** HD-41
 - **Revision shown:** `v1.0.0` (image `ghcr.io/ayberkbycn/helpdesk:1.0.0`)
-- **Presenters:** proposed below; _to be agreed by the team before the demo_
+- **Presenters:** not needed (no demonstration); the suggested split below was never agreed
 
 The project guide asks for: the client problem and scope, a normal flow, an invalid or boundary case, a
 representative TDD cycle, a trace from a requirement to a test, a CI run, the delivered package, and the evidence

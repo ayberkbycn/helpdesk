@@ -98,7 +98,7 @@ RED tags in the repository: `git tag -l "tdd/*"`.
 | Item | Evidence |
 | --- | --- |
 | Final report | [`docs/final-report.md`](final-report.md) |
-| Demo plan (about 15 minutes) | [`docs/delivery/demo-plan.md`](delivery/demo-plan.md) |
+| Demo plan (no demonstration is held, as the instructor told the team; the commands remain a walkthrough of `v1.0.0`) | [`docs/delivery/demo-plan.md`](delivery/demo-plan.md) |
 
 ## 8. Contribution records
 
