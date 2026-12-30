@@ -139,8 +139,9 @@ Both changes are described with request, impact analysis, decision and implement
 - **Fault injection** was not repeated on the release code; three branches of the domain have no test
   (one real gap: a ticket created without a requester is accepted and recorded as `unknown`; not reachable
   through the API).
-- **Confirmation of the deadline and demo format with the instructor** (risk R9): _state at submission to be
-  filled in by the team_.
+- **Deadline and demonstration** (risk R9): the instructor told the team that there is no presentation or
+  demonstration for this project (reported by Kaan Durusoy on 30 December). The delivery date was not confirmed
+  in writing; the team delivered by 1 January, the earlier of the two dates.
 
 **Known limitations of the product**
 
