@@ -29,7 +29,7 @@ is evidence by itself.
 | Requirement changes (CHG-01 escalation, an addition; CHG-02 reassignment, changes an implemented rule) | [`docs/requirements/change-log.md`](requirements/change-log.md); approval PRs #36 and #39 |
 | Tests intentionally replaced by CHG-02 | [`docs/tdd/HD-37-reassignment.md`](tdd/HD-37-reassignment.md), section "Regression" |
 | Team review of the requirements | **Not recorded.** The SRS header still says "Reviewed by the team on: _to fill_" |
-| Independent requirement review (outside the team) | **Not done** at the time of writing (SRS header, T25) |
+| Independent requirement review (outside the team), findings and team responses | [`docs/requirements/independent-review.md`](requirements/independent-review.md); clarifications in SRS 0.7 |
 
 ## 2. Models
 

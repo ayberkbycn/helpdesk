@@ -15,7 +15,7 @@ R7 to R9 were not foreseen in the proposal. They are added here from the records
 | R2 | Unfamiliar tools (Spring Boot, Docker, Testcontainers) slow early work | Medium | Medium | Project skeleton first; pair on the first setup tasks | Ayberk Bayçın | **Occurred, handled.** Four tool problems, each recorded and fixed |
 | R3 | Uneven contribution across three members | Medium | High | Each member owns at least one TDD cycle and reviews others' PRs | Onur Fidan | **Mitigation in place, not measured.** The contribution records are still to be compiled |
 | R4 | Deadline rules are hard to test with real time | Medium | Medium | Inject a controllable clock into the domain layer | Kaan Durusoy | **Did not occur.** Every time rule is tested with a fixed clock |
-| R5 | Simulated client feedback becomes invented answers | Medium | Medium | Log unresolved questions and assumptions; get one independent review | Onur Fidan | **Open.** Assumptions are logged; the independent review has not been done |
+| R5 | Simulated client feedback becomes invented answers | Medium | Medium | Log unresolved questions and assumptions; get one independent review | Onur Fidan | **Mitigated.** Assumptions are logged; the independent review was done on 2026-12-30 (`docs/requirements/independent-review.md`) |
 | R6 | Concurrent updates to the same ticket overwrite each other | Low | Medium | Optimistic locking with a version field and an integration test | Ayberk Bayçın | **Mitigated in the database.** One limitation remains in the API |
 | R7 | Work pushed to a branch after its pull request was merged never reaches `main` | High | Medium | Conversations must be resolved before merging; only the author merges; `git status` check in the pull request template | Kaan Durusoy (ran the improvement) | **Occurred three times, closed.** None in week 2 |
 | R8 | A full test run reports success although the database tests did not run | Medium | High | The build fails when Docker is not running | Kaan Durusoy (ran the improvement) | **Occurred twice, closed** on 28 December |
@@ -52,8 +52,8 @@ time replace the clock of the application (`TicketDeadlineApiTest`).
 
 **R5 Simulated client.** The client is simulated with AI assistance. Questions that the client profile cannot
 answer are logged as assumptions A1 to A12 in the SRS (section 10) with their working assumption; several of them
-are marked as a choice of the team. The second mitigation is missing: no independent review of the requirements
-has been recorded. Until then the SRS itself calls its requirements candidates.
+are marked as a choice of the team. The second mitigation was done late: an independent review of the SRS by a student outside the team on
+2026-12-30 (`docs/requirements/independent-review.md`). It confirmed that A9 and A10 are real open questions.
 
 **R6 Concurrent updates.** `Ticket` has a version field; the integration test
 `TicketPersistenceTest.saveBasedOnAnOutdatedCopyIsRejected` shows that the database rejects a save based on an
@@ -82,6 +82,7 @@ client). No answer is recorded in the repository. The team plans for 1 January.
 | 2026-12-28 | Silent skip of the database tests (R8) analysed; improvement 2 applied | `flow-metrics.md` |
 | 2026-12-30 | Every risk checked against the records; R7 to R9 added; register moved into the repository | This file |
 | 2026-12-30 | R2 and R6 checked by their owner, Ayberk Bayçın: R2 completed with the Testcontainers problem; R6 confirmed | This file |
+| 2026-12-30 | R5 mitigated by the independent review of the SRS | `docs/requirements/independent-review.md` |
 
 The guide asks for a review of the highest risks at each checkpoint. Between 15 and 30 December the register
 itself was not reviewed as a document; the entries above show where single risks were handled. The final report

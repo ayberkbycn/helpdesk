@@ -128,7 +128,9 @@ Both changes are described with request, impact analysis, decision and implement
 
 **Not done or not verified (honest list)**
 
-- **Independent requirement review** by someone outside the team: not done at the time of writing (risk R5).
+- **Independent requirement review:** done on 30 December by a student outside the team
+  (`docs/requirements/independent-review.md`), late in the project, after the release. Its clarifications went
+  into SRS 0.7; no behaviour changed.
 - **Team review dates** of the SRS, backlog, interview record and models: the fields are still "_to fill_"; no
   date is written that the team cannot confirm.
 - **NFR-03 usability:** not verified; there is no user interface.
@@ -148,6 +150,12 @@ Both changes are described with request, impact analysis, decision and implement
   cannot be deactivated through the API.
 - A re-resolved ticket overwrites the first resolution note and time (the history keeps the status changes).
 - Users are identified only by a header; this is not authentication.
+- Text fields have no specified length limit; a value longer than the database column is not answered with the
+  API's own error (independent review, F1).
+
+**Suggestions from the independent review for a later version:** show unassigned New tickets on the dashboard
+(F8), warn the manager about open tickets of a deactivated technician (F9), merge or close duplicate tickets
+(F10), let the requester correct a New ticket (F11), and a status code for concurrent updates (F12).
 
 ## 8. Lessons learned
 
