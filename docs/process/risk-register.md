@@ -12,7 +12,7 @@ R7 to R9 were not foreseen in the proposal. They are added here from the records
 | ID | Risk | Likelihood | Impact | Mitigation | Owner | Status on 2026-12-30 |
 | --- | --- | --- | --- | --- | --- | --- |
 | R1 | Late start leaves too little time for all checkpoints | High | High | Narrow MVP; CI and TDD from day one; weekly flow review | Kaan Durusoy | **Occurred, contained.** All 14 stories are merged; release, report and demonstration fall into the last two days |
-| R2 | Unfamiliar tools (Spring Boot, Docker, Testcontainers) slow early work | Medium | Medium | Project skeleton first; pair on the first setup tasks | Ayberk Bayçın | **Occurred, handled.** Three tool problems, each recorded and fixed |
+| R2 | Unfamiliar tools (Spring Boot, Docker, Testcontainers) slow early work | Medium | Medium | Project skeleton first; pair on the first setup tasks | Ayberk Bayçın | **Occurred, handled.** Four tool problems, each recorded and fixed |
 | R3 | Uneven contribution across three members | Medium | High | Each member owns at least one TDD cycle and reviews others' PRs | Onur Fidan | **Mitigation in place, not measured.** The contribution records are still to be compiled |
 | R4 | Deadline rules are hard to test with real time | Medium | Medium | Inject a controllable clock into the domain layer | Kaan Durusoy | **Did not occur.** Every time rule is tested with a fixed clock |
 | R5 | Simulated client feedback becomes invented answers | Medium | Medium | Log unresolved questions and assumptions; get one independent review | Onur Fidan | **Open.** Assumptions are logged; the independent review has not been done |
@@ -31,11 +31,13 @@ narrow: the deferred features of the proposal were not built, and neither was th
 of the risk: the release, the evidence index, the final report and the demonstration are left for 30 and
 31 December.
 
-**R2 Unfamiliar tools.** Three problems came from the tools:
+**R2 Unfamiliar tools.** Four problems came from the tools:
 - Docker Desktop could not be installed at the first attempt on one laptop (WSL was missing), found during the
   independent setup check on 22 December (`docs/delivery/independent-setup.md`).
 - The image push to the GitHub Container Registry was denied on `main` (defect D-04, 22 December).
 - Database tests were skipped without an error when Docker was not running (see R8).
+- Docker Engine 29 rejects the older client API that earlier Testcontainers 1.x versions use, so Testcontainers
+  had to be pinned to 1.21.4 in `pom.xml` (HD-27, 22 December, `docs/quality/integration-tests.md`).
 
 No record shows whether the first setup tasks were done in pairs, as the mitigation planned.
 
@@ -79,6 +81,7 @@ client). No answer is recorded in the repository. The team plans for 1 January.
 | 2026-12-22 | D-01 to D-03 (R7) analysed; improvement 1 decided; questions for the instructor listed (R9) | `meetings/2026-12-22-improvement-meeting.md` |
 | 2026-12-28 | Silent skip of the database tests (R8) analysed; improvement 2 applied | `flow-metrics.md` |
 | 2026-12-30 | Every risk checked against the records; R7 to R9 added; register moved into the repository | This file |
+| 2026-12-30 | R2 and R6 checked by their owner, Ayberk Bayçın: R2 completed with the Testcontainers problem; R6 confirmed | This file |
 
 The guide asks for a review of the highest risks at each checkpoint. Between 15 and 30 December the register
 itself was not reviewed as a document; the entries above show where single risks were handled. The final report
