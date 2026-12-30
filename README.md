@@ -155,3 +155,4 @@ curl -X POST http://localhost:8080/api/tickets/1/confirm -H "X-User: requester1"
 | NFR-01 response time measurement | [docs/quality/nfr-01-response-time.md](docs/quality/nfr-01-response-time.md), script `scripts/nfr01-load-test.sh` |
 | Independent setup check | [docs/delivery/independent-setup.md](docs/delivery/independent-setup.md) |
 | Deployment from a registry image and rollback | [docs/delivery/deployment-and-rollback.md](docs/delivery/deployment-and-rollback.md) |
+| Release notes 1.0.0 | [docs/delivery/release-1.0.0.md](docs/delivery/release-1.0.0.md) |

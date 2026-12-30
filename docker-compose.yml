@@ -3,7 +3,7 @@
 #   2. docker compose up -d --build
 #   3. http://localhost:8080/actuator/health  ->  {"status":"UP"}
 # Rollback: set HELPDESK_IMAGE in .env to an earlier image tag and run "docker compose up -d" again
-# (see docs/delivery/deployment.md once it exists).
+# (see docs/delivery/deployment-and-rollback.md).
 
 services:
   db:
