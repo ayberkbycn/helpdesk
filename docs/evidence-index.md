@@ -74,6 +74,7 @@ RED tags in the repository: `git tag -l "tdd/*"`.
 | API tests (11 parts, one per story or change) | [`docs/quality/api-tests.md`](quality/api-tests.md) |
 | Integration tests with PostgreSQL (Testcontainers) | [`docs/quality/integration-tests.md`](quality/integration-tests.md) |
 | Acceptance tests (3 end-to-end scenarios) | [`docs/quality/acceptance-tests.md`](quality/acceptance-tests.md) |
+| Client acceptance of release 1.0.0 (simulated client, story by story) | [`docs/quality/client-acceptance.md`](quality/client-acceptance.md) |
 | Coverage (domain lines 100 %, branches 97.9 %; all lines 98.7 %) and fault injection | [`docs/quality/coverage-and-fault-injection.md`](quality/coverage-and-fault-injection.md), data `HD-39-jacoco.csv` |
 | NFR-01 response time (95th percentile 0.087 s against 2 s) and its load script | [`docs/quality/nfr-01-response-time.md`](quality/nfr-01-response-time.md), `scripts/nfr01-load-test.sh` |
 | NFR-02 (requesters see only their own tickets) and NFR-04 | Tests named in SRS section 12 |
