@@ -93,6 +93,7 @@ RED tags in the repository: `git tag -l "tdd/*"`.
 | Independent setup from the README by a member who did not write it | [`docs/delivery/independent-setup.md`](delivery/independent-setup.md) |
 | Release 1.0.0: notes, tag, image digest, verification of the released image | [`docs/delivery/release-1.0.0.md`](delivery/release-1.0.0.md) |
 | Installation guide | `README.md` |
+| External dependencies and licenses | [`docs/delivery/dependencies-and-licenses.md`](delivery/dependencies-and-licenses.md) |
 
 ## 7. Final report and demo
 
