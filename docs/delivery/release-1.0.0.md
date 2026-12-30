@@ -3,9 +3,10 @@
 - **Version:** 1.0.0 (`pom.xml`)
 - **Release manager:** Ayberk Bayçın
 - **Date:** 2026-12-30
-- **Git tag:** `v1.0.0` on the merge commit of this release's pull request — *commit filled in after the merge*
-- **Image:** `ghcr.io/ayberkbycn/helpdesk:1.0.0` (the same image as `sha-<merge commit>`) — *digest filled in after
-  the push*
+- **Git tag:** `v1.0.0` on commit `23e6870` (merge of PR #47)
+- **Image:** `ghcr.io/ayberkbycn/helpdesk:1.0.0`, digest
+  `sha256:c0a573a3525fc3e9ddc244bd73d28c5bf0ed67d09bf1ab55ab9aea8564dc7840` (the same image as `sha-23e6870`,
+  which CI built and pushed for the merge commit)
 
 ## What is in this release
 
@@ -88,5 +89,56 @@ this is not verified. Take a database backup before upgrading (`docker compose e
 
 ## Verification of the released image
 
-*Filled in after the tag and the image push:* `docker compose up -d --no-build` with
-`HELPDESK_IMAGE=ghcr.io/ayberkbycn/helpdesk:1.0.0`, health check, one ticket created, its history read.
+Done on 2026-12-30 on Ayberk's laptop (Docker Desktop), with the database volume kept from the HD-35 run
+(schema v2).
+
+1. The image built by CI for the merge commit was given the release name and pushed. All layers already existed,
+   so no new image was made; both names have the same digest:
+
+```text
+C:\Users\AYBERK\Desktop\helpdesk>docker pull ghcr.io/ayberkbycn/helpdesk:sha-23e6870
+C:\Users\AYBERK\Desktop\helpdesk>docker tag ghcr.io/ayberkbycn/helpdesk:sha-23e6870 ghcr.io/ayberkbycn/helpdesk:1.0.0
+C:\Users\AYBERK\Desktop\helpdesk>docker push ghcr.io/ayberkbycn/helpdesk:1.0.0
+...
+1.0.0: digest: sha256:c0a573a3525fc3e9ddc244bd73d28c5bf0ed67d09bf1ab55ab9aea8564dc7840 size: 856
+
+C:\Users\AYBERK\Desktop\helpdesk>docker inspect --format "{{json .RepoDigests}}" ghcr.io/ayberkbycn/helpdesk:sha-23e6870
+["ghcr.io/ayberkbycn/helpdesk@sha256:c0a573a3525fc3e9ddc244bd73d28c5bf0ed67d09bf1ab55ab9aea8564dc7840"]
+```
+
+2. `.env`: `HELPDESK_IMAGE=ghcr.io/ayberkbycn/helpdesk:1.0.0`, then `docker compose up -d --no-build`:
+
+```text
+C:\Users\AYBERK\Desktop\helpdesk>curl http://localhost:8080/actuator/health
+curl: (52) Empty reply from server
+
+C:\Users\AYBERK\Desktop\helpdesk>curl -X POST http://localhost:8080/api/tickets -H "X-User: requester1" ...
+{"id":2,"title":"Release check",...,"status":"NEW",...,"owner":"requester1",...,"responseDeadline":null,"resolutionDeadline":null,"overdue":false,"escalated":false}
+
+C:\Users\AYBERK\Desktop\helpdesk>curl http://localhost:8080/actuator/health
+{"status":"UP"}
+
+C:\Users\AYBERK\Desktop\helpdesk>curl -H "X-User: requester1" http://localhost:8080/api/tickets/2/history
+[{"fromStatus":null,"toStatus":"NEW","changedBy":"requester1","changedAt":"2026-12-30T02:49:00.337887Z"}]
+
+C:\Users\AYBERK\Desktop\helpdesk>docker compose ps
+NAME             IMAGE                               ...   CREATED          STATUS
+helpdesk-app-1   ghcr.io/ayberkbycn/helpdesk:1.0.0   ...   52 seconds ago   Up 45 seconds
+helpdesk-db-1    postgres:16-alpine                  ...   3 days ago       Up 52 seconds (healthy)
+
+C:\Users\AYBERK\Desktop\helpdesk>docker compose logs app | findstr /I "migration"
+... DbValidate : Successfully validated 5 migrations
+... DbMigrate  : Successfully applied 3 migrations to schema "public", now at version v5
+```
+
+Result: the released image runs from the registry, the health check answers `UP`, a ticket is created with the
+fields added since HD-35 (deadlines, overdue, escalated) and its history is read. Flyway applied V3 to V5 on the
+existing database, so this was also an upgrade from schema v2 with the data of 27 December kept.
+
+Notes:
+
+- The first health check was made while the application was still starting and got no answer; the second one,
+  a few seconds later, answered `UP`.
+- Times in the container outputs (02:49 UTC) come from the Docker Desktop virtual machine, whose clock was behind;
+  the commands were run on 2026-12-30 around 16:45 local time (13:45 UTC), as in HD-35.
+- Long outputs are shortened with `...`; the lines shown are copied from the member's terminal.
